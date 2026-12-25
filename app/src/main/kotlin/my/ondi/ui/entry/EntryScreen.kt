@@ -15,6 +15,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -57,6 +58,7 @@ import my.ondi.data.prefs.SettingsStore
 import my.ondi.domain.AppTime
 import my.ondi.domain.Retention
 import my.ondi.domain.card.CreditCard
+import my.ondi.domain.model.DefaultCategories
 import my.ondi.domain.model.Expense
 import my.ondi.domain.model.ExpenseSource
 import my.ondi.domain.model.PaymentMethod
@@ -65,12 +67,14 @@ import my.ondi.domain.repository.CardRepository
 import my.ondi.domain.repository.CategoryRepository
 import my.ondi.domain.repository.ExpenseRepository
 import my.ondi.domain.usecase.CategoryGuess
+import my.ondi.domain.usecase.CheckCardBill
 import my.ondi.domain.usecase.CheckManualDuplicate
 import my.ondi.ui.common.AppIcon
 import my.ondi.ui.common.Ask
 import my.ondi.ui.common.CardPage
 import my.ondi.ui.common.CategoryGrid
 import my.ondi.ui.common.DateDialog
+import my.ondi.ui.common.InfoRow
 import my.ondi.ui.common.MainAction
 import my.ondi.ui.common.PaymentSheet
 import my.ondi.ui.common.PickerRow
@@ -103,9 +107,14 @@ data class EntryForm(
     val saving: Boolean = false,
     val done: Boolean = false,
     val duplicate: Expense? = null,
+    /** Asking whether this pays a credit card bill. */
+    val askCardBill: Boolean = false,
+    /** The user said that it doesn't. */
+    val notCardBill: Boolean = false,
 ) {
+    val isCardBill: Boolean get() = source == ExpenseSource.CARD_BILL
     val amountSen: Long? get() = Money.parse(amount)?.takeIf { it > 0 }
-    val canSave: Boolean get() = loaded && !saving && amountSen != null && categoryId != null
+    val canSave: Boolean get() = loaded && !saving && amountSen != null && (categoryId != null || isCardBill)
 }
 
 @HiltViewModel
@@ -113,15 +122,18 @@ class EntryViewModel @Inject constructor(
     private val expenses: ExpenseRepository,
     private val settings: SettingsStore,
     private val findDuplicate: CheckManualDuplicate,
+    private val looksLikeCardBill: CheckCardBill,
     private val clock: Clock,
     private val cardRepo: CardRepository,
-    categories: CategoryRepository,
+    private val categoryRepo: CategoryRepository,
 ) : ViewModel() {
-    val categories = categories.observeAll().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val categories = categoryRepo.observeAll().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val cards = cardRepo.observeAll().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val form = MutableStateFlow(EntryForm())
     val earliest: LocalDate get() = Retention.oldestDay(AppTime.today(clock))
     private var categoryTouched = false
+    /** What the expense was before it was marked as a card bill. */
+    private var otherSource = ExpenseSource.MANUAL
 
     /** [day] is set when a missed day is being filled in. */
     fun load(id: Long, day: LocalDate?) {
@@ -138,6 +150,7 @@ class EntryViewModel @Inject constructor(
                 )
             } else {
                 categoryTouched = true
+                if (!e.isCardBill) otherSource = e.source
                 val at = Instant.ofEpochMilli(e.occurredAt).atZone(AppTime.ZONE)
                 EntryForm(
                     e.id, Money.toPlain(e.amountSen), e.categoryId, e.paymentMethod, e.cardId, at.toLocalDate(), at.toLocalTime(), e.merchant, e.note,
@@ -149,6 +162,22 @@ class EntryViewModel @Inject constructor(
 
     fun change(f: (EntryForm) -> EntryForm) = form.update(f)
     fun pickCategory(id: Long) { categoryTouched = true; change { it.copy(categoryId = id) } }
+
+    fun setCardBill(on: Boolean) = change {
+        when {
+            !on -> it.copy(source = otherSource)
+            // The way to pay is filled in from last time, and a card's bill is hardly ever paid with a card.
+            it.method == PaymentMethod.CREDIT_CARD -> it.copy(source = ExpenseSource.CARD_BILL, method = PaymentMethod.BANK_TRANSFER, cardId = null)
+            else -> it.copy(source = ExpenseSource.CARD_BILL, cardId = null)
+        }
+    }
+
+    /** The answer to [EntryForm.askCardBill]. Either way the entry is saved. */
+    fun answerCardBill(yes: Boolean) {
+        if (yes) setCardBill(true)
+        change { it.copy(askCardBill = false, notCardBill = !yes) }
+        save()
+    }
 
     /** Until a category is chosen by hand, follow what was used last time at this shop. */
     fun merchantChanged(name: String) {
@@ -166,18 +195,23 @@ class EntryViewModel @Inject constructor(
         val f = form.value
         if (!f.canSave) return@launch
         val sen = f.amountSen ?: return@launch
-        val categoryId = f.categoryId ?: return@launch
-        change { it.copy(saving = true, duplicate = null) }
+        change { it.copy(saving = true, duplicate = null, askCardBill = false) }
+        // Every record has a category, but nothing shows the one of a card bill.
+        val categoryId = f.categoryId ?: categoryRepo.idFor(DefaultCategories.MISC)
         val at = f.date.atTime(f.time).atZone(AppTime.ZONE).toInstant().toEpochMilli()
-        if (f.id == 0L && !ignoreDuplicate) {
+        if (f.id == 0L && !f.isCardBill && !f.notCardBill && !ignoreDuplicate && looksLikeCardBill(sen, at, f.merchant)) {
+            change { it.copy(saving = false, askCardBill = true) }
+            return@launch
+        }
+        if (f.id == 0L && !f.isCardBill && !ignoreDuplicate) {
             val dup = findDuplicate(sen, at, f.merchant, categoryId)
             if (dup != null) {
                 change { it.copy(saving = false, duplicate = dup) }
                 return@launch
             }
         }
-        expenses.save(Expense(f.id, sen, categoryId, f.method, at, f.merchant, f.note, f.tags.split(' ', ',').filter { it.isNotBlank() }, f.source, f.receiptId, f.cardId))
-        if (f.id == 0L) settings.setLastPayment(f.method, f.cardId)
+        expenses.save(Expense(f.id, sen, categoryId, f.method, at, f.merchant, f.note, f.tags.split(' ', ',').filter { it.isNotBlank() }, f.source, f.receiptId, f.cardId.takeIf { !f.isCardBill }))
+        if (f.id == 0L && !f.isCardBill) settings.setLastPayment(f.method, f.cardId)
         change { it.copy(saving = false, done = true) }
     }
 
@@ -212,11 +246,15 @@ fun EntryScreen(id: Long, day: String?, onBack: () -> Unit, onScan: () -> Unit, 
             SectionCard(stringResource(R.string.what_for)) {
                 OutlinedTextField(f.merchant, { vm.merchantChanged(it) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.shop_or_person)) }, singleLine = true, shape = MaterialTheme.shapes.medium)
                 // An archived category still shows on something that already uses it.
-                CategoryGrid(cats.filter { !it.archived || it.id == f.categoryId }, f.categoryId, { vm.pickCategory(it) })
+                if (!f.isCardBill) CategoryGrid(cats.filter { !it.archived || it.id == f.categoryId }, f.categoryId, { vm.pickCategory(it) })
+                if (f.source != ExpenseSource.INSTALLMENT) InfoRow(
+                    stringResource(R.string.card_bill_switch), subtitle = stringResource(R.string.card_bill_hint),
+                    trailing = { Switch(f.isCardBill, { vm.setCardBill(it) }) },
+                )
             }
             SectionCard {
                 PickerRow(stringResource(R.string.payment_method), paidWith(f.method, f.cardId, cards, words), { sheet = EntrySheet.METHOD })
-                if (f.source != ExpenseSource.INSTALLMENT) cards.firstOrNull { it.id == f.cardId }?.let { CountsAs(it, f) }
+                if (f.source != ExpenseSource.INSTALLMENT && !f.isCardBill) cards.firstOrNull { it.id == f.cardId }?.let { CountsAs(it, f) }
                 Tiles(minWidth = 124.dp) {
                     PickerTile(stringResource(R.string.date), f.date.format(dates.day)) { sheet = EntrySheet.DATE }
                     PickerTile(stringResource(R.string.time), f.time.format(dates.time)) { sheet = EntrySheet.TIME }
@@ -250,6 +288,10 @@ fun EntryScreen(id: Long, day: String?, onBack: () -> Unit, onScan: () -> Unit, 
         )
         null -> Unit
     }
+    if (f.askCardBill) Ask(
+        stringResource(R.string.card_bill_ask), stringResource(R.string.card_bill_ask_body), stringResource(R.string.card_bill_yes),
+        { vm.answerCardBill(true) }, { vm.change { it.copy(askCardBill = false) } }, dismiss = stringResource(R.string.go_back),
+    ) { TextButton(onClick = { vm.answerCardBill(false) }) { Text(stringResource(R.string.card_bill_no)) } }
     f.duplicate?.let { d ->
         val saved = AppTime.dateOf(d.occurredAt).format(dates.day)
         Ask(

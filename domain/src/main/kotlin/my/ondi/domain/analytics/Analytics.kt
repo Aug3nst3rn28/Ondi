@@ -52,7 +52,7 @@ object Analytics {
         bills: List<MonthlyBill> = emptyList(),
     ): MonthSummary {
         val kept = Retention.fullMonths(today)
-        val dated = expenses.map { AppTime.dateOf(it.occurredAt) to it }
+        val dated = expenses.filter { !it.isCardBill }.map { AppTime.dateOf(it.occurredAt) to it }
         val byMonth = dated.groupBy({ YearMonth.from(it.first) }, { it.second })
         val current = byMonth[month].orEmpty()
         val spent = current.sumOf { it.amountSen }

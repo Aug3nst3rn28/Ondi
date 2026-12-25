@@ -90,7 +90,7 @@ class RoomExpenseRepository @Inject constructor(
             db.insertExpense(expense, now)
         } else {
             require(expense.amountSen > 0)
-            with(expense) { dao.updateEditable(id, amountSen, categoryId, paymentMethod, occurredAt, merchant.trim(), note.trim(), receiptId, cardId, now) }
+            with(expense) { dao.updateEditable(id, amountSen, categoryId, paymentMethod, occurredAt, merchant.trim(), note.trim(), source, receiptId, cardId, now) }
             db.writeTags(expense.id, expense.tags)
             expense.id
         }

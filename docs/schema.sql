@@ -1,4 +1,4 @@
--- Reference copy of database version 8, made from the file Room writes to data/schemas/ on each build.
+-- Reference copy of database version 9, made from the file Room writes to data/schemas/ on each build.
 -- That file is the authoritative one.
 
 CREATE TABLE categories (

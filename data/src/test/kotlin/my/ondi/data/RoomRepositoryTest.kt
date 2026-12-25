@@ -188,6 +188,19 @@ class RoomRepositoryTest {
         assertEquals(1, all(ExpenseFilter(fromMillis = 2)).size)
     }
 
+    @Test fun aCardBillIsKeptButStaysOutOfEverythingThatCounts() = runBlocking {
+        val misc = categories.idFor("Misc")
+        val id = expenses.save(Expense(amountSen = 90_000, categoryId = misc, paymentMethod = PaymentMethod.BANK_TRANSFER, occurredAt = 1_000, merchant = "Bank"))
+        assertEquals(1, RoomHabitRepository(db).observe().first().spending.size)
+        // Marked afterwards, as someone would who has counted it twice until now.
+        expenses.save(all().single().copy(source = ExpenseSource.CARD_BILL))
+        assertEquals(id to ExpenseSource.CARD_BILL, all().single().let { it.id to it.source })
+        assertEquals(0, all(ExpenseFilter(categoryId = misc)).size)
+        assertEquals(0, expenses.duplicateCandidates(1_000, 10).size)
+        assertNull(expenses.lastCategoryFor("Bank"))
+        assertEquals(0, RoomHabitRepository(db).observe().first().spending.size)
+    }
+
     @Test fun categoryNamesAreUniqueAndDeletingMovesHistory() = runBlocking {
         val misc = categories.idFor("Misc")
         val fuel = categories.idFor("Fuel")

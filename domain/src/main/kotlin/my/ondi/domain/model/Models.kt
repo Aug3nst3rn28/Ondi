@@ -5,7 +5,9 @@ import my.ondi.domain.money.Sen
 enum class PaymentMethod { CASH, TNG_EWALLET, MAE, GRABPAY, SHOPEEPAY, DUITNOW_QR, BANK_TRANSFER, CREDIT_CARD, DEBIT_CARD, SAMSUNG_WALLET, OTHER }
 
 enum class ExpenseSource(/** Added by Ondi on its payment date, so it doesn't show that the user recorded anything. */ val automatic: Boolean = false) {
-    MANUAL, INSTALLMENT(automatic = true), NOTIFICATION, RECEIPT, BILL(automatic = true)
+    MANUAL, INSTALLMENT(automatic = true), NOTIFICATION, RECEIPT, BILL(automatic = true),
+    /** Paying a credit card's bill. It is kept and shown, but it isn't spending: what was bought with the card is recorded already. */
+    CARD_BILL,
 }
 
 data class Category(
@@ -32,12 +34,19 @@ data class Expense(
     val receiptId: Long? = null,
     /** The user's own card this was paid with, when it is one the app tracks. */
     val cardId: Long? = null,
-)
+) {
+    /** Never part of a total, see [ExpenseSource.CARD_BILL]. */
+    val isCardBill: Boolean get() = source == ExpenseSource.CARD_BILL
+}
+
+/** What was spent, without the payments of credit card bills. */
+val List<Expense>.spentSen: Sen get() = sumOf { if (it.isCardBill) 0 else it.amountSen }
 
 data class ExpenseFilter(
     val fromMillis: Long? = null,
     /** Exclusive. */
     val toMillis: Long? = null,
+    /** Leaves out credit card bills, which have no category that means anything. */
     val categoryId: Long? = null,
     val paymentMethod: PaymentMethod? = null,
     val cardId: Long? = null,
