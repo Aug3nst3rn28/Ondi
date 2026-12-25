@@ -445,7 +445,8 @@ class MalaysianReceiptParser : ReceiptTextParser {
     private fun findMerchant(rows: List<Row>, end: Int): String? {
         fun tidy(s: String) = s.replace(COMPANY_NO, "").trim().trim('-', '*', '.', ',', ':', '(').trim()
         val firstPrice = rows.indexOfFirst { it.endsWithAmount }.let { if (it < 0) rows.size else it }
-        val header = rows.take(minOf(firstPrice, 9)).map { tidy(it.text) }.filter { it.count(Char::isLetter) >= 3 && !HEADER.containsMatchIn(it) }
+        val lines = rows.take(minOf(firstPrice, 9)).map { tidy(it.text) }.filter { it.count(Char::isLetter) >= 3 && !HEADER.containsMatchIn(it) }
+        val (owners, header) = lines.partition { OWNER.containsMatchIn(it) }
         val footer = rows.drop(maxOf(end, rows.indexOfLast { it.endsWithAmount } + 1)).map { tidy(it.text) }
         val top = header.take(4)
         // Shop headers are the most faded and folded part, so a known name in the footer beats an unreadable header.
@@ -455,6 +456,7 @@ class MalaysianReceiptParser : ReceiptTextParser {
             ?: header.firstOrNull { COMPANY.containsMatchIn(it) }
             // An address is worse than leaving it blank.
             ?: header.firstOrNull { !ADDRESS.containsMatchIn(it) && !META.containsMatchIn(it) && findDate(it) == null }
+            ?: owners.firstOrNull()?.replace(OWNER, "")?.trim()
     }
 
     /** Only looks below the items, so a shop called "Cash & Carry" doesn't count as paying cash. */
@@ -519,7 +521,7 @@ class MalaysianReceiptParser : ReceiptTextParser {
         private val TOTAL_WITH_TAX = ci("""\b(?:total|jumlah|amount|amt|nett?|sales)\b.*\b(?:incl?(?:usive|uding|uded)?|with|after|w/|termasuk|payable|due)\b""")
         private val SALES_TOTAL = ci("""\b(?:sales|amount|amt|nett?|due|payable)\b""")
         private val PAYABLE = ci("""\bgrand\s*t[o0]ta[l1]|\bnett?\s*(?:t[o0]ta[l1]|amt|amount|sales|due|bill)?\b(?!\s*w)|\b(?:amount|amt|total|balance|bill)\s*(?:\(?rm\)?\s*)?(?:due|payable|to\s*pay)|\bto\s+pay\b|\bpayable\b|^\W*due\b|\bjumlah\s+(?:perlu|besar|bersih|dibayar)|\bamaun\b""")
-        private val TOTAL = ci("""\bt[o0]ta[l1]s?\b|\bttl\b|\bjumlah\b|\btota(?=\W)""")
+        private val TOTAL = ci("""\bt[o0]ta[l1]s?\b|\bttl\b|\bbill\s+(?:amount|amt)\b|\bjumlah\b|\btota(?=\W)""")
         private val PAID = ci("""^\W*(?:by\s+)?(?:cash|tunai|visa|master(?:card)?|my\s?debit|amex|debit|credit|card|tender(?:ed)?|paid|payment|pay|bayaran|bayar|received|e-?wallet|t\s?n\s?g|touch\s*'?n\s*go|grab\s?pay|shopee\s?pay|duit\s?now|qr\s*pay|mae|boost|setel|edc|acs)\b|\b(?:amount|amt)\s+(?:paid|tendered|received)\b|\b(?:visa|master\s?card)\b""")
         private val SUMMARY_LABEL = ci("""\bt[o0]ta[l1]\b|\bjumlah\b|\bround|\bpayable\b|\bchange\b|^\W*(?:cash|paid|tunai)\W*$|\bservice\s*(?:charge|tax)\b|^\W*(?:sst|gst)\b[^a-z]*$""")
         private val COUNTISH = ci("""\bqty\b|\bitems?\b|\bcount\b|\btotal\b|\bbalance\b|\bpoints?\b""")
@@ -539,7 +541,9 @@ class MalaysianReceiptParser : ReceiptTextParser {
 
         private val ITEM_COUNT = ci("""\bite[mn]s?\s*(?:\(s\)|count|sold)\s*:?\s*(\d{1,3})(?![\d.])""")
         private val COMPANY_NO = ci("""\(?\b\d{5,12}\s*-\s*[a-z0-9]\b\)?|\(\d{6,14}[^)]*\)|\(?\bco\.?\s*(?:reg\.?)?\s*(?:no)?\W*\d{5,}\S*""")
-        private val COMPANY = ci("""\bs(?:dn|on|ON)\.?\s*b(?:hd|nd)|\bberhad\b|\benterprise\b|\btrading\b|\brestoran\b|\brestaurant\b|\bkedai\b|\bkafe\b|\bcafe\b|\bpasar\s?(?:aya|mini)\b|\bmart\b|\bstationer|\bhardware\b|\bmachinery\b|\bpharmacy\b|\bfarmasi\b|\bbakery\b|\bclinic\b|\bklinik\b|\bhotel\b|\bventures?\b|\bresources\b""")
+        private val COMPANY = ci("""\bs(?:dn|on|ON)\.?\s*b(?:hd|nd)|\bberhad\b|\benterprise\b|\btrading\b|\brestoran\b|\brest(?:au|a|o|u)rant\b|\bkedai\b|\bkafe\b|\bcafe\b|\bpasar\s?(?:aya|mini)\b|\bmart\b|\bstationer|\bhardware\b|\bmachinery\b|\bpharmacy\b|\bfarmasi\b|\bbakery\b|\bclinic\b|\bklinik\b|\bhotel\b|\bventures?\b|\bresources\b""")
+        /** The company behind a shop, not the name anyone knows it by. */
+        private val OWNER = ci("""^\W*(?:owned|managed|operated)\s*by\b""")
         private val BRAND = ci("""\b(?:aeon|lotus'?s|tesco|mydin|econsave|giant|jaya grocer|village grocer|nsk|hero market|99 ?speed ?mart|kk (?:super)?mart|family ?mart|7-?eleven|watsons?|guardian|caring pharmacy|mr\.? ?d\.?i\.?y|ikea|uniqlo|petronas|petron|shell|caltex|bhpetrol|mcdonald'?s|kfc|tealive|zus coffee|starbucks|old ?town|secret recipe|popular)\b""")
         private val ADDRESS = ci("""\b(?:level|lot|no\.?\s*\d+|ground floor|jalan|jln|lorong|taman|persiaran|lebuh|lebuhraya|seksyen|section|bandar|\d{5}|darul|selangor|kuala lumpur|wilayah|putrajaya|johor|penang|pulau pinang|perak|kedah|kelantan|terengganu|pahang|negeri sembilan|melaka|perlis|sabah|sarawak|malaysia|customer|member|sst|gst)\b""")
         private val HEADER = ci("""\b(?:tax\s+invoice|invoice|receipt|resit|invois|welcome|selamat\s+datang|official|cash\s+(?:bill|sales?))\b|^\W*$|^\W*cash\W*$""")

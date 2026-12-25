@@ -9,7 +9,7 @@ The app was first called KiraDuit. Backups made under that name still restore.
 
 | Part | Checked how |
 |---|---|
-| Money, monthly bills, installments, credit cards, tax, parsers, analytics, export, encryption, kuih tray | 157 unit tests, all passing |
+| Money, monthly bills, installments, credit cards, tax, parsers, analytics, export, encryption, kuih tray | 160 unit tests, all passing |
 | Receipt reading | 624 real Malaysian receipts, see below |
 | Payment detection | The sentences real apps send, see below. The way from an alert to a saved expense, run on a PC |
 | Database, 3-month clean-up, backup and restore, upgrading an old KiraDuit backup | Room's own code run against SQLite on a PC, for Android 9 and 16 |

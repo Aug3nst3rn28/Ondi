@@ -149,7 +149,7 @@ object CategoryGuess {
         "Fuel" to "petronas|shell|petron|caltex|bhp|bhpetrol|setel|ron ?9[57]|diesel",
         "Groceries" to "aeon|lotus|mydin|econsave|jaya grocer|village grocer|nsk|giant|speedmart|speed mart|kk mart|7[- ]?eleven|mynews|family ?mart|rosyam|cold storage|hero market|pasaraya|pasar|beras|telur|susu|milo|gula|minyak|roti gardenia",
         "Mamak" to "mamak|nasi kandar|roti canai|tosai",
-        "Dining" to "restoran|restaurant|kopitiam|cafe|kafe|coffee|tealive|zus|chagee|mixue|starbucks|mcd|mcdonald|kfc|subway|domino|pizza hut|marrybrown|secret recipe|oldtown|sushi|bakery|bistro|steamboat|nasi|mee|teh|kopi|ayam|roti|laksa|gerai|warung|grabfood|foodpanda",
+        "Dining" to "restoran|rest(?:au|a|o|u)rant|kopitiam|cafe|kafe|coffee|tealive|zus|chagee|mixue|starbucks|mcd|mcdonald|kfc|subway|domino|pizza hut|marrybrown|secret recipe|oldtown|sushi|bakery|bistro|steamboat|nasi|mee|teh|kopi|ayam|roti|laksa|gerai|warung|grabfood|foodpanda",
         "Telco" to "unifi|maxis|celcom|digi|celcomdigi|u mobile|umobile|yes 5g|hotlink|tune talk|redone|mobile plan|postpaid|prepaid",
         "Utilities" to "tnb|tenaga|syabas|air selangor|indah water",
         "Rent" to "(?:room|house|home|condo|apartment) rent(?:al)?|sewa|rent",
