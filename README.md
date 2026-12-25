@@ -41,6 +41,12 @@ Most expense apps want you to sign up, sync to their servers or link your bank. 
 
 <sub>Previews drawn from the app's screens with made-up data. They are not phone screenshots, so small details may differ.</sub>
 
+## New in 1.1
+
+- Credit card bill payments no longer count your purchases twice, and monthly bills can pay a card.
+- Restaurant receipts with quantity and unit price columns are read correctly.
+- A second offline reader checks receipts that don't add up.
+
 ## What it does
 
 | | |
@@ -50,6 +56,7 @@ Most expense apps want you to sign up, sync to their servers or link your bank. 
 | 📅 **Bills that record themselves** | Rent, Wi-Fi, phone: get a reminder, tap Paid, and it's recorded. |
 | 🔁 **Installments** | Tracks each month of an installment plan for you. |
 | 💳 **Credit card cashback** | Shows how far you are from each cashback tier and where to spend next. Never asks for your card number. |
+| 🏦 **Card bills without double counting** | Paying your credit card bill doesn't count your purchases twice. Only the part you never recorded is added as spending. |
 | 🔐 **Backup and export** | Encrypted backup and restore, plus CSV or JSON export. |
 | 🍡 **A little fun** | Ondi the ondeh-ondeh tells you how the month is going, and each recorded day earns a kuih. |
 
@@ -57,7 +64,7 @@ Layouts adapt to small screens, tablets and large text.
 
 ## Get Ondi
 
-**Android 9 or newer.** About a minute, no sign-up.
+**Android 9 or newer.** About 42 MB, no sign-up.
 
 1. **[Download the latest APK](https://github.com/Aug3nst3rn28/Ondi/releases/latest)** on your phone.
 2. Open the file and allow installs from your browser when Android asks.
@@ -72,6 +79,8 @@ Layouts adapt to small screens, tablets and large text.
 **Why two versions?** Spotting payments means reading notifications, and Google Play Protect blocks downloaded apps
 that can do that ([Google's explanation](https://developers.google.com/android/play-protect/warning-dev-guidance)).
 Lite can't read them. Please don't switch Play Protect off for the full version: install it from your computer.
+
+**Updating Lite?** Install the new APK over the old one and your records stay. Make a backup in Settings first, to be safe.
 
 Going from one version to the other? Make a backup in Settings first, because they may be signed with different keys.
 
