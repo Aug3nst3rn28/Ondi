@@ -2,35 +2,33 @@
 
 <h1 align="center">Ondi</h1>
 
-<p align="center"><b>An expense tracker for Malaysia that has no internet permission.</b><br>
-No account, no ads, no cloud. Your spending stays on your phone.<br>
+<p align="center"><b>Track every ringgit without handing your money data to anyone.</b><br>
+A free expense tracker made for Malaysia. No account, no ads, no cloud, and no internet permission at all.<br>
 English · Bahasa Melayu · 中文</p>
 
 <p align="center">
-<a href="https://github.com/Aug3nst3rn28/Ondi/releases/latest"><b>⬇ Download</b></a> ·
-<a href="#build-it-yourself">Build it yourself</a> ·
-<a href="CONTRIBUTING.md">Contribute</a>
+<a href="https://github.com/Aug3nst3rn28/Ondi/releases/latest"><img src="https://img.shields.io/badge/Download_APK-Android_9%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK"></a>
+&nbsp;
+<a href="https://github.com/Aug3nst3rn28/Ondi"><img src="https://img.shields.io/badge/Star_on_GitHub-FFD43B?style=for-the-badge&logo=github&logoColor=black" alt="Star Ondi on GitHub"></a>
 </p>
 
 <p align="center">
+<a href="https://github.com/Aug3nst3rn28/Ondi/releases/latest"><img src="https://img.shields.io/github/v/release/Aug3nst3rn28/Ondi?label=release" alt="Latest release"></a>
 <a href="https://github.com/Aug3nst3rn28/Ondi/actions/workflows/android.yml"><img src="https://github.com/Aug3nst3rn28/Ondi/actions/workflows/android.yml/badge.svg" alt="Build"></a>
-<img src="https://img.shields.io/badge/Android-9%2B-3DDC84" alt="Android 9 or newer">
+<img src="https://img.shields.io/badge/Kotlin-Jetpack_Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose">
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="MIT licence"></a>
 <a href="https://github.com/Aug3nst3rn28/Ondi/stargazers"><img src="https://img.shields.io/github/stars/Aug3nst3rn28/Ondi?style=social" alt="Stars"></a>
 </p>
 
-## What it does
+## Why Ondi?
 
-- **Spots payments** from the alerts of Touch 'n Go eWallet, MAE, Samsung Wallet and more. Nothing counts until you tap Add.
-  *Full version only, see [Install](#install).*
-- **Reads receipts**, including item discounts and 5 sen rounding.
-- **Reminds you to pay bills** such as rent and Wi-Fi, then records them for you.
-- **Tracks installments** month by month.
-- **Tracks credit card cashback** and shows where to spend next.
-- **Keeps it light:** no photos stored, three months of records, encrypted backup.
+Most expense apps want you to sign up, sync to their servers or link your bank. Ondi does none of that.
 
-> **Early version.** Some banks' alerts have not been checked against real ones, and not every part has been
-> tried on a phone. [Details](docs/DEVELOPMENT.md#status). Reports are very welcome.
+- 🔒 **Private by design.** Ondi can't go online. It doesn't even ask Android for internet access, and every Lite build is checked for that.
+- 🇲🇾 **Made for how Malaysians pay.** eWallet and bank alerts, SST and 5 sen rounding on receipts, credit card cashback tiers.
+- ⚡ **Less typing.** Ondi fills in the shop, amount and category from your payment alerts and receipts. You just tap **Add**.
+- 🪶 **Light.** No photos stored and only the last three months of records, so it stays small and fast.
+- 💸 **Free and open source.** MIT licence. Read the code, build it yourself, or just download it.
 
 ## A look inside
 
@@ -43,16 +41,27 @@ English · Bahasa Melayu · 中文</p>
 
 <sub>Previews drawn from the app's screens with made-up data. They are not phone screenshots, so small details may differ.</sub>
 
-## Designed to be easy
+## What it does
 
-- **One tap to record.** A found payment comes with shop, amount and category filled in.
-- **You stay in control.** Nothing found automatically counts until you add it.
-- **A friendly nudge.** Ondi the ondeh-ondeh tells you how the month is going, and each recorded day earns a kuih.
-- **Fits your phone.** Layouts adapt to small screens, tablets and large text.
+| | |
+|---|---|
+| 🔔 **Spots payments** | Picks up alerts from apps like Touch 'n Go eWallet, MAE, Samsung Wallet, Grab, ShopeePay, Boost, BigPay, CIMB OCTO and other Malaysian banks. Nothing counts until you tap Add. *Full version only, see [Get Ondi](#get-ondi).* |
+| 🧾 **Reads receipts** | Snap or pick a receipt. Item discounts, service charge, SST and 5 sen rounding are handled. It found the right total on 96.6% of a held-out set of real Malaysian receipts. The photo is never saved. |
+| 📅 **Bills that record themselves** | Rent, Wi-Fi, phone: get a reminder, tap Paid, and it's recorded. |
+| 🔁 **Installments** | Tracks each month of an installment plan for you. |
+| 💳 **Credit card cashback** | Shows how far you are from each cashback tier and where to spend next. Never asks for your card number. |
+| 🔐 **Backup and export** | Encrypted backup and restore, plus CSV or JSON export. |
+| 🍡 **A little fun** | Ondi the ondeh-ondeh tells you how the month is going, and each recorded day earns a kuih. |
 
-## Install
+Layouts adapt to small screens, tablets and large text.
 
-Android 9 or newer.
+## Get Ondi
+
+**Android 9 or newer.** About a minute, no sign-up.
+
+1. **[Download the latest APK](https://github.com/Aug3nst3rn28/Ondi/releases/latest)** on your phone.
+2. Open the file and allow installs from your browser when Android asks.
+3. Open Ondi and record your first expense.
 
 | | Lite | Full |
 |---|---|---|
@@ -60,13 +69,15 @@ Android 9 or newer.
 | Receipts, bills, installments, cards, backup | ✓ | ✓ |
 | Spots payments from alerts | – | ✓ |
 
-**To install Lite:** open the downloaded file on your phone and allow installs from your browser when Android asks.
-
 **Why two versions?** Spotting payments means reading notifications, and Google Play Protect blocks downloaded apps
 that can do that ([Google's explanation](https://developers.google.com/android/play-protect/warning-dev-guidance)).
 Lite can't read them. Please don't switch Play Protect off for the full version: install it from your computer.
 
 Going from one version to the other? Make a backup in Settings first, because they may be signed with different keys.
+
+> **Early version.** Some banks' alerts have not been checked against real ones, and not every part has been
+> tried on a phone. [Details](docs/DEVELOPMENT.md#status). Found something off?
+> [Open an issue](https://github.com/Aug3nst3rn28/Ondi/issues/new/choose). Every report makes Ondi better for everyone.
 
 ## Build it yourself
 
@@ -76,18 +87,26 @@ Going from one version to the other? Make a backup in Settings first, because th
 
 On Windows, `setup-windows.cmd` sets everything up. More in the [developer notes](docs/DEVELOPMENT.md).
 
-## Help out
+## Help make Ondi better
 
-Good first contributions:
+You don't need to write code to help. Good first contributions:
 
 - Add the wording of **your bank's or wallet's** payment alert.
 - Report a **receipt** that was read wrong.
 - Add your **credit card's** cashback table.
-- Improve the Malay or Chinese wording.
+- Improve the **Malay or Chinese** wording.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
 
-**If Ondi helps you, please ⭐ star it.** It helps other Malaysians find it.
+## ⭐ Like Ondi?
+
+A star costs nothing and helps other Malaysians find a private, free way to track their money.
+
+<p align="center">
+<a href="https://github.com/Aug3nst3rn28/Ondi"><img src="https://img.shields.io/badge/Star_Ondi-FFD43B?style=for-the-badge&logo=github&logoColor=black" alt="Star Ondi on GitHub"></a>
+</p>
+
+Sharing it with a friend helps just as much. Terima kasih! 谢谢!
 
 ## Licence
 
