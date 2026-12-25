@@ -39,7 +39,7 @@ import my.ondi.work
 
 /**
  * Ondi's own notification for a payment it found, so it can be checked and added in one tap without opening the app. That tap is
- * the review: nothing is counted without it. Silent, because the wallet or the bank just made a sound for the same payment.
+ * the review: nothing is counted without it. It pops up, but silently: the wallet or the bank just made a sound for the same payment.
  */
 @Singleton
 class PaymentAlerts @Inject constructor(
@@ -97,7 +97,7 @@ class PaymentAlerts @Inject constructor(
         val r = review(id)
         if (r == null || confirm(r) == null) return cancel(listOf(id))
         cancel(r.ids.drop(1))
-        post(r.number, builder().setContentTitle(words.getString(R.string.alert_added, category(r))).setContentText(r.summary).setTimeoutAfter(ADDED_MS))
+        post(r.number, builder().setContentTitle(words.getString(R.string.alert_added, category(r))).setContentText(r.summary).setOnlyAlertOnce(true).setTimeoutAfter(ADDED_MS))
     }
 
     suspend fun dismiss(id: Long) {
@@ -107,7 +107,7 @@ class PaymentAlerts @Inject constructor(
         // Easily hit by mistake, and it wouldn't come back.
         post(
             r.number,
-            builder().setContentTitle(words.getString(R.string.dismissed)).setContentText(r.summary).setTimeoutAfter(UNDO_MS)
+            builder().setContentTitle(words.getString(R.string.dismissed)).setContentText(r.summary).setOnlyAlertOnce(true).setTimeoutAfter(UNDO_MS)
                 .addAction(0, words.getString(R.string.undo), send(UNDO, r)),
         )
     }
@@ -121,17 +121,23 @@ class PaymentAlerts @Inject constructor(
     fun cancel(ids: List<Long>) = ids.forEach { manager.cancel(it.toInt()) }
     fun cancelAll() = manager.cancelAll()
 
-    /** Only the listener needs to see this one. It goes away by itself if nobody takes it back. */
-    fun postTest() = post(0, builder().setContentTitle(words.getString(R.string.test_title)).setContentText(words.getString(R.string.test_text)).setTimeoutAfter(TEST_MS), TEST)
-    fun cancelTest() = manager.cancel(TEST, 0)
+    /** Stays long enough for the user to see it too. Removed first, because Android doesn't show one again that is still there. */
+    fun postTest() {
+        manager.cancel(TEST, 0)
+        post(0, builder().setContentTitle(words.getString(R.string.test_title)).setContentText(words.getString(R.string.test_text)).setTimeoutAfter(TEST_SHOWN_MS), TEST)
+    }
 
     private fun builder() = Notices.builder(app, CHANNEL).setCategory(NotificationCompat.CATEGORY_STATUS)
 
     @SuppressLint("MissingPermission") // checked through [allowed]
     private fun post(number: Int, b: NotificationCompat.Builder, tag: String? = null) {
         if (!allowed) return
-        // Repeating this is harmless, and gives the channel its name in the current language.
-        manager.createNotificationChannel(NotificationChannel(CHANNEL, words.getString(R.string.alerts_channel), NotificationManager.IMPORTANCE_DEFAULT).apply { setSound(null, null) })
+        // Whoever had turned the old one down or off meant these notifications, whatever the channel is called.
+        val old = manager.getNotificationChannel(OLD_CHANNEL)
+        val importance = old?.importance?.takeIf { it < NotificationManager.IMPORTANCE_DEFAULT } ?: NotificationManager.IMPORTANCE_HIGH
+        // Repeating this is harmless, and gives the channel its name in the current language. It never overrides what the user chose.
+        manager.createNotificationChannel(NotificationChannel(CHANNEL, words.getString(R.string.alerts_channel), importance).apply { setSound(null, null) })
+        if (old != null) manager.deleteNotificationChannel(OLD_CHANNEL)
         manager.notify(tag, number, b.build())
     }
 
@@ -148,8 +154,12 @@ class PaymentAlerts @Inject constructor(
         const val UNDO = "my.ondi.UNDO"
         const val IDS = "ids"
         const val TEST = "test"
+        /** How long to wait for the listener to hear it. */
         const val TEST_MS = 6_000L
-        private const val CHANNEL = "payments"
+        private const val TEST_SHOWN_MS = 15_000L
+        private const val CHANNEL = "payments_banner"
+        /** Didn't pop up. Android never lets an app raise that for a channel that exists, so there is a new one. */
+        private const val OLD_CHANNEL = "payments"
         private const val ADDED_MS = 4_000L
         private const val UNDO_MS = 8_000L
     }

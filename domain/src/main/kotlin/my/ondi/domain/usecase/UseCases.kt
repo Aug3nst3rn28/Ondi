@@ -19,6 +19,8 @@ import my.ondi.domain.capture.NotificationParser
 import my.ondi.domain.capture.ParseResult
 import my.ondi.domain.capture.RawNotification
 import my.ondi.domain.capture.SamePurchase
+import my.ondi.domain.card.CardBill
+import my.ondi.domain.card.CardBillCheck
 import my.ondi.domain.card.CardMatch
 import my.ondi.domain.model.Category
 import my.ondi.domain.model.DefaultCategories
@@ -99,7 +101,7 @@ class ObservePendingReviews(
             c.amountSen, c.postedAt, c.merchant, expenses.duplicateCandidates(c.postedAt, DuplicateDetector.WINDOW_MS), byShop,
         )
         // A bill paid a little early. Under the bill's own category, it is recognised when the payment date comes.
-        val byBill = bills.firstOrNull { !it.paused && it.amountSen == c.amountSen && AppTime.noon(it.nextDue) - c.postedAt in 0..DuplicateDetector.WINDOW_MS }
+        val byBill = bills.firstOrNull { !it.paused && !it.isCardBill && it.amountSen == c.amountSen && AppTime.noon(it.nextDue) - c.postedAt in 0..DuplicateDetector.WINDOW_MS }
             ?.categoryId?.takeIf { id -> active.any { it.id == id } }
         val suggested = byShop ?: byBill ?: categories.idFor(DefaultCategories.MISC)
         // Alerts about one purchase were joined already, so what another alert recorded is most likely a purchase of its own.
@@ -128,6 +130,23 @@ class CheckManualDuplicate(private val expenses: ExpenseRepository) {
             ?.takeIf { it.strength == MatchStrength.LIKELY }?.let { expenses.get(it.expenseId) }
 }
 
+/** Whether a new entry looks like the payment of a credit card bill, which would count what was bought with the card twice. */
+class CheckCardBill(private val expenses: ExpenseRepository, private val cards: CardRepository) {
+    suspend operator fun invoke(amountSen: Sen, occurredAt: Long, merchant: String): Boolean {
+        val mine = cards.observeAll().first()
+        if (CardBill.isNamedIn(merchant, mine.map { it.name })) return true
+        val recorded = expenses.observe(ExpenseFilter(toMillis = occurredAt)).first()
+        return CardBill.isMonthTotal(amountSen, AppTime.dateOf(occurredAt), recorded, mine)
+    }
+
+    /** What is recorded already of the bill that [merchant] names. @param cardId the user's own choice of card. @param id the payment, when it is saved already. */
+    suspend fun compare(occurredAt: Long, merchant: String, cardId: Long?, id: Long): CardBillCheck {
+        val mine = cards.observeAll().first()
+        val card = mine.firstOrNull { it.id == cardId } ?: CardBill.cardFor(merchant, mine)
+        return CardBill.check(occurredAt, card, expenses.observe(ExpenseFilter()).first(), mine, id)
+    }
+}
+
 /** Keyword first guess for new merchants and receipt lines. The user's own history always wins over this. */
 object CategoryGuess {
     private val rules = listOf(
@@ -138,7 +157,7 @@ object CategoryGuess {
         "Fuel" to "petronas|shell|petron|caltex|bhp|bhpetrol|setel|ron ?9[57]|diesel",
         "Groceries" to "aeon|lotus|mydin|econsave|jaya grocer|village grocer|nsk|giant|speedmart|speed mart|kk mart|7[- ]?eleven|mynews|family ?mart|rosyam|cold storage|hero market|pasaraya|pasar|beras|telur|susu|milo|gula|minyak|roti gardenia",
         "Mamak" to "mamak|nasi kandar|roti canai|tosai",
-        "Dining" to "restoran|restaurant|kopitiam|cafe|kafe|coffee|tealive|zus|chagee|mixue|starbucks|mcd|mcdonald|kfc|subway|domino|pizza hut|marrybrown|secret recipe|oldtown|sushi|bakery|bistro|steamboat|nasi|mee|teh|kopi|ayam|roti|laksa|gerai|warung|grabfood|foodpanda",
+        "Dining" to "restoran|rest(?:au|a|o|u)rant|kopitiam|cafe|kafe|coffee|tealive|zus|chagee|mixue|starbucks|mcd|mcdonald|kfc|subway|domino|pizza hut|marrybrown|secret recipe|oldtown|sushi|bakery|bistro|steamboat|nasi|mee|teh|kopi|ayam|roti|laksa|gerai|warung|grabfood|foodpanda",
         "Telco" to "unifi|maxis|celcom|digi|celcomdigi|u mobile|umobile|yes 5g|hotlink|tune talk|redone|mobile plan|postpaid|prepaid",
         "Utilities" to "tnb|tenaga|syabas|air selangor|indah water",
         "Rent" to "(?:room|house|home|condo|apartment) rent(?:al)?|sewa|rent",

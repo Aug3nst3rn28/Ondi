@@ -113,6 +113,9 @@ class BillManager(
         repo.addAfterAll(bill, month, bill.payment(month))
     }
 
+    /** The answer to whether this bill pays a credit card. */
+    suspend fun setCardBill(id: Long, on: Boolean) = lock.withLock { repo.get(id)?.let { repo.save(it.copy(cardBill = on)) } }
+
     suspend fun delete(id: Long) = lock.withLock { repo.delete(id) }
 
     private suspend fun addDue() {
@@ -132,6 +135,9 @@ class BillManager(
         }
     }
 
-    private suspend fun find(bill: MonthlyBill, month: YearMonth, taken: Collection<Long>): Long? =
-        BillMatch.find(bill, month, expenses.duplicateCandidates(AppTime.noon(bill.dueIn(month)), DuplicateDetector.WINDOW_MS).filter { it.expenseId !in taken })
+    private suspend fun find(bill: MonthlyBill, month: YearMonth, taken: Collection<Long>): Long? {
+        val due = AppTime.noon(bill.dueIn(month))
+        val recorded = if (bill.isCardBill) expenses.cardBillPayments(due, DuplicateDetector.WINDOW_MS) else expenses.duplicateCandidates(due, DuplicateDetector.WINDOW_MS)
+        return BillMatch.find(bill, month, recorded.filter { it.expenseId !in taken })
+    }
 }

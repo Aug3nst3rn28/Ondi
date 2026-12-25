@@ -175,6 +175,26 @@
     <string name="how_much">多少钱？</string>
     <string name="amount_in_ringgit">金额（令吉）</string>
     <string name="counts_as">%1$s：算作%2$s，回扣 %3$s</string>
+    <string name="card_bill">信用卡账单</string>
+    <string name="not_counted">不计入</string>
+    <string name="card_bill_switch">这是还信用卡账单</string>
+    <string name="card_bill_hint">会留在列表里，但不算作支出，因为刷卡买的东西已经记录过了。</string>
+    <string name="card_bill_ask">这是信用卡账单吗？</string>
+    <string name="card_bill_ask_body">刷卡买的东西已经记录过了，账单再算一次就会重复。</string>
+    <string name="card_bill_yes">不计入支出</string>
+    <string name="card_bill_no">这是支出</string>
+    <string name="card_bill_monthly">金额每个月都不同，填平常的金额就行。如果你在付款日前后自己记录了还款，并写上卡的名称，Ondi 就不会再添加一笔。自动添加的还款不算作支出。打开那笔还款、填上实际金额后，还没记录的部分会计入。</string>
+    <string name="card_bill_counts">刷卡买的东西已经记录过了，所以账单里只有其余的部分算作支出。</string>
+    <string name="card_bill_which">哪张卡？</string>
+    <string name="card_bill_rest">还没记录，算作支出</string>
+    <string name="card_bill_recorded">%1$s，%2$s：已经记录了 %3$s。</string>
+    <string name="card_bill_paid_before">其中 %1$s 之前已经还了。</string>
+    <string name="card_bill_nothing">%1$s，%2$s：没有支出记录。如果有要算作支出的金额，请在这里填写。</string>
+    <string name="card_bill_all_cards">信用卡</string>
+    <string name="card_bill_ask_rest">%1$s，%2$s：已经记录了 %3$s。其余 %4$s 还没记录，所以只有这部分算作支出。</string>
+    <string name="card_bill_ask_nothing">%1$s，%2$s：没有支出记录。如果刷卡买的东西没有记在 Ondi，请选“这是支出”。</string>
+    <string name="card_bill_yes_rest">只计入 %1$s</string>
+    <string name="counted_part">计入 %1$s</string>
 
     <!-- The Monthly tab -->
     <string name="monthly_title">每月付款</string>
@@ -600,6 +620,8 @@
     <string name="test_running">正在测试</string>
     <string name="test_ok">可以了。照常付款，Ondi 识别到付款时会问你。</string>
     <string name="test_failed">Ondi 没有收到通知。请把它的通知使用权关掉再打开，或重启手机，然后再试一次。</string>
+    <string name="test_not_seen">没看到屏幕顶部的测试通知？请在 Ondi 的通知设置里打开“横幅”，并确认“免打扰”已关闭。</string>
+    <string name="alerts_settings">通知设置</string>
     <string name="test_title">Ondi 测试</string>
     <string name="test_text">没有任何付款，这条通知会自动消失。</string>
     <string name="alerts_why">允许 Ondi 显示通知，这样每笔付款点一下就能添加。</string>

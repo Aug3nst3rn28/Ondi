@@ -188,6 +188,74 @@ class RoomRepositoryTest {
         assertEquals(1, all(ExpenseFilter(fromMillis = 2)).size)
     }
 
+    @Test fun aCardBillIsKeptButStaysOutOfEverythingThatCounts() = runBlocking {
+        val misc = categories.idFor("Misc")
+        val id = expenses.save(Expense(amountSen = 90_000, categoryId = misc, paymentMethod = PaymentMethod.BANK_TRANSFER, occurredAt = 1_000, merchant = "Bank"))
+        assertEquals(1, RoomHabitRepository(db).observe().first().spending.size)
+        // Marked afterwards, as someone would who has counted it twice until now.
+        expenses.save(all().single().copy(source = ExpenseSource.CARD_BILL))
+        assertEquals(id to ExpenseSource.CARD_BILL, all().single().let { it.id to it.source })
+        assertEquals(0, all(ExpenseFilter(categoryId = misc)).size)
+        // The part that isn't recorded as purchases does count, and then its category means something.
+        expenses.save(all().single().copy(unrecordedSen = 10_000))
+        assertEquals(listOf(10_000L), all(ExpenseFilter(categoryId = misc)).map { it.spentSen })
+        val new = expenses.save(all().single().copy(id = 0, occurredAt = 900_000_000, unrecordedSen = 77))
+        assertEquals(77L, expenses.get(new)?.unrecordedSen)
+        expenses.delete(new)
+        assertEquals(0, expenses.duplicateCandidates(1_000, 10).size)
+        assertNull(expenses.lastCategoryFor("Bank"))
+        assertEquals(0, RoomHabitRepository(db).observe().first().spending.size)
+    }
+
+    @Test fun aBillThatTurnsOutToPayACardTakesItsPaymentsAlong() = runBlocking {
+        val repo = RoomBillRepository(db, clock)
+        val m = BillManager(repo, expenses, clock)
+        suspend fun add(name: String) =
+            m.save(MonthlyBill(0, name, 50_000, categories.idFor("Misc"), PaymentMethod.BANK_TRANSFER, day = 30, nextMonth = YearMonth.of(2000, 1)), withPast = false)
+        val id = add("HLB credit card")
+        repeat(10) { add("Other $it") } // so that one id begins with another
+        assertNull(repo.get(id)?.cardBill)
+        suspend fun cardBills() = all().filter { it.isCardBill }.map { it.merchant }
+        m.setCardBill(id, true)
+        assertEquals(listOf("HLB credit card"), cardBills())
+        val due = AppTime.noon(LocalDate.parse("2026-06-30"))
+        assertEquals("added by the bill itself", listOf(true), expenses.cardBillPayments(due, 10).map { it.automatic })
+        // Recorded by hand for another amount, so the bill doesn't add July's.
+        val typed = expenses.save(Expense(amountSen = 61_234, categoryId = categories.idFor("Misc"), paymentMethod = PaymentMethod.BANK_TRANSFER, occurredAt = AppTime.noon(LocalDate.parse("2026-07-28")), merchant = "HLB Wise", source = ExpenseSource.CARD_BILL))
+        clock.goTo("2026-07-30")
+        m.reconcile()
+        assertEquals(typed, repo.get(id)?.foundExpenseId)
+        m.setCardBill(id, false)
+        assertEquals("only what the bill added changes back", listOf("HLB Wise"), cardBills())
+    }
+
+    /** Room checks the tables against the entities on opening, so a step that is missing or wrong fails here. */
+    @Test fun aDatabaseFromBeforeCardBillsIsUpgraded() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val schema = org.json.JSONObject(java.io.File("schemas/my.ondi.data.db.OndiDatabase/8.json").readText()).getJSONObject("database")
+        val file = context.getDatabasePath("old.db").apply { parentFile?.mkdirs(); delete() }
+        android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(file, null).use { d ->
+            val tables = schema.getJSONArray("entities")
+            for (i in 0 until tables.length()) {
+                val t = tables.getJSONObject(i)
+                val name = t.getString("tableName")
+                d.execSQL(t.getString("createSql").replace("\${TABLE_NAME}", name))
+                val indices = t.optJSONArray("indices") ?: continue
+                for (k in 0 until indices.length()) d.execSQL(indices.getJSONObject(k).getString("createSql").replace("\${TABLE_NAME}", name))
+            }
+            d.execSQL("INSERT INTO categories (id, name, nameKey, icon, colorArgb, archived, sortOrder) VALUES (1, 'Misc', 'misc', 'x', 0, 0, 0)")
+            d.execSQL("INSERT INTO monthly_bills (id, name, amountSen, categoryId, paymentMethod, day, nextMonth, paused) VALUES (1, 'Credit card', 100, 1, 'CASH', 5, '2026-07', 0)")
+            d.version = 8
+        }
+        val old = Room.databaseBuilder(context, OndiDatabase::class.java, "old.db").addMigrations(*OndiDatabase.MIGRATIONS).allowMainThreadQueries().build()
+        try {
+            val bill = RoomBillRepository(old, clock).all().single()
+            assertEquals("Credit card" to null, bill.name to bill.cardBill)
+        } finally {
+            old.close()
+        }
+    }
+
     @Test fun categoryNamesAreUniqueAndDeletingMovesHistory() = runBlocking {
         val misc = categories.idFor("Misc")
         val fuel = categories.idFor("Fuel")

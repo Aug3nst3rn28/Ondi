@@ -8,6 +8,7 @@ import kotlin.math.abs
 import my.ondi.domain.AppTime
 import my.ondi.domain.capture.DuplicateCandidate
 import my.ondi.domain.capture.DuplicateDetector
+import my.ondi.domain.card.CardBill
 import my.ondi.domain.installment.InstallmentEngine
 import my.ondi.domain.model.Expense
 import my.ondi.domain.model.ExpenseSource
@@ -42,12 +43,16 @@ data class MonthlyBill(
      * Only the reminders look at it. The bill is added on its payment date either way.
      */
     val paidMonth: YearMonth? = null,
+    /** Whether it pays a credit card's bill, which is recorded without counting as spending. Null while the user hasn't said. */
+    val cardBill: Boolean? = null,
 ) {
     init {
         require(day in 1..31) { "day must be 1..31" }
         require(amountSen > 0) { "amount must be positive" }
         require(remindDays == null || remindDays in 0..MAX_REMIND_DAYS) { "remindDays must be 0..$MAX_REMIND_DAYS" }
     }
+
+    val isCardBill: Boolean get() = cardBill == true
 
     val nextDue: LocalDate get() = dueIn(nextMonth)
 
@@ -103,7 +108,7 @@ data class MonthlyBill(
 
     fun payment(month: YearMonth) = Expense(
         amountSen = amountSen, categoryId = categoryId, paymentMethod = paymentMethod, occurredAt = AppTime.noon(dueIn(month)),
-        merchant = name, source = ExpenseSource.BILL, cardId = cardId,
+        merchant = name, source = if (isCardBill) ExpenseSource.CARD_BILL else ExpenseSource.BILL, cardId = cardId.takeIf { !isCardBill },
     )
 
     /** Unique per bill and month. Stored on the expense, so a duplicate is impossible at the DB level. */
@@ -131,9 +136,18 @@ data class Reminders(val toPay: List<DueBill>, val show: List<DueBill>, val next
 
 /** Finds a payment the user recorded themselves, typed in or from an alert, so the bill isn't counted on top of it. */
 object BillMatch {
-    /** @param recorded what is there within [DuplicateDetector.WINDOW_MS] of the payment date. */
+    /**
+     * @param recorded what is there within [DuplicateDetector.WINDOW_MS] of the payment date: payments of card bills when [bill] is one,
+     * and otherwise everything else.
+     */
     fun find(bill: MonthlyBill, month: YearMonth, recorded: List<DuplicateCandidate>): Long? {
         val due = AppTime.noon(bill.dueIn(month))
+        // What a card bill comes to is different every month, so the name of the card will do.
+        if (bill.isCardBill) return recorded
+            .filter { !it.automatic && abs(it.occurredAt - due) <= DuplicateDetector.WINDOW_MS }
+            .filter { it.amountSen == bill.amountSen || CardBill.isSameCard(bill.name, it.merchant) }
+            .minWithOrNull(compareByDescending<DuplicateCandidate> { it.amountSen == bill.amountSen }.thenBy { abs(it.occurredAt - due) })
+            ?.expenseId
         return recorded
             .filter { !it.automatic && it.amountSen == bill.amountSen && abs(it.occurredAt - due) <= DuplicateDetector.WINDOW_MS }
             .map { it to DuplicateDetector.similarity(bill.name, it.merchant) }

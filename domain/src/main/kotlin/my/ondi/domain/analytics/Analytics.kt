@@ -52,12 +52,12 @@ object Analytics {
         bills: List<MonthlyBill> = emptyList(),
     ): MonthSummary {
         val kept = Retention.fullMonths(today)
-        val dated = expenses.map { AppTime.dateOf(it.occurredAt) to it }
+        val dated = expenses.filter { it.spentSen > 0 }.map { AppTime.dateOf(it.occurredAt) to it.copy(amountSen = it.spentSen) }
         val byMonth = dated.groupBy({ YearMonth.from(it.first) }, { it.second })
         val current = byMonth[month].orEmpty()
         val spent = current.sumOf { it.amountSen }
-        val stillDue = plans.sumOf { (plan, postings) -> stillDueIn(month, plan, postings) } + bills.filter { !it.paused && it.nextMonth == month }.sumOf { it.amountSen }
-        val found = bills.mapNotNull { it.foundExpenseId }
+        val stillDue = plans.sumOf { (plan, postings) -> stillDueIn(month, plan, postings) } + bills.filter { !it.paused && !it.isCardBill && it.nextMonth == month }.sumOf { it.amountSen }
+        val found = bills.filter { !it.isCardBill }.mapNotNull { it.foundExpenseId }
         val committed = stillDue + plans.sumOf { (_, postings) -> postedIn(month, postings) } +
             current.filter { it.source == ExpenseSource.BILL || it.id in found }.sumOf { it.amountSen }
         val denominator = budgetSen?.takeIf { it > 0 } ?: spent

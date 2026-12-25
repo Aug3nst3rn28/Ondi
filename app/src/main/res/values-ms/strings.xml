@@ -175,6 +175,26 @@
     <string name="how_much">Berapa?</string>
     <string name="amount_in_ringgit">Jumlah dalam ringgit</string>
     <string name="counts_as">%1$s: dikira sebagai %2$s, pulangan %3$s</string>
+    <string name="card_bill">Bil kad kredit</string>
+    <string name="not_counted">Tidak dikira</string>
+    <string name="card_bill_switch">Ini bayaran bil kad kredit</string>
+    <string name="card_bill_hint">Ia kekal dalam senarai tetapi tidak dikira sebagai belanja, kerana apa yang dibeli dengan kad itu sudah dicatat.</string>
+    <string name="card_bill_ask">Adakah ini bil kad kredit anda?</string>
+    <string name="card_bill_ask_body">Apa yang anda beli dengan kad itu sudah dicatat. Jika bilnya dikira juga, ia dikira dua kali.</string>
+    <string name="card_bill_yes">Jangan kira</string>
+    <string name="card_bill_no">Ini belanja</string>
+    <string name="card_bill_monthly">Jumlahnya berubah setiap bulan, jadi letak sahaja jumlah biasa anda. Jika anda sendiri mencatat bayaran dengan nama kad itu sekitar tarikhnya, Ondi tidak akan menambah satu lagi. Ia tidak dikira sebagai belanja. Jika anda membuka bayaran itu dan memasukkan jumlah sebenar, bahagian yang belum dicatat akan dikira.</string>
+    <string name="card_bill_counts">Apa yang dibeli dengan kad itu sudah dicatat, jadi hanya baki bil dikira sebagai belanja.</string>
+    <string name="card_bill_which">Kad yang mana?</string>
+    <string name="card_bill_rest">Belum dicatat, dikira sebagai belanja</string>
+    <string name="card_bill_recorded">%1$s, %2$s: %3$s sudah dicatat.</string>
+    <string name="card_bill_paid_before">%1$s daripadanya sudah dibayar sebelum ini.</string>
+    <string name="card_bill_nothing">%1$s, %2$s: tiada apa-apa dicatat. Masukkan jumlah yang patut dikira sebagai belanja, jika ada.</string>
+    <string name="card_bill_all_cards">Kad kredit</string>
+    <string name="card_bill_ask_rest">%1$s, %2$s: %3$s sudah dicatat. Baki %4$s belum, jadi hanya itu yang dikira sebagai belanja.</string>
+    <string name="card_bill_ask_nothing">%1$s, %2$s: tiada apa-apa dicatat. Jika pembelian anda tiada dalam Ondi, pilih “Ini belanja”.</string>
+    <string name="card_bill_yes_rest">Kira %1$s sahaja</string>
+    <string name="counted_part">%1$s dikira</string>
 
     <!-- The Monthly tab -->
     <string name="monthly_title">Bayaran bulanan</string>
@@ -600,6 +620,8 @@
     <string name="test_running">Sedang menguji</string>
     <string name="test_ok">Berfungsi. Bayar seperti biasa, dan Ondi akan bertanya tentang setiap bayaran yang dikesan.</string>
     <string name="test_failed">Ondi tidak menerima makluman itu. Matikan dan hidupkan semula akses pemberitahuannya, atau mulakan semula telefon, kemudian cuba sekali lagi.</string>
+    <string name="test_not_seen">Tidak nampak ujian itu di bahagian atas skrin? Hidupkan sepanduk untuk Ondi dalam tetapan pemberitahuannya, dan pastikan Jangan Ganggu dimatikan.</string>
+    <string name="alerts_settings">Tetapan pemberitahuan</string>
     <string name="test_title">Ujian daripada Ondi</string>
     <string name="test_text">Tiada bayaran dibuat. Ini akan hilang sendiri.</string>
     <string name="alerts_why">Benarkan Ondi memaparkan pemberitahuan supaya anda boleh menambah setiap bayaran dengan satu ketikan.</string>

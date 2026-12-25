@@ -1,4 +1,4 @@
--- Reference copy of database version 8, made from the file Room writes to data/schemas/ on each build.
+-- Reference copy of database version 11, made from the file Room writes to data/schemas/ on each build.
 -- That file is the authoritative one.
 
 CREATE TABLE categories (
@@ -27,6 +27,7 @@ CREATE TABLE expenses (
   "idempotencyKey" TEXT,
   "createdAt" INTEGER NOT NULL,
   "updatedAt" INTEGER NOT NULL,
+  "unrecordedSen" INTEGER,
   FOREIGN KEY("categoryId") REFERENCES "categories"("id") ON DELETE RESTRICT,
   FOREIGN KEY("cardId") REFERENCES "credit_cards"("id") ON DELETE SET NULL
 );
@@ -93,6 +94,7 @@ CREATE TABLE monthly_bills (
   "remindDays" INTEGER,
   "remindedOn" TEXT,
   "paidMonth" TEXT,
+  "cardBill" INTEGER,
   FOREIGN KEY("categoryId") REFERENCES "categories"("id") ON DELETE RESTRICT,
   FOREIGN KEY("cardId") REFERENCES "credit_cards"("id") ON DELETE SET NULL,
   FOREIGN KEY("foundExpenseId") REFERENCES "expenses"("id") ON DELETE SET NULL

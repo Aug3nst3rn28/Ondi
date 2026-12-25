@@ -79,7 +79,22 @@ class AnalyticsExportBackupTest {
         val out = StringBuilder()
         ExpenseExport.writeCsv(out, listOf(e("2026-12-01", 1250, merchant = "=HYPERLINK(\"x\")", note = "a,b\nc")), { "Dining & Mamak" }, { "Cash" })
         val body = out.toString().substringAfter("\r\n")
-        assertEquals("1,2026-12-01,12:00,12.50,Dining & Mamak,Cash,\"'=HYPERLINK(\"\"x\"\")\",\"a,b\nc\",a;b,manual\r\n", body)
+        assertEquals("1,2026-12-01,12:00,12.50,Dining & Mamak,Cash,\"'=HYPERLINK(\"\"x\"\")\",\"a,b\nc\",a;b,manual,\r\n", body)
+    }
+
+    @Test fun `exports add up to what was spent, with card bills set apart`() {
+        val list = listOf(e("2026-12-01", 1250), e("2026-12-05", 90_000, merchant = "HLB").copy(source = ExpenseSource.CARD_BILL))
+        val csv = StringBuilder().also { o -> ExpenseExport.writeCsv(o, list, { "Misc" }, { "Cash" }) }.trim('\uFEFF').trim().split("\r\n").map { it.split(",") }
+        val amount = csv[0].indexOf("amount_myr")
+        assertEquals(listOf("12.50", "0.00"), csv.drop(1).map { it[amount] })
+        assertEquals(listOf("", "900.00"), csv.drop(1).map { it[csv[0].indexOf("card_bill_myr")] })
+        assertEquals("", csv[2][csv[0].indexOf("category")])
+        val json = StringBuilder().also { ExpenseExport.writeJson(it, list, 0, { "Misc" }, { null }) }
+        assertEquals(listOf("1250", "0"), Regex("\"amountSen\":(\\d+)").findAll(json).map { it.groupValues[1] }.toList())
+        assertEquals(listOf("90000"), Regex("\"cardBillSen\":(\\d+)").findAll(json).map { it.groupValues[1] }.toList())
+        val part = listOf(list[1].copy(unrecordedSen = 10_000))
+        val row = StringBuilder().also { ExpenseExport.writeCsv(it, part, { "Misc" }, { "Bank" }) }.lines()[1].split(",")
+        assertEquals("what counts, its category, and all that was paid", listOf("100.00", "Misc", "900.00"), listOf(row[3], row[4], row[10].trim()))
     }
 
     @Test fun `json escapes control characters`() {
