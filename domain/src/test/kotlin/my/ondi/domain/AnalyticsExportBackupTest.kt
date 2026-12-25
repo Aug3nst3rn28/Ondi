@@ -92,6 +92,9 @@ class AnalyticsExportBackupTest {
         val json = StringBuilder().also { ExpenseExport.writeJson(it, list, 0, { "Misc" }, { null }) }
         assertEquals(listOf("1250", "0"), Regex("\"amountSen\":(\\d+)").findAll(json).map { it.groupValues[1] }.toList())
         assertEquals(listOf("90000"), Regex("\"cardBillSen\":(\\d+)").findAll(json).map { it.groupValues[1] }.toList())
+        val part = listOf(list[1].copy(unrecordedSen = 10_000))
+        val row = StringBuilder().also { ExpenseExport.writeCsv(it, part, { "Misc" }, { "Bank" }) }.lines()[1].split(",")
+        assertEquals("what counts, its category, and all that was paid", listOf("100.00", "Misc", "900.00"), listOf(row[3], row[4], row[10].trim()))
     }
 
     @Test fun `json escapes control characters`() {

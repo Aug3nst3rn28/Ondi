@@ -56,7 +56,7 @@ import my.ondi.domain.repository.PlanWithPostings
 private suspend fun OndiDatabase.insertExpense(e: Expense, now: Long, key: String? = null): Long {
     require(e.amountSen > 0) { "amount must be positive" }
     val id = expenses().insert(
-        ExpenseEntity(0, e.amountSen, e.categoryId, e.paymentMethod, e.occurredAt, e.merchant.trim(), e.note.trim(), e.source, e.receiptId, e.cardId, key, now, now),
+        ExpenseEntity(0, e.amountSen, e.categoryId, e.paymentMethod, e.occurredAt, e.merchant.trim(), e.note.trim(), e.source, e.receiptId, e.cardId, key, now, now, e.unrecordedSen),
     )
     writeTags(id, e.tags)
     return id
@@ -90,7 +90,7 @@ class RoomExpenseRepository @Inject constructor(
             db.insertExpense(expense, now)
         } else {
             require(expense.amountSen > 0)
-            with(expense) { dao.updateEditable(id, amountSen, categoryId, paymentMethod, occurredAt, merchant.trim(), note.trim(), source, receiptId, cardId, now) }
+            with(expense) { dao.updateEditable(id, amountSen, categoryId, paymentMethod, occurredAt, merchant.trim(), note.trim(), source, receiptId, cardId, unrecordedSen, now) }
             db.writeTags(expense.id, expense.tags)
             expense.id
         }

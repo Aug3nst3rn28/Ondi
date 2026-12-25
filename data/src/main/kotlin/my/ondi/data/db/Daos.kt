@@ -79,7 +79,7 @@ interface ExpenseDao {
         SELECT * FROM expenses e
         WHERE (:from IS NULL OR e.occurredAt >= :from)
           AND (:to IS NULL OR e.occurredAt < :to)
-          AND (:categoryId IS NULL OR (e.categoryId = :categoryId AND e.source != 'CARD_BILL'))
+          AND (:categoryId IS NULL OR (e.categoryId = :categoryId AND (e.source != 'CARD_BILL' OR e.unrecordedSen > 0)))
           AND (:method IS NULL OR e.paymentMethod = :method)
           AND (:cardId IS NULL OR e.cardId = :cardId)
           AND (:like = '' OR e.merchant LIKE :like ESCAPE '\' OR e.note LIKE :like ESCAPE '\'
@@ -106,11 +106,11 @@ interface ExpenseDao {
     /** Leaves idempotencyKey and createdAt alone. */
     @Query(
         "UPDATE expenses SET amountSen = :amountSen, categoryId = :categoryId, paymentMethod = :method, occurredAt = :occurredAt, " +
-            "merchant = :merchant, note = :note, source = :source, receiptId = :receiptId, cardId = :cardId, updatedAt = :now WHERE id = :id",
+            "merchant = :merchant, note = :note, source = :source, receiptId = :receiptId, cardId = :cardId, unrecordedSen = :unrecordedSen, updatedAt = :now WHERE id = :id",
     )
     suspend fun updateEditable(
         id: Long, amountSen: Long, categoryId: Long, method: PaymentMethod, occurredAt: Long,
-        merchant: String, note: String, source: ExpenseSource, receiptId: Long?, cardId: Long?, now: Long,
+        merchant: String, note: String, source: ExpenseSource, receiptId: Long?, cardId: Long?, unrecordedSen: Long?, now: Long,
     )
 
     @Query("DELETE FROM expenses WHERE id = :id")

@@ -123,7 +123,7 @@ class ExpensesViewModel @Inject constructor(
     val exported = exportedChannel.receiveAsFlow()
 
     val state = combine(filter.flatMapLatest { expenses.observe(it.toDomain()) }, categories.observeAll(), cards.observeAll()) { list, c, k ->
-        ExpensesState(list.groupBy { AppTime.dateOf(it.occurredAt) }.toList(), list.count { !it.isCardBill }, list.spentSen, c.associateBy { it.id }, k)
+        ExpensesState(list.groupBy { AppTime.dateOf(it.occurredAt) }.toList(), list.count { it.spentSen > 0 }, list.spentSen, c.associateBy { it.id }, k)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val today: LocalDate get() = AppTime.today(clock)
@@ -251,7 +251,7 @@ private fun ExpenseRow(e: Expense, c: Category?, cards: List<CreditCard>, onClic
     if (e.isCardBill) {
         InfoRow(
             title = e.merchant.ifEmpty { stringResource(R.string.card_bill) },
-            subtitle = "${stringResource(R.string.not_counted)} · ${e.paidWith(cards, LocalResources.current)}",
+            subtitle = "${if (e.spentSen > 0) stringResource(R.string.counted_part, Money.format(e.spentSen)) else stringResource(R.string.not_counted)} · ${e.paidWith(cards, LocalResources.current)}",
             onClick = onClick, leading = { EmojiDot("💳", 0) }, amount = Money.format(e.amountSen),
         )
         return

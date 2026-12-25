@@ -1,4 +1,4 @@
--- Reference copy of database version 10, made from the file Room writes to data/schemas/ on each build.
+-- Reference copy of database version 11, made from the file Room writes to data/schemas/ on each build.
 -- That file is the authoritative one.
 
 CREATE TABLE categories (
@@ -27,6 +27,7 @@ CREATE TABLE expenses (
   "idempotencyKey" TEXT,
   "createdAt" INTEGER NOT NULL,
   "updatedAt" INTEGER NOT NULL,
+  "unrecordedSen" INTEGER,
   FOREIGN KEY("categoryId") REFERENCES "categories"("id") ON DELETE RESTRICT,
   FOREIGN KEY("cardId") REFERENCES "credit_cards"("id") ON DELETE SET NULL
 );

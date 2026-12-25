@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -49,7 +51,11 @@ import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -57,6 +63,7 @@ import my.ondi.R
 import my.ondi.data.prefs.SettingsStore
 import my.ondi.domain.AppTime
 import my.ondi.domain.Retention
+import my.ondi.domain.card.CardBillCheck
 import my.ondi.domain.card.CreditCard
 import my.ondi.domain.model.DefaultCategories
 import my.ondi.domain.model.Expense
@@ -69,6 +76,7 @@ import my.ondi.domain.repository.ExpenseRepository
 import my.ondi.domain.usecase.CategoryGuess
 import my.ondi.domain.usecase.CheckCardBill
 import my.ondi.domain.usecase.CheckManualDuplicate
+import my.ondi.ui.common.AmountField
 import my.ondi.ui.common.AppIcon
 import my.ondi.ui.common.Ask
 import my.ondi.ui.common.CardPage
@@ -107,22 +115,36 @@ data class EntryForm(
     val saving: Boolean = false,
     val done: Boolean = false,
     val duplicate: Expense? = null,
-    /** Asking whether this pays a credit card bill. */
-    val askCardBill: Boolean = false,
+    /** Asking whether this pays a credit card bill, with what is recorded of it already. */
+    val askCardBill: CardBillCheck? = null,
     /** The user said that it doesn't. */
     val notCardBill: Boolean = false,
+    /** The card whose bill this is, when the user picked it. Otherwise its name decides. */
+    val billCardId: Long? = null,
+    val billCheck: CardBillCheck? = null,
+    /** How much of the bill counts as spending. Follows [billCheck] until it is changed by hand. */
+    val rest: String = "",
+    val restTouched: Boolean = false,
+    /** What [rest] was saved for. It is only worked out again once one of these changes. */
+    val restFor: BillFacts? = null,
 ) {
     val isCardBill: Boolean get() = source == ExpenseSource.CARD_BILL
     val amountSen: Long? get() = Money.parse(amount)?.takeIf { it > 0 }
     val canSave: Boolean get() = loaded && !saving && amountSen != null && (categoryId != null || isCardBill)
+    val at: Long get() = date.atTime(time).atZone(AppTime.ZONE).toInstant().toEpochMilli()
+    val billFacts: BillFacts get() = BillFacts(amountSen ?: 0, at, merchant, billCardId)
+    val keepsRest: Boolean get() = restTouched || restFor == billFacts
 }
+
+/** What decides how much of a credit card bill is recorded already. */
+data class BillFacts(val amountSen: Long, val at: Long, val merchant: String, val cardId: Long?)
 
 @HiltViewModel
 class EntryViewModel @Inject constructor(
     private val expenses: ExpenseRepository,
     private val settings: SettingsStore,
     private val findDuplicate: CheckManualDuplicate,
-    private val looksLikeCardBill: CheckCardBill,
+    private val cardBills: CheckCardBill,
     private val clock: Clock,
     private val cardRepo: CardRepository,
     private val categoryRepo: CategoryRepository,
@@ -134,6 +156,17 @@ class EntryViewModel @Inject constructor(
     private var categoryTouched = false
     /** What the expense was before it was marked as a card bill. */
     private var otherSource = ExpenseSource.MANUAL
+
+    init {
+        viewModelScope.launch {
+            form.filter { it.loaded && it.isCardBill }.map { it.billFacts }.distinctUntilChanged().collectLatest { x ->
+                val check = cardBills.compare(x.at, x.merchant, x.cardId, form.value.id)
+                change { f ->
+                    if (f.billFacts != x) f else f.copy(billCheck = check, rest = if (f.keepsRest) f.rest else Money.toPlain(check.unrecorded(x.amountSen)))
+                }
+            }
+        }
+    }
 
     /** [day] is set when a missed day is being filled in. */
     fun load(id: Long, day: LocalDate?) {
@@ -154,8 +187,8 @@ class EntryViewModel @Inject constructor(
                 val at = Instant.ofEpochMilli(e.occurredAt).atZone(AppTime.ZONE)
                 EntryForm(
                     e.id, Money.toPlain(e.amountSen), e.categoryId, e.paymentMethod, e.cardId, at.toLocalDate(), at.toLocalTime(), e.merchant, e.note,
-                    e.tags.joinToString(" "), e.receiptId, e.source, loaded = true,
-                )
+                    e.tags.joinToString(" "), e.receiptId, e.source, loaded = true, rest = e.unrecordedSen?.let(Money::toPlain).orEmpty(),
+                ).let { f -> if (e.unrecordedSen == null) f else f.copy(restFor = f.billFacts) }
             }
         }
     }
@@ -172,10 +205,13 @@ class EntryViewModel @Inject constructor(
         }
     }
 
+    fun pickBillCard(id: Long) = change { it.copy(billCardId = id, restTouched = false) }
+    fun changeRest(text: String) = change { it.copy(rest = text, restTouched = true) }
+
     /** The answer to [EntryForm.askCardBill]. Either way the entry is saved. */
     fun answerCardBill(yes: Boolean) {
         if (yes) setCardBill(true)
-        change { it.copy(askCardBill = false, notCardBill = !yes) }
+        change { it.copy(askCardBill = null, notCardBill = !yes) }
         save()
     }
 
@@ -195,12 +231,13 @@ class EntryViewModel @Inject constructor(
         val f = form.value
         if (!f.canSave) return@launch
         val sen = f.amountSen ?: return@launch
-        change { it.copy(saving = true, duplicate = null, askCardBill = false) }
+        change { it.copy(saving = true, duplicate = null, askCardBill = null) }
         // Every record has a category, but nothing shows the one of a card bill.
         val categoryId = f.categoryId ?: categoryRepo.idFor(DefaultCategories.MISC)
-        val at = f.date.atTime(f.time).atZone(AppTime.ZONE).toInstant().toEpochMilli()
-        if (f.id == 0L && !f.isCardBill && !f.notCardBill && !ignoreDuplicate && looksLikeCardBill(sen, at, f.merchant)) {
-            change { it.copy(saving = false, askCardBill = true) }
+        val at = f.at
+        if (f.id == 0L && !f.isCardBill && !f.notCardBill && !ignoreDuplicate && cardBills(sen, at, f.merchant)) {
+            val check = cardBills.compare(at, f.merchant, null, f.id)
+            change { it.copy(saving = false, askCardBill = check) }
             return@launch
         }
         if (f.id == 0L && !f.isCardBill && !ignoreDuplicate) {
@@ -210,7 +247,14 @@ class EntryViewModel @Inject constructor(
                 return@launch
             }
         }
-        expenses.save(Expense(f.id, sen, categoryId, f.method, at, f.merchant, f.note, f.tags.split(' ', ',').filter { it.isNotBlank() }, f.source, f.receiptId, f.cardId.takeIf { !f.isCardBill }))
+        val rest = when {
+            !f.isCardBill -> null
+            f.keepsRest -> (Money.parse(f.rest) ?: 0).coerceIn(0, sen)
+            else -> cardBills.compare(at, f.merchant, f.billCardId, f.id).unrecorded(sen)
+        }
+        expenses.save(
+            Expense(f.id, sen, categoryId, f.method, at, f.merchant, f.note, f.tags.split(' ', ',').filter { it.isNotBlank() }, f.source, f.receiptId, f.cardId.takeIf { !f.isCardBill }, rest),
+        )
         if (f.id == 0L && !f.isCardBill) settings.setLastPayment(f.method, f.cardId)
         change { it.copy(saving = false, done = true) }
     }
@@ -248,9 +292,11 @@ fun EntryScreen(id: Long, day: String?, onBack: () -> Unit, onScan: () -> Unit, 
                 // An archived category still shows on something that already uses it.
                 if (!f.isCardBill) CategoryGrid(cats.filter { !it.archived || it.id == f.categoryId }, f.categoryId, { vm.pickCategory(it) })
                 if (f.source != ExpenseSource.INSTALLMENT) InfoRow(
-                    stringResource(R.string.card_bill_switch), subtitle = stringResource(R.string.card_bill_hint),
+                    stringResource(R.string.card_bill_switch), subtitle = stringResource(R.string.card_bill_counts),
                     trailing = { Switch(f.isCardBill, { vm.setCardBill(it) }) },
                 )
+                if (f.isCardBill) RestOfBill(f, cards, vm::pickBillCard, vm::changeRest)
+                if (f.isCardBill && (Money.parse(f.rest) ?: 0) > 0) CategoryGrid(cats.filter { !it.archived || it.id == f.categoryId }, f.categoryId, { vm.pickCategory(it) })
             }
             SectionCard {
                 PickerRow(stringResource(R.string.payment_method), paidWith(f.method, f.cardId, cards, words), { sheet = EntrySheet.METHOD })
@@ -288,10 +334,19 @@ fun EntryScreen(id: Long, day: String?, onBack: () -> Unit, onScan: () -> Unit, 
         )
         null -> Unit
     }
-    if (f.askCardBill) Ask(
-        stringResource(R.string.card_bill_ask), stringResource(R.string.card_bill_ask_body), stringResource(R.string.card_bill_yes),
-        { vm.answerCardBill(true) }, { vm.change { it.copy(askCardBill = false) } }, dismiss = stringResource(R.string.go_back),
-    ) { TextButton(onClick = { vm.answerCardBill(false) }) { Text(stringResource(R.string.card_bill_no)) } }
+    f.askCardBill?.let { check ->
+        val rest = check.unrecorded(f.amountSen ?: 0)
+        Ask(
+            stringResource(R.string.card_bill_ask),
+            when {
+                check.recordedSen == 0L -> stringResource(R.string.card_bill_ask_nothing, check.cardName(), check.period())
+                rest > 0 -> stringResource(R.string.card_bill_ask_rest, check.cardName(), check.period(), Money.format(check.recordedSen), Money.format(rest))
+                else -> stringResource(R.string.card_bill_ask_body)
+            },
+            if (rest > 0) stringResource(R.string.card_bill_yes_rest, Money.format(rest)) else stringResource(R.string.card_bill_yes),
+            { vm.answerCardBill(true) }, { vm.change { it.copy(askCardBill = null) } }, dismiss = stringResource(R.string.go_back),
+        ) { TextButton(onClick = { vm.answerCardBill(false) }) { Text(stringResource(R.string.card_bill_no)) } }
+    }
     f.duplicate?.let { d ->
         val saved = AppTime.dateOf(d.occurredAt).format(dates.day)
         Ask(
@@ -304,6 +359,32 @@ fun EntryScreen(id: Long, day: String?, onBack: () -> Unit, onScan: () -> Unit, 
             stringResource(R.string.save_anyway), { vm.save(ignoreDuplicate = true) }, { vm.change { it.copy(duplicate = null) } }, dismiss = stringResource(R.string.go_back),
         )
     }
+}
+
+@Composable
+private fun CardBillCheck.cardName(): String = card?.name ?: stringResource(R.string.card_bill_all_cards)
+
+@Composable
+private fun CardBillCheck.period(): String = OndiTheme.dates.dayShort.let { stringResource(R.string.range, month.first.format(it), month.last.format(it)) }
+
+/** What of a card bill counts as spending, and why. The amount can be changed: Ondi can't know about an unpaid rest from the month before. */
+@Composable
+private fun RestOfBill(f: EntryForm, cards: List<CreditCard>, onCard: (Long) -> Unit, onRest: (String) -> Unit) {
+    val check = f.billCheck ?: return
+    if (cards.size > 1) {
+        Text(stringResource(R.string.card_bill_which))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            cards.forEach { c -> FilterChip(c.id == check.card?.id, { onCard(c.id) }, { Text(c.name) }) }
+        }
+    }
+    AmountField(f.rest, onRest, stringResource(R.string.card_bill_rest))
+    Quiet(
+        if (check.recordedSen == 0L) stringResource(R.string.card_bill_nothing, check.cardName(), check.period())
+        else listOfNotNull(
+            stringResource(R.string.card_bill_recorded, check.cardName(), check.period(), Money.format(check.recordedSen)),
+            if (check.paidBeforeSen > 0) stringResource(R.string.card_bill_paid_before, Money.format(check.paidBeforeSen)) else null,
+        ).joinToString(" "),
+    )
 }
 
 /** Which line of the card's cashback table this will land on, so a surprise shows up before saving instead of on the statement. */

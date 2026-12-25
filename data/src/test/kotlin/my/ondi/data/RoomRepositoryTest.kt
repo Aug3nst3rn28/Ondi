@@ -196,6 +196,12 @@ class RoomRepositoryTest {
         expenses.save(all().single().copy(source = ExpenseSource.CARD_BILL))
         assertEquals(id to ExpenseSource.CARD_BILL, all().single().let { it.id to it.source })
         assertEquals(0, all(ExpenseFilter(categoryId = misc)).size)
+        // The part that isn't recorded as purchases does count, and then its category means something.
+        expenses.save(all().single().copy(unrecordedSen = 10_000))
+        assertEquals(listOf(10_000L), all(ExpenseFilter(categoryId = misc)).map { it.spentSen })
+        val new = expenses.save(all().single().copy(id = 0, occurredAt = 900_000_000, unrecordedSen = 77))
+        assertEquals(77L, expenses.get(new)?.unrecordedSen)
+        expenses.delete(new)
         assertEquals(0, expenses.duplicateCandidates(1_000, 10).size)
         assertNull(expenses.lastCategoryFor("Bank"))
         assertEquals(0, RoomHabitRepository(db).observe().first().spending.size)

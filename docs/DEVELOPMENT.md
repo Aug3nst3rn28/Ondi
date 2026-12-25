@@ -9,7 +9,7 @@ The app was first called KiraDuit. Backups made under that name still restore.
 
 | Part | Checked how |
 |---|---|
-| Money, monthly bills, installments, credit cards, tax, parsers, analytics, export, encryption, kuih tray | 168 unit tests, all passing (the 2 that need the SROIE set are skipped without it) |
+| Money, monthly bills, installments, credit cards, tax, parsers, analytics, export, encryption, kuih tray | 173 unit tests, all passing (the 2 that need the SROIE set are skipped without it) |
 | Receipt reading | 624 real Malaysian receipts, see below. The second text reader on photos of 157 of them, **not on a phone yet** |
 | Payment detection | The sentences real apps send, see below. The way from an alert to a saved expense, run on a PC |
 | Database, 3-month clean-up, backup and restore, upgrading an old KiraDuit backup | Room's own code run against SQLite on a PC, for Android 9 and 16 |
@@ -160,12 +160,18 @@ The theme is a kuih stall. Colours, fonts and shapes are in `ui/theme/Theme.kt`,
 - "This pays a credit card bill" on the expense form sets it, also on an expense that was saved before.
 - `CheckCardBill` asks about a new expense that is named like a card bill or after one of the user's cards, or whose amount is
   exactly what went on a card in one of the last two months that are over. Fees and interest are spending.
+- What was paid beyond the recorded purchases counts as spending (`Expense.unrecordedSen`): paying 220 when 120 is recorded counts 100.
+  `CardBill.check` compares with the card's last month that is over, less what earlier payments of the same bill covered. The card is the
+  one the payment is named after, the only one there is, or the one picked on the form. The form shows the amount and it can be changed.
+- It is worked out when the payment is saved, not on every look: purchases older than three months are deleted, which would make it grow.
+  A purchase added to that month later doesn't change it. When nothing at all is recorded for the card, nothing counts until the user says so.
+- Add up `spentSen`, never `amountSen`.
 - A monthly bill can be one too (`MonthlyBill.cardBill`): it reminds and records as usual, without counting. The switch on its form
   follows the name until it is touched. Bills from before that are asked about on the Monthly tab, and the answer goes for the
   payments they have added already.
 - Such a bill moves on without adding a payment when one was recorded by hand within 7 days, for the same amount or named after the
   same card, because what a card bill comes to is different every month.
-- In exports `amount_myr` and `amountSen` are 0 for these payments, so they add up to what was spent. What was paid is in
+- In exports `amount_myr` and `amountSen` only have the part of these payments that counts, so they add up to what was spent. What was paid is in
   `card_bill_myr` and `cardBillSen`.
 
 **Installments**
@@ -208,7 +214,7 @@ A phone's OCR adds its own mistakes, so expect lower on creased or faded paper. 
 and won't save without asking. The set dates from before SST; `ReceiptLayoutsTest` covers SST and newer layouts.
 To re-measure after a change, see `ReceiptBenchmarkTest`.
 
-**Migrations.** The schema is at version 10; `OndiDatabase.kt` holds the migrations and how to add one. There is no
+**Migrations.** The schema is at version 11; `OndiDatabase.kt` holds the migrations and how to add one. There is no
 destructive fallback. Commit the `data/schemas/` files that the build generates.
 
 **Backup** is an encrypted zip (AES-256-GCM, PBKDF2 with 600,000 rounds) of the database. Backups made while the app was called
@@ -232,7 +238,8 @@ on again and reminders come at 9:00 AM. CSV and JSON exports are not encrypted. 
 
 Turn it on from the card on the home screen, or in Settings > Auto-detect payments. When one of the ticked apps alerts about a
 payment, Ondi shows its own notification with the shop, amount, category and card filled in: Add, Change or Dismiss. Nothing
-counts until it is added, and whatever isn't answered waits under "Payments to review".
+counts until it is added, and whatever isn't answered waits under "Payments to review". It pops up without a sound. Huawei and some
+others leave banners off for apps they don't know, so the test on the setup screen stays up for 15 seconds and says where to turn them on.
 
 1. `PaymentNotificationListener` gets the alert from Android. Alerts from apps that aren't ticked are dropped unread.
 2. `HeuristicNotificationParser` finds the amount, shop, reference and way to pay, or decides it isn't a payment

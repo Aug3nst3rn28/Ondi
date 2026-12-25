@@ -58,6 +58,8 @@ data class ExpenseEntity(
     val idempotencyKey: String?,
     val createdAt: Long,
     val updatedAt: Long,
+    /** For the payment of a credit card bill: the part that counts as spending. Null until it was worked out. */
+    val unrecordedSen: Long?,
 )
 
 @Entity(
