@@ -13,3 +13,4 @@ app/release/
 *.aab
 keystore.properties
 _to_delete/
+app/lite/

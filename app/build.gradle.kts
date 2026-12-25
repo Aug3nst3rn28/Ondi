@@ -19,6 +19,8 @@ android {
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0.0"
+        // Whether this version can detect payments. The lite one can't.
+        buildConfigField("boolean", "CAPTURE", "true")
     }
     // The languages in res/values, values-ms and values-zh. Without this, the libraries bring their words in every other one too.
     androidResources { localeFilters += listOf("en", "ms", "zh-rCN") }
@@ -32,6 +34,15 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // This computer's debug key, so Android Studio can put the small version straight on your phone. Use a key of your own before publishing.
             signingConfig = signingConfigs.getByName("debug")
+        }
+        // The APK to share. Google Play Protect blocks a downloaded app that can read notifications, so this one can't:
+        // src/lite/AndroidManifest.xml takes the listener out, and CAPTURE hides what leads to it.
+        create("lite") {
+            initWith(getByName("release"))
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+            versionNameSuffix = "-lite"
+            buildConfigField("boolean", "CAPTURE", "false")
+            matchingFallbacks += "release"
         }
     }
     compileOptions {

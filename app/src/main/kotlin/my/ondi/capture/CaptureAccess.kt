@@ -21,6 +21,7 @@ import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
+import my.ondi.BuildConfig
 import my.ondi.R
 import my.ondi.domain.capture.KnownPaymentApps
 import my.ondi.ui.AppLanguage
@@ -50,6 +51,7 @@ class CaptureAccess @Inject constructor(@ApplicationContext private val context:
 
     /** While disabled, the service doesn't even appear in the system's notification access list. */
     fun setServiceEnabled(on: Boolean) {
+        if (!BuildConfig.CAPTURE) return // The lite version has no such service, and Android throws when asked about it.
         val state = if (on) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
         context.packageManager.setComponentEnabledSetting(component, state, PackageManager.DONT_KILL_APP)
     }
@@ -59,7 +61,7 @@ class CaptureAccess @Inject constructor(@ApplicationContext private val context:
      * to force it: newer versions take the user's permission away when they see it off.
      */
     fun reconnect() {
-        if (connected.value || !hasAccess()) return
+        if (!BuildConfig.CAPTURE || connected.value || !hasAccess()) return
         try {
             NotificationListenerService.requestRebind(component)
         } catch (_: RuntimeException) {

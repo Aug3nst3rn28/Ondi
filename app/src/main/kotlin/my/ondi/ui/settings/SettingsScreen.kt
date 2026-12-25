@@ -189,10 +189,12 @@ fun SettingsScreen(onCategories: () -> Unit, onCapture: () -> Unit, vm: Settings
     TabPage(stringResource(R.string.settings_title)) {
         SectionCard {
             InfoRow(stringResource(R.string.categories_title), subtitle = stringResource(R.string.categories_hint), onClick = onCategories, leading = { EmojiDot("🎨", 0xFFF2557A.toInt()) })
-            InfoRow(
-                stringResource(R.string.capture_title), onClick = onCapture, leading = { EmojiDot("🔔", 0xFFFFC93C.toInt()) },
-                subtitle = if (s.captureEnabled) pluralStringResource(R.plurals.capture_on, s.captureApps.size, s.captureApps.size) else stringResource(R.string.capture_off),
-            )
+            if (BuildConfig.CAPTURE) {
+                InfoRow(
+                    stringResource(R.string.capture_title), onClick = onCapture, leading = { EmojiDot("🔔", 0xFFFFC93C.toInt()) },
+                    subtitle = if (s.captureEnabled) pluralStringResource(R.plurals.capture_on, s.captureApps.size, s.captureApps.size) else stringResource(R.string.capture_off),
+                )
+            }
         }
         LanguageCard()
         SectionCard(stringResource(R.string.appearance)) {
