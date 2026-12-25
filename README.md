@@ -31,6 +31,24 @@ English · Bahasa Melayu · 中文</p>
 > **Early version.** Some banks' alerts have not been checked against real ones, and not every part has been
 > tried on a phone. [Details](docs/DEVELOPMENT.md#status). Reports are very welcome.
 
+## A look inside
+
+<table>
+<tr><td align="center"><img src="docs/screens/home.png" width="240" alt="Home screen with spending, budget and bills to pay"></td><td align="center"><img src="docs/screens/review.png" width="240" alt="Payments found from alerts, waiting to be added"></td><td align="center"><img src="docs/screens/bills.png" width="240" alt="Monthly bills and reminders"></td></tr>
+<tr><td align="center"><b>Home</b><br>Spending, budget and bills due</td><td align="center"><b>Review</b><br>Found payments, one tap to add</td><td align="center"><b>Monthly</b><br>Bills, with a Paid button</td></tr>
+<tr><td align="center"><img src="docs/screens/cards.png" width="240" alt="Credit card cashback tracker"></td><td align="center"><img src="docs/screens/chinese.png" width="240" alt="Home screen in Chinese"></td><td></td></tr>
+<tr><td align="center"><b>Cards</b><br>How far to the next cashback</td><td align="center"><b>中文</b><br>Also in Bahasa Melayu</td><td></td></tr>
+</table>
+
+<sub>Previews drawn from the app's screens with made-up data. They are not phone screenshots, so small details may differ.</sub>
+
+## Designed to be easy
+
+- **One tap to record.** A found payment comes with shop, amount and category filled in.
+- **You stay in control.** Nothing found automatically counts until you add it.
+- **A friendly nudge.** Ondi the ondeh-ondeh tells you how the month is going, and each recorded day earns a kuih.
+- **Fits your phone.** Layouts adapt to small screens, tablets and large text.
+
 ## Install
 
 Android 9 or newer. APK files are on the [Releases page](https://github.com/Aug3nst3rn28/Ondi/releases).
