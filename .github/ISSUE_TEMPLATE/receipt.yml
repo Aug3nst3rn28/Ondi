@@ -1,0 +1,14 @@
+name: Receipt read wrong
+description: A scan gave the wrong amounts
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Remove names, card and account numbers, and addresses first."
+  - type: textarea
+    attributes:
+      label: What was printed and what Ondi showed
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Phone model and Android version

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Receipt photos. Asked for when the user taps "Use camera"; the photo picker needs no permission. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <!--
+        Ondi's own notifications, for each payment it finds and to remind of bills. Asked for when the user turns detection on
+        or saves a bill with a reminder (Android 13 and later).
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Android forgets when to wake Ondi for the next reminder once the phone is restarted. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+        No network access, enforced by the system. ML Kit's library asks for INTERNET to send usage metrics;
+        text recognition itself uses the model inside the APK. Remove this line if you add a cloud parser.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+
+    <!-- Lets the app picker list launchable apps without QUERY_ALL_PACKAGES, which Play restricts. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".OndiApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Ondi">
+
+        <!--
+            configChanges: turning the phone, unfolding it or resizing the window only lays the screen out again (see Adaptive.kt).
+            Without it Android would restart the activity, and an open dialog would close with whatever was typed in it.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- enabled="false": off until the user opts in (see CaptureAccess). Only the system can bind to it. -->
+        <service
+            android:name=".capture.PaymentNotificationListener"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- The buttons on Ondi's own notifications. -->
+        <receiver android:name=".capture.PaymentAlertReceiver" android:exported="false" />
+
+        <!-- Shows the reminders to pay a bill when it's time, and plans them again after a restart. -->
+        <receiver android:name=".reminder.BillReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            Removes the upload backend behind ML Kit's metrics. Its scheduler then logs "backend not registered"
+            and drops the event. Without this it would try to connect and hit the missing INTERNET permission.
+        -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
+    </application>
+</manifest>

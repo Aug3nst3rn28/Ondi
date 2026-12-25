@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English. Every key is in values/, values-ms/ and values-zh/ with the same placeholders; TranslationsTest checks that. -->
+<resources>
+    <string name="app_name" translatable="false">Ondi</string>
+
+    <!-- Dates. The tag names the language these files are in, so months and weekdays always match the words around them. -->
+    <string name="locale_tag">en</string>
+    <string name="date_day">EEE, d MMM</string>
+    <string name="date_full">d MMM yyyy</string>
+    <string name="date_day_short">d MMM</string>
+    <string name="date_month">MMMM yyyy</string>
+    <string name="date_month_name">MMMM</string>
+    <string name="date_month_short">MMM</string>
+    <string name="date_time">h:mm a</string>
+
+    <!-- Used everywhere -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="save_amount">Save %1$s</string>
+    <string name="delete">Delete</string>
+    <string name="delete_named">Delete %1$s?</string>
+    <string name="cannot_undo">This can\'t be undone.</string>
+    <string name="remove">Remove</string>
+    <string name="done">Done</string>
+    <string name="undo">Undo</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="go_back">Go back</string>
+    <string name="save_anyway">Save anyway</string>
+    <string name="more_options">More options</string>
+    <string name="choose">Choose</string>
+    <string name="edit">Edit</string>
+    <string name="add">Add</string>
+    <string name="add_new">Add new</string>
+    <string name="name">Name</string>
+    <string name="unknown">Unknown</string>
+    <string name="pair">%1$s: %2$s</string>
+    <string name="and_then">%1$s, %2$s</string>
+    <string name="part_of">%1$s of %2$s</string>
+    <string name="in_brackets">%1$s (%2$s)</string>
+    <string name="range">%1$s to %2$s</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+
+    <!-- Tabs. Short words, because five share the width of a phone. -->
+    <string name="tab_home">Home</string>
+    <string name="tab_expenses">Expenses</string>
+    <string name="tab_monthly">Monthly</string>
+    <string name="tab_cards">Cards</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="where_it_went">Where it went</string>
+    <string name="how_you_paid">How you paid</string>
+    <plurals name="payments_to_review">
+        <item quantity="one">%1$d payment to review</item>
+        <item quantity="other">%1$d payments to review</item>
+    </plurals>
+    <string name="not_counted_yet">Not counted yet</string>
+    <string name="spent_so_far">Spent so far</string>
+    <string name="spent">Spent</string>
+    <string name="budget_used">%1$s of budget used</string>
+    <string name="over_budget_by">Over budget by %1$s</string>
+    <string name="budget_left">%1$s left of %2$s</string>
+    <string name="per_day_left">About %1$s a day until month end</string>
+    <string name="per_day_left_after">About %1$s a day until month end, after %2$s in fixed payments still to come</string>
+    <string name="scan_receipt">Scan receipt</string>
+    <string name="set_budget">Set budget</string>
+    <string name="edit_budget">Edit budget</string>
+    <string name="fixed_this_month">Fixed payments this month</string>
+    <string name="share_of_budget">%1$s of this month\'s budget</string>
+    <string name="share_of_spending">%1$s of this month\'s spending</string>
+    <string name="still_to_come">%1$s of it is still to come</string>
+    <string name="last_months">Last %1$d months</string>
+    <string name="trend_more_days">%1$s more than the same days last month</string>
+    <string name="trend_less_days">%1$s less than the same days last month</string>
+    <string name="trend_same_days">About the same as the same days last month</string>
+    <string name="trend_more_month">%1$s more than the month before</string>
+    <string name="trend_less_month">%1$s less than the month before</string>
+    <string name="trend_same_month">About the same as the month before</string>
+    <string name="monthly_budget">Monthly budget</string>
+    <string name="budget_applies">Applies from this month on, until you change it.</string>
+    <string name="budget">Budget</string>
+
+    <!-- What Ondi says on the home screen -->
+    <string name="ondi_looking_back">Looking back at %1$s.</string>
+    <string name="ondi_within_budget">%1$s stayed within budget, with %2$s to spare.</string>
+    <string name="ondi_went_over">%1$s went %2$s over budget.</string>
+    <string name="ondi_hello">Hi, I\'m Ondi! Add your first expense to earn a kuih.</string>
+    <string name="ondi_over_budget">You\'re %1$s over budget. Tap a category below to see what pushed it up.</string>
+    <string name="ondi_keep_going">What did you spend today? Add it to make %1$d days in a row.</string>
+    <string name="ondi_kuih_waiting">What did you spend today? Today\'s kuih is waiting.</string>
+    <string name="ondi_go_easy">Go easy. There\'s %1$s a day left until month end.</string>
+    <string name="ondi_full_tray">Full tray! You recorded all 7 days this week.</string>
+    <string name="ondi_no_spending">No spending today. %1$s is yours!</string>
+    <string name="ondi_in_the_tray">%1$s is in the tray. See you tomorrow!</string>
+
+    <!-- The kuih tray -->
+    <string name="tray_title">This week\'s kuih tray</string>
+    <string name="tray_one_day">1 day recorded</string>
+    <string name="tray_streak">%1$d days in a row</string>
+    <string name="tray_missed">Missed a day? Tap it to fill it in.</string>
+    <string name="tray_how">Each day you record earns a kuih.</string>
+    <plurals name="tray_full_trays">
+        <item quantity="one">Each day you record earns a kuih. %1$d full tray so far.</item>
+        <item quantity="other">Each day you record earns a kuih. %1$d full trays so far.</item>
+    </plurals>
+    <string name="spent_nothing_today">I spent nothing today</string>
+    <string name="slot_earned">%1$s earned</string>
+    <string name="slot_no_spending">no spending, %1$s earned</string>
+    <string name="slot_empty">nothing recorded yet</string>
+    <string name="slot_future">still to come</string>
+    <string name="day_marked">You marked this as a day without spending.</string>
+    <string name="day_empty">Nothing is recorded for this day yet.</string>
+    <string name="keep_it">Keep it</string>
+    <string name="add_an_expense">Add an expense</string>
+    <string name="remove_the_mark">Remove the mark</string>
+    <string name="spent_nothing">I spent nothing</string>
+    <string name="done_full_title">Full tray!</string>
+    <string name="done_full_body">You recorded all 7 days this week.</string>
+    <string name="done_title">%1$s earned!</string>
+    <string name="done_first">Today is recorded. %1$d more for a full tray.</string>
+    <string name="done_streak">%1$d days in a row. %2$d more for a full tray.</string>
+    <string name="kuih_ondeh_ondeh">Ondeh-ondeh</string>
+    <string name="kuih_lapis">Kuih lapis</string>
+    <string name="kuih_seri_muka">Seri muka</string>
+    <string name="kuih_ang_ku">Ang ku</string>
+    <string name="kuih_tai_tai">Pulut tai tai</string>
+    <string name="kuih_karipap">Karipap</string>
+    <string name="kuih_dadar">Kuih dadar</string>
+
+    <!-- Expenses -->
+    <string name="expenses_title">Expenses</string>
+    <string name="export_csv">Export this list as CSV</string>
+    <string name="export_json">Export this list as JSON</string>
+    <plurals name="exported">
+        <item quantity="one">Exported %1$d expense</item>
+        <item quantity="other">Exported %1$d expenses</item>
+    </plurals>
+    <string name="export_failed">Couldn\'t save to that location. Try another folder.</string>
+    <string name="search_hint">Search shop, note or tag</string>
+    <string name="clear">Clear</string>
+    <string name="from">From</string>
+    <string name="from_day">From %1$s</string>
+    <string name="to">To</string>
+    <string name="to_day">To %1$s</string>
+    <string name="category">Category</string>
+    <string name="payment">Payment</string>
+    <string name="no_expenses">No expenses here</string>
+    <string name="no_expenses_hint">Try a wider date range or clear the filters.</string>
+    <plurals name="expense_count">
+        <item quantity="one">%1$d expense, %2$s</item>
+        <item quantity="other">%1$d expenses, %2$s</item>
+    </plurals>
+    <string name="expense">Expense</string>
+    <string name="only_months_kept">Only the last %1$d months are kept</string>
+
+    <!-- Adding an expense -->
+    <string name="add_expense">Add expense</string>
+    <string name="edit_expense">Edit expense</string>
+    <string name="delete_expense">Delete expense</string>
+    <string name="what_for">What was it for?</string>
+    <string name="shop_or_person">Shop or person</string>
+    <string name="payment_method">Payment method</string>
+    <string name="date">Date</string>
+    <string name="time">Time</string>
+    <string name="more_optional">More (optional)</string>
+    <string name="note">Note</string>
+    <string name="tags">Tags</string>
+    <string name="tags_hint">Separate with spaces: work claim</string>
+    <string name="from_receipt_instead">Read items from a receipt instead</string>
+    <string name="delete_expense_ask">Delete this expense?</string>
+    <string name="installment_stays_paid">The installment stays marked as paid for that month.</string>
+    <string name="bill_not_again">This payment won\'t be added again. The bill carries on with the next one.</string>
+    <string name="already_recorded">Already recorded?</string>
+    <string name="duplicate_at">%1$s at %2$s was saved on %3$s.</string>
+    <string name="duplicate">%1$s was saved on %2$s.</string>
+    <string name="duplicate_auto">Ondi already added %1$s for %2$s on %3$s.</string>
+    <string name="how_much">How much?</string>
+    <string name="amount_in_ringgit">Amount in ringgit</string>
+    <string name="counts_as">%1$s: counts as %2$s, %3$s back</string>
+
+    <!-- The Monthly tab -->
+    <string name="monthly_title">Monthly payments</string>
+    <string name="monthly_empty">Same bills every month?</string>
+    <string name="monthly_empty_hint">Add rent, Wi-Fi or your phone line once. Every month, Ondi reminds you to pay it and records it on its payment date.</string>
+    <string name="add_monthly">Add a monthly payment</string>
+    <string name="kind_bill">Monthly bill</string>
+    <string name="kind_bill_hint">Carries on until you stop it, like rent or Wi-Fi</string>
+    <string name="kind_plan">Installment</string>
+    <string name="kind_plan_hint">Ends after a set number of months, like a new phone</string>
+
+    <!-- Monthly bills -->
+    <string name="bills_title">Monthly bills</string>
+    <string name="bills_total">%1$s a month</string>
+    <string name="add_bill">Add a monthly bill</string>
+    <string name="new_bill">New monthly bill</string>
+    <string name="edit_bill">Edit monthly bill</string>
+    <string name="delete_bill">Delete monthly bill</string>
+    <string name="delete_bill_body">Ondi stops recording it. Expenses it already recorded stay.</string>
+    <string name="save_bill">Save bill</string>
+    <string name="bill_name">What is it?</string>
+    <string name="amount_a_month">Amount a month</string>
+    <string name="pick_rent">Rent</string>
+    <string name="pick_wifi">Wi-Fi</string>
+    <string name="pick_phone">Phone</string>
+    <string name="pick_electricity">Electricity</string>
+    <string name="pick_water">Water</string>
+    <string name="pick_streaming">Streaming</string>
+    <string name="pick_parents">For parents</string>
+    <string name="pick_insurance">Insurance</string>
+    <string name="payment_date">Payment date</string>
+    <string name="day_of_month">Day %1$d of the month</string>
+    <string name="bill_this_month_too">Add this month\'s too</string>
+    <string name="bill_this_month_hint">It was due on %1$s and isn\'t in your expenses yet.</string>
+    <string name="bill_this_month_found">This month\'s is already in your expenses: %1$s.</string>
+    <string name="bill_first">Ondi adds it on %1$s, then every month.</string>
+    <string name="bill_first_today">Ondi adds it today, then every month.</string>
+    <string name="bill_active">Add it every month</string>
+    <string name="bill_paused_hint">Paused. Nothing is added until you turn this on.</string>
+    <string name="bill_next">Next: %1$s</string>
+    <string name="bill_paused">Paused</string>
+    <string name="bill_found">Not added for %1$s, because you had already recorded %2$s.</string>
+    <string name="add_anyway">Add it anyway</string>
+
+    <!-- Reminders to pay monthly bills -->
+    <string name="remind_title">Remind me to pay</string>
+    <string name="remind_never">Don\'t remind me</string>
+    <string name="remind_same_day">On the day</string>
+    <plurals name="remind_days_before">
+        <item quantity="one">%1$d day before</item>
+        <item quantity="other">%1$d days before</item>
+    </plurals>
+    <string name="remind_week_before">1 week before</string>
+    <string name="remind_again">You get one more on the payment date, unless you\'ve tapped %1$s by then.</string>
+    <string name="remind_time">Time, the same for every bill</string>
+    <string name="reminders_off">Ondi can\'t remind you, because its notifications are off.</string>
+    <string name="reminders_help">Reminders not showing up?</string>
+    <string name="reminders_quiet">If they come without a sound or a banner, turn those on in Ondi\'s notification settings.</string>
+    <string name="notification_settings">Notification settings</string>
+    <string name="bills_to_pay">Bills to pay</string>
+    <string name="due_today">Due today</string>
+    <string name="due_tomorrow">Due tomorrow</string>
+    <string name="due_on">Due %1$s</string>
+    <string name="was_due">Was due %1$s</string>
+    <string name="paid">Paid</string>
+    <string name="not_paid">Not paid yet</string>
+    <string name="marked_paid">Marked as paid</string>
+    <string name="paid_added">It\'s already in your expenses.</string>
+    <string name="paid_not_added">Ondi adds it to your expenses on %1$s.</string>
+    <string name="reminders_channel">Bill reminders</string>
+    <string name="reminder_hidden">Time to pay a bill</string>
+
+    <!-- Installments -->
+    <string name="pay_off_named">Pay off %1$s</string>
+    <string name="pay_off_body">Records one final payment today and ends the plan. Change the amount if your bank gives a rebate.</string>
+    <string name="settlement_amount">Settlement amount</string>
+    <string name="pay_off">Pay off</string>
+    <string name="early_payoff_note">Early payoff</string>
+    <string name="delete_plan_body">No more payments will be recorded. Expenses already recorded stay.</string>
+    <string name="next_payment">Next: %1$s on %2$s</string>
+    <string name="paused_since">Paused since %1$s</string>
+    <string name="all_paid">All paid. Well done!</string>
+    <string name="paid_off_early">Paid off early</string>
+    <string name="pay_off_early">Pay off early</string>
+    <string name="paid_count">%1$d of %2$d paid</string>
+    <string name="amount_left">%1$s left</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="new_installment_plan">New installment plan</string>
+    <string name="edit_plan">Edit plan</string>
+    <string name="save_plan">Save plan</string>
+    <string name="what_is_it_for">What is it for?</string>
+    <string name="know_price">I know the price</string>
+    <string name="know_monthly">I know the monthly</string>
+    <string name="monthly_payment">Monthly payment</string>
+    <string name="price_before_fees">Price before fees</string>
+    <string name="number_of_months">Number of months</string>
+    <string name="interest_or_fee">Interest or fee</string>
+    <string name="fee_none" formatted="false">None (0%)</string>
+    <string name="fee_flat" formatted="false">Flat % a year</string>
+    <string name="fee_one_off">One-off fee</string>
+    <string name="flat_rate">Flat rate a year</string>
+    <string name="total_fee">Total fee</string>
+    <string name="monthly_and_total">%1$s a month, %2$s in total</string>
+    <string name="schedule">Schedule</string>
+    <string name="start_date">Start date</string>
+    <string name="billing_day">Billing day (1-31)</string>
+    <string name="short_months">In shorter months this falls on the last day.</string>
+    <string name="already_paid">Payments already made</string>
+    <string name="already_paid_hint">Those count towards the plan but aren\'t added to your expenses. Any others due in the last %1$d months will be added.</string>
+    <string name="record_as">Record as</string>
+    <string name="plan_already_paid">Payments already made must be fewer than the number of months.</string>
+    <string name="plan_start_fixed">The start date can\'t change after payments are recorded.</string>
+    <plurals name="plan_too_short">
+        <item quantity="one">%1$d payment is already recorded, so the plan can\'t be shorter than that.</item>
+        <item quantity="other">%1$d payments are already recorded, so the plan can\'t be shorter than that.</item>
+    </plurals>
+    <string name="plan_total_too_low">The total can\'t be less than what\'s already paid.</string>
+    <string name="plan_balance_left">There\'s still a balance, so the plan needs at least one more month.</string>
+
+    <!-- Payments waiting for review -->
+    <string name="review_title">Payments to review</string>
+    <string name="all_caught_up">All caught up</string>
+    <string name="all_caught_up_hint">New payments from your chosen apps will wait here until you add them.</string>
+    <string name="dismissed">Dismissed</string>
+    <string name="no_merchant">Shop not shown in the notification</string>
+    <string name="change_category">Change category</string>
+    <string name="change_payment">Change payment method</string>
+    <string name="add_all">Add all %1$d</string>
+    <string name="add_and_edit">Add and edit</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="probably_recorded">Probably already recorded: %1$s</string>
+    <string name="maybe_recorded">Might already be recorded: %1$s</string>
+    <string name="alerts_joined">%1$d alerts for this one payment</string>
+    <string name="split_up">They\'re separate</string>
+    <string name="an_expense">an expense</string>
+
+    <!-- Reading a receipt -->
+    <string name="check_items">Check the items</string>
+    <string name="retake">Retake</string>
+    <string name="camera_unavailable">The camera isn\'t available. You can pick a photo instead.</string>
+    <string name="photo_failed">Couldn\'t open that photo.</string>
+    <string name="reading_receipt">Reading your receipt</string>
+    <string name="photo_not_saved">The photo isn\'t saved</string>
+    <string name="mismatch_title">These don\'t add up</string>
+    <string name="mismatch_body">The receipt says %1$s, but the items come to %2$s. You can save just the receipt total as one item, or go back and fix the items.</string>
+    <string name="use_receipt_total">Use receipt total</string>
+    <string name="save_as_is">Save as is</string>
+    <string name="same_amount_exists">There\'s an expense for the same amount: %1$s.</string>
+    <string name="take_or_choose">Take a photo or choose one</string>
+    <string name="photo_privacy">The text is read on this phone. The photo isn\'t saved or uploaded.</string>
+    <string name="use_camera">Use camera</string>
+    <string name="choose_from_gallery">Choose from gallery</string>
+    <string name="take_photo">Take photo</string>
+    <string name="light_on">Turn light on</string>
+    <string name="light_off">Turn light off</string>
+    <string name="lines_short">The receipt says %1$s, but these lines are %2$s short. Something may have been misread.</string>
+    <string name="lines_over">The receipt says %1$s, but these lines are %2$s over. Something may have been misread.</string>
+    <string name="receipt_too_old">This receipt is from %1$s. Only the last %2$d months are kept, so it will be saved under today\'s date unless you change it.</string>
+    <string name="merchant">Shop</string>
+    <string name="paid_with">Paid with</string>
+    <string name="items">Items</string>
+    <string name="tick_all">Tick all</string>
+    <string name="untick_all">Untick all</string>
+    <string name="set_category_ticked">Set category for ticked</string>
+    <string name="unnamed_item">Unnamed item</string>
+    <string name="less_discount">%1$s less %2$s discount</string>
+    <string name="add_item">Add an item</string>
+    <string name="tax_and_charges">Tax and charges</string>
+    <string name="tax_spread">Spread over items</string>
+    <string name="tax_separate">Separate entry</string>
+    <string name="tax_leave_out">Leave out</string>
+    <string name="tax_spread_hint">Each category carries its share of the tax and service charge.</string>
+    <string name="tax_separate_hint">Tax and service charge are saved together under %1$s.</string>
+    <string name="tax_leave_out_hint">Only item prices are saved.</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="discount">Discount</string>
+    <string name="service_charge">Service charge</string>
+    <string name="tax_sst">SST</string>
+    <string name="tax_government">Gov tax</string>
+    <string name="already_in_prices">%1$s (already in the prices)</string>
+    <string name="rounding">5 sen rounding</string>
+    <string name="total">Total</string>
+    <string name="edit_tax">Edit tax and charges</string>
+    <string name="category_for_ticked">Category for ticked items</string>
+    <plurals name="save_items">
+        <item quantity="one">Save %1$d item, %2$s</item>
+        <item quantity="other">Save %1$d items, %2$s</item>
+    </plurals>
+    <string name="edit_item">Edit item</string>
+    <string name="quantity">Quantity</string>
+    <string name="price_each">Price each</string>
+    <string name="item_discount">Discount on this item</string>
+    <string name="discount_too_big">Can\'t be more than the price</string>
+    <string name="you_paid">You paid %1$s</string>
+    <string name="bill_discount">Discount on the whole bill</string>
+    <string name="use_percent">Use %1$s</string>
+    <string name="tax_field">SST or gov tax</string>
+    <string name="prices_include_tax">Prices already include tax</string>
+    <string name="round_5_sen">Round to nearest 5 sen</string>
+    <string name="round_5_sen_hint">Cash payments only. Now %1$s</string>
+    <string name="receipt_total">Receipt total</string>
+    <string name="only_total_read">Only the total could be read. Add items if you want them listed.</string>
+    <string name="nothing_read">No items found. Add them yourself, or retake the photo in better light.</string>
+
+    <!-- Categories -->
+    <string name="new_category">New category</string>
+    <string name="edit_category">Edit category</string>
+    <string name="name_taken">You already have one with this name</string>
+    <string name="icon">Icon</string>
+    <string name="colour">Colour</string>
+    <string name="colour_number">Colour %1$d</string>
+    <string name="categories_title">Categories</string>
+    <string name="add_a_category">Add a category</string>
+    <string name="archived">Archived</string>
+    <string name="archive">Archive</string>
+    <string name="unarchive">Unarchive</string>
+    <string name="move_to">Move to</string>
+    <string name="category_unused">Nothing uses this category.</string>
+    <plurals name="category_used">
+        <item quantity="one">It\'s used %1$d time. Move that to another category first, or archive it to keep your history as it is.</item>
+        <item quantity="other">It\'s used %1$d times. Move those to another category first, or archive it to keep your history as it is.</item>
+    </plurals>
+    <string name="move_and_delete">Move and delete</string>
+
+    <!-- Built-in categories. Shown in place of the English names in the database, until the user renames one. -->
+    <string name="category_groceries">Groceries</string>
+    <string name="category_dining">Dining</string>
+    <string name="category_mamak">Mamak</string>
+    <string name="category_ev_charging">EV Charging</string>
+    <string name="category_tolls">Tolls</string>
+    <string name="category_parking">Parking</string>
+    <string name="category_fuel">Fuel</string>
+    <string name="category_utilities">Utilities</string>
+    <string name="category_telco">Telco</string>
+    <string name="category_housing">Housing</string>
+    <string name="category_rent">Rent</string>
+    <string name="category_family">Family Support</string>
+    <string name="category_healthcare">Healthcare</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_subscriptions">Subscriptions</string>
+    <string name="category_installments">Installments</string>
+    <string name="category_tax">Tax/Fees</string>
+    <string name="category_misc">Misc</string>
+
+    <!-- Payment methods. Brand names are the same in every language and live in Words.kt. -->
+    <string name="pay_cash">Cash</string>
+    <string name="pay_bank_transfer">Bank transfer</string>
+    <string name="pay_credit_card">Credit card</string>
+    <string name="pay_other_credit_card">Other credit card</string>
+    <string name="pay_debit_card">Debit card</string>
+    <string name="pay_other">Other</string>
+
+    <!-- Credit cards -->
+    <string name="cards_title">Credit cards</string>
+    <string name="no_cards">Get the most from your credit card</string>
+    <string name="no_cards_hint">Add a card and Ondi shows the cashback so far, and what to spend where to reach the most.</string>
+    <string name="add_card">Add a card</string>
+    <string name="edit_card">Edit card</string>
+    <string name="delete_card">Delete card</string>
+    <string name="delete_card_body">Expenses paid with it stay, shown as credit card. Its reloads and cashback details are deleted.</string>
+    <string name="cashback_so_far">Cashback so far</string>
+    <string name="cashback_waiting">Cashback waiting for the minimum</string>
+    <string name="cashback_that_month">Cashback that month</string>
+    <string name="cashback_of">of %1$s at most in a month</string>
+    <string name="every_limit_reached">Every limit reached</string>
+    <string name="minimum_spend">Minimum spend</string>
+    <string name="minimum_left">%1$s more by %2$s, about %3$s a day</string>
+    <string name="minimum_reached">Reached, so the full rates apply.</string>
+    <string name="minimum_missed">Missed by %1$s.</string>
+    <string name="low_rate">Until then the card pays only %1$s.</string>
+    <string name="low_rate_limit">Until then the card pays only %1$s, up to %2$s.</string>
+    <string name="low_rate_none">Until then the card pays nothing.</string>
+    <string name="see_payments">See these payments</string>
+    <string name="cashback_by_type">Cashback by type</string>
+    <string name="rate_any_day">%1$s any day</string>
+    <string name="rate_by_day">%1$s on weekends, %2$s on weekdays</string>
+    <string name="line_left">Spend %1$s more to reach the limit.</string>
+    <string name="line_left_weekend">Spend %1$s more on weekends to reach the limit.</string>
+    <string name="line_left_weekday">Spend %1$s more on weekdays to reach the limit.</string>
+    <string name="line_full">Limit reached. More here earns nothing this month.</string>
+    <string name="line_best_gone">The %1$s days are over this month. The rest pay %2$s.</string>
+    <string name="everything_else">Everything else</string>
+    <string name="no_limit">%1$s, no limit</string>
+    <string name="up_to">%1$s, up to %2$s</string>
+    <string name="monthly_targets">Targets for a month</string>
+    <string name="target_best">Best return</string>
+    <string name="target_every_limit">Reach every limit</string>
+    <string name="target_back">%1$s back</string>
+    <string name="target_spend">for %1$s spent (%2$s)</string>
+    <string name="on_weekends">%1$s, on weekends</string>
+    <string name="on_weekdays">%1$s, on weekdays</string>
+    <string name="target_caution">Only count on what you\'d buy anyway. Extra spending costs more than the cashback gives.</string>
+    <string name="after_yearly_fee">After the %1$s yearly fee, that leaves about %2$s a month.</string>
+    <string name="ewallet_reloads">eWallet reloads</string>
+    <string name="reloads_hint">A reload with this card counts for the bank, but it isn\'t an expense until you spend it. Record it here.</string>
+    <string name="add_reload">Add a reload</string>
+    <string name="remove_reload">Remove the reload of %1$s</string>
+    <string name="how_counted">How this is counted</string>
+    <string name="count_choose_card">A payment counts here when you choose this card as the payment method.</string>
+    <string name="count_estimate">This is an estimate. Banks go by the day a payment is posted, usually 1 to 3 days after you pay, so don\'t leave the minimum to the last days.</string>
+    <string name="count_installments">Installment payments aren\'t counted.</string>
+    <string name="count_terms">Filled in from %1$s\'s terms of %2$s. If they change, edit the card.</string>
+    <string name="hlb_wise_petrol">Petrol earns the higher rate only when you pay at the pump, not at the counter.</string>
+    <string name="hlb_wise_online">Grab and Foodpanda orders count as online spending, not dining.</string>
+    <string name="hlb_wise_excluded">JomPAY, FPX and government payments count towards the minimum but earn nothing. Cash advances and QR payments in HLB Connect don\'t count at all.</string>
+    <string name="hlb_wise_rounding">The bank rounds the month\'s cashback to the nearest ringgit.</string>
+
+    <!-- Cashback types on a ready-made card. The rest share their name with a category. -->
+    <string name="line_groceries">Groceries &amp; Essentials</string>
+    <string name="line_petrol">Petrol</string>
+    <string name="line_online">Online spend</string>
+
+    <!-- What Ondi says about a card -->
+    <string name="tip_paid">That month paid about %1$s.</string>
+    <string name="tip_unlock">%1$s more by %2$s unlocks %3$s.</string>
+    <string name="tip_unlock_rates">Spend %1$s by %2$s to get the full rates.</string>
+    <string name="tip_now">%1$s pays %2$s today. %3$s more reaches the limit.</string>
+    <string name="tip_weekend">Save %1$s for the weekend. It pays %2$s then.</string>
+    <string name="tip_weekday">%1$s pays %2$s on weekdays. Wait until Monday.</string>
+    <string name="tip_full">Every limit reached: %1$s! Anything more earns only %2$s.</string>
+    <string name="tip_full_nothing">Every limit reached: %1$s! Anything more earns nothing.</string>
+    <string name="tip_so_far">%1$s back so far this month.</string>
+
+    <!-- Adding a credit card -->
+    <string name="which_card">Which card is it?</string>
+    <string name="another_card">Another card</string>
+    <string name="card_filled_in">Everything is filled in from the bank\'s terms. Save it now, or change anything below first.</string>
+    <string name="card_fill_in">Copy these from the cashback table on the bank\'s website.</string>
+    <string name="card_name">Card name</string>
+    <string name="card_name_hint">Just a name. Never enter the card number.</string>
+    <string name="minimum_a_month">Minimum spend a month</string>
+    <string name="empty_if_none">Leave empty if there isn\'t one</string>
+    <string name="rate_below_minimum">Rate below the minimum</string>
+    <string name="limit_a_month">Limit a month</string>
+    <string name="empty_no_limit">Empty means no limit</string>
+    <string name="cashback_types">Cashback types</string>
+    <string name="cashback_type">Cashback type</string>
+    <string name="add_type">Add a type</string>
+    <string name="type_hint">One for each line in the bank\'s table, such as dining or petrol.</string>
+    <string name="weekday_rate">Weekdays</string>
+    <string name="weekend_rate">Weekends</string>
+    <string name="categories_that_count">Categories that count</string>
+    <string name="shops_that_count">Shops that count</string>
+    <string name="shops_hint">Separate with commas. These count whatever category the expense has.</string>
+    <string name="reloads_count_here">eWallet reloads count here</string>
+    <string name="rate">Rate</string>
+    <string name="fee_and_month">Fee and month</string>
+    <string name="yearly_fee">Yearly fee</string>
+    <string name="whole_card_limit">Limit a month for the whole card</string>
+    <string name="month_starts_on">Month starts on day (1-31)</string>
+    <string name="month_starts_hint">1 for calendar months. If the bank counts by statement, use the day after the statement date.</string>
+    <string name="save_card">Save card</string>
+    <string name="card_cashback">Card cashback</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="language">Language</string>
+    <string name="same_as_phone">Same as phone</string>
+    <string name="appearance">Appearance</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="categories_hint">Add, rename, recolour, archive</string>
+    <string name="capture_title">Auto-detect payments</string>
+    <plurals name="capture_on">
+        <item quantity="one">On for %1$d app</item>
+        <item quantity="other">On for %1$d apps</item>
+    </plurals>
+    <string name="capture_off">Off</string>
+    <string name="backup">Backup</string>
+    <string name="backup_why">Everything stays on this phone, so if it\'s lost or reset, a backup is the only copy.</string>
+    <string name="create_backup_encrypted">Create encrypted backup</string>
+    <string name="backup_contents">Expenses, monthly bills, installments, cards, budgets and categories</string>
+    <string name="restore_backup">Restore from backup</string>
+    <string name="restore_hint">Replaces what\'s in the app now</string>
+    <string name="creating_backup">Creating backup</string>
+    <string name="checking_backup">Checking backup</string>
+    <string name="backup_saved">Backup saved. It can\'t be opened without the password.</string>
+    <string name="wrong_password">Wrong password, or the file is damaged. Nothing was changed.</string>
+    <string name="not_a_backup">That isn\'t a backup from this app. Nothing was changed.</string>
+    <string name="newer_backup">That backup is from a newer version. Update the app first.</string>
+    <string name="did_not_work">That didn\'t work. Check there\'s enough free space and try again.</string>
+    <string name="backup_ready">Backup is ready</string>
+    <string name="restart_hint">Restart the app to finish restoring.</string>
+    <string name="restart">Restart</string>
+    <string name="set_backup_password">Set a backup password</string>
+    <string name="enter_backup_password">Enter the backup password</string>
+    <string name="password_rules">At least 8 characters. If you forget it, the backup can\'t be recovered.</string>
+    <string name="restore_warning">This replaces everything in the app with the backup. Anything older than %1$d months will be removed the next day.</string>
+    <string name="password">Password</string>
+    <string name="repeat_password">Repeat password</string>
+    <string name="create_backup">Create backup</string>
+    <string name="restore">Restore</string>
+    <string name="storage">Storage</string>
+    <string name="storage_rule">Ondi keeps the last %1$d months. Older expenses are deleted automatically, so export or back up anything you need for longer.</string>
+    <string name="storage_used">Storage used</string>
+    <string name="delete_all">Delete all data</string>
+    <string name="delete_all_hint">Start again from empty</string>
+    <string name="delete_all_ask">Delete all data?</string>
+    <string name="delete_all_body">This deletes every expense, monthly bill, installment plan, credit card and budget, and the categories you added. It also turns off payment detection. It can\'t be undone. Backup files you saved are not deleted.</string>
+    <string name="delete_everything">Delete everything</string>
+    <string name="all_deleted">All data deleted</string>
+    <string name="for_testing">For testing</string>
+    <string name="load_sample">Load sample data</string>
+    <string name="load_sample_hint">Not in the release version</string>
+
+    <!-- Detecting payments from notifications. The consent text must stay exact in every language. -->
+    <string name="listener_label">Ondi payment detection</string>
+    <string name="capture_switch">Detect my payments</string>
+    <string name="capture_switch_hint">Off unless you turn it on</string>
+    <string name="capture_why">Wallets and banks don\'t let other apps read your transactions, so Ondi reads the alerts they show when you pay. A payment with no alert can\'t be found.</string>
+    <string name="capture_step_access">1. Notification access</string>
+    <string name="capture_allowed">Allowed</string>
+    <string name="capture_allow">Allow Ondi on the next screen.</string>
+    <string name="open_access">Open notification access</string>
+    <string name="capture_restricted">If the switch is greyed out as a restricted setting, open %1$s, tap the menu at the top right, choose %2$s, then come back. Android does this to apps installed outside an app store.</string>
+    <string name="open_app_info">Open App info</string>
+    <string name="capture_step_battery">3. Keep it running</string>
+    <string name="battery_ok">Battery use is unrestricted</string>
+    <string name="battery_help">Samsung can put apps to sleep, and then Ondi does nothing until you open it. In %1$s, open %2$s and choose %3$s.</string>
+    <string name="battery_more">Also check %1$s > %2$s > %3$s and add Ondi to %4$s. Menu names vary a little between One UI versions.</string>
+    <string name="battery_huawei">Huawei and Honor phones stop apps in the background. Open %1$s, search for %2$s, find Ondi, turn off its switch and leave all three options on.</string>
+    <string name="battery_other">Some phones stop apps in the background. In %1$s, open %2$s and allow background use without limits. If Ondi has a switch called %3$s, turn it on too.</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="capture_step_test">4. Try it</string>
+    <string name="test_hint">Ondi shows a pretend alert and checks that it can read it.</string>
+    <string name="test_run">Run the test</string>
+    <string name="test_running">Testing</string>
+    <string name="test_ok">It works. Pay as usual, and Ondi will ask about each payment it finds.</string>
+    <string name="test_failed">Ondi didn\'t get the alert. Turn its notification access off and on again, or restart the phone, then try once more.</string>
+    <string name="test_title">Test from Ondi</string>
+    <string name="test_text">Nothing was paid. This goes away by itself.</string>
+    <string name="alerts_why">Let Ondi show notifications, so you can add each payment with one tap.</string>
+    <string name="alerts_allow">Allow notifications</string>
+    <string name="capture_step_apps">2. Apps to read</string>
+    <string name="capture_apps_hint">Notifications from every other app are ignored.</string>
+    <string name="bank_sms">Bank SMS</string>
+    <string name="capture_sms_hint">Only SMS that start with RM0, like the ones banks send</string>
+    <string name="show_all_apps">Show all apps</string>
+    <string name="consent_title">Let Ondi read payment notifications?</string>
+    <string name="consent_what">Ondi will read notifications from the apps you choose, including while it\'s closed, to find the amount, shop and reference of payments.</string>
+    <string name="consent_apps">It starts with the payment apps on this phone: %1$s. You can change that list at any time.</string>
+    <string name="consent_scope">Android\'s permission covers all notifications. Ondi ignores every app you haven\'t chosen.</string>
+    <string name="consent_storage">The notification text isn\'t saved, and nothing leaves this phone. Payments wait for your review before they count.</string>
+    <string name="agree">Agree</string>
+    <string name="no_thanks">No thanks</string>
+
+    <!-- Menus of the phone itself. Also shown the way the phone names them when it is set to another language: see Languages.phoneWords. -->
+    <string name="menu_settings">Settings</string>
+    <string name="menu_app_info">App info</string>
+    <string name="menu_restricted">Allow restricted settings</string>
+    <string name="menu_battery">Battery</string>
+    <string name="menu_unrestricted">Unrestricted</string>
+    <string name="menu_background_limits">Background usage limits</string>
+    <string name="menu_never_sleeping">Never auto sleeping apps</string>
+    <string name="menu_app_launch">App launch</string>
+    <string name="menu_autostart">Autostart</string>
+
+    <!-- What Ondi says when it finds a payment -->
+    <string name="alerts_channel">Payments found</string>
+    <string name="alert_question">Add to %1$s? Paid with %2$s.</string>
+    <string name="alert_added">Added to %1$s</string>
+    <string name="change">Change</string>
+    <string name="nudge_title">Let Ondi spot your payments</string>
+    <string name="nudge_body">Pay with Touch \'n Go, DuitNow QR or Samsung Wallet, and Ondi asks if you want to add it. No typing.</string>
+    <string name="nudge_set_up">Set it up</string>
+    <string name="nudge_broken_title">Ondi can\'t see your payments</string>
+    <string name="nudge_broken_body">Notification access is off, so new payments aren\'t found.</string>
+    <string name="nudge_fix">Turn it on</string>
+</resources>

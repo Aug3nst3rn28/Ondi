@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bahasa Melayu. Every key is in values/, values-ms/ and values-zh/ with the same placeholders; TranslationsTest checks that. -->
+<resources>
+
+    <!-- Dates. The tag names the language these files are in, so months and weekdays always match the words around them. -->
+    <string name="locale_tag">ms</string>
+    <string name="date_day">EEE, d MMM</string>
+    <string name="date_full">d MMM yyyy</string>
+    <string name="date_day_short">d MMM</string>
+    <string name="date_month">MMMM yyyy</string>
+    <string name="date_month_name">MMMM</string>
+    <string name="date_month_short">MMM</string>
+    <string name="date_time">h:mm a</string>
+
+    <!-- Used everywhere -->
+    <string name="ok">OK</string>
+    <string name="cancel">Batal</string>
+    <string name="save">Simpan</string>
+    <string name="save_amount">Simpan %1$s</string>
+    <string name="delete">Padam</string>
+    <string name="delete_named">Padam %1$s?</string>
+    <string name="cannot_undo">Tindakan ini tidak boleh dibuat asal.</string>
+    <string name="remove">Buang</string>
+    <string name="done">Siap</string>
+    <string name="undo">Buat asal</string>
+    <string name="back">Kembali</string>
+    <string name="close">Tutup</string>
+    <string name="go_back">Kembali</string>
+    <string name="save_anyway">Simpan juga</string>
+    <string name="more_options">Pilihan lain</string>
+    <string name="choose">Pilih</string>
+    <string name="edit">Edit</string>
+    <string name="add">Tambah</string>
+    <string name="add_new">Tambah</string>
+    <string name="name">Nama</string>
+    <string name="unknown">Tidak diketahui</string>
+    <string name="pair">%1$s: %2$s</string>
+    <string name="and_then">%1$s, %2$s</string>
+    <string name="part_of">%1$s daripada %2$s</string>
+    <string name="in_brackets">%1$s (%2$s)</string>
+    <string name="range">%1$s hingga %2$s</string>
+    <string name="previous_month">Bulan sebelumnya</string>
+    <string name="next_month">Bulan seterusnya</string>
+
+    <!-- Tabs. Short words, because five share the width of a phone. -->
+    <string name="tab_home">Utama</string>
+    <string name="tab_expenses">Belanja</string>
+    <string name="tab_monthly">Bulanan</string>
+    <string name="tab_cards">Kad</string>
+    <string name="tab_settings">Tetapan</string>
+
+    <!-- Home -->
+    <string name="where_it_went">Ke mana duit pergi</string>
+    <string name="how_you_paid">Cara anda bayar</string>
+    <plurals name="payments_to_review">
+        <item quantity="other">%1$d bayaran untuk disemak</item>
+    </plurals>
+    <string name="not_counted_yet">Belum dikira</string>
+    <string name="spent_so_far">Belanja setakat ini</string>
+    <string name="spent">Jumlah belanja</string>
+    <string name="budget_used">%1$s daripada bajet telah digunakan</string>
+    <string name="over_budget_by">Melebihi bajet sebanyak %1$s</string>
+    <string name="budget_left">Baki %1$s daripada %2$s</string>
+    <string name="per_day_left">Lebih kurang %1$s sehari hingga hujung bulan</string>
+    <string name="per_day_left_after">Lebih kurang %1$s sehari hingga hujung bulan, selepas tolak %2$s bayaran tetap yang belum sampai tarikh</string>
+    <string name="scan_receipt">Imbas resit</string>
+    <string name="set_budget">Tetapkan bajet</string>
+    <string name="edit_budget">Ubah bajet</string>
+    <string name="fixed_this_month">Bayaran tetap bulan ini</string>
+    <string name="share_of_budget">%1$s daripada bajet bulan ini</string>
+    <string name="share_of_spending">%1$s daripada belanja bulan ini</string>
+    <string name="still_to_come">%1$s daripadanya belum sampai tarikh</string>
+    <string name="last_months">%1$d bulan terakhir</string>
+    <string name="trend_more_days">Lebih %1$s berbanding tempoh sama bulan lepas</string>
+    <string name="trend_less_days">Kurang %1$s berbanding tempoh sama bulan lepas</string>
+    <string name="trend_same_days">Lebih kurang sama seperti tempoh sama bulan lepas</string>
+    <string name="trend_more_month">Lebih %1$s berbanding bulan sebelumnya</string>
+    <string name="trend_less_month">Kurang %1$s berbanding bulan sebelumnya</string>
+    <string name="trend_same_month">Lebih kurang sama seperti bulan sebelumnya</string>
+    <string name="monthly_budget">Bajet bulanan</string>
+    <string name="budget_applies">Digunakan mulai bulan ini sehingga anda mengubahnya.</string>
+    <string name="budget">Bajet</string>
+
+    <!-- What Ondi says on the home screen -->
+    <string name="ondi_looking_back">Mari imbas kembali bulan %1$s.</string>
+    <string name="ondi_within_budget">%1$s kekal dalam bajet, dengan baki %2$s.</string>
+    <string name="ondi_went_over">%1$s melebihi bajet sebanyak %2$s.</string>
+    <string name="ondi_hello">Hai, saya Ondi! Catat belanja pertama anda untuk dapat kuih.</string>
+    <string name="ondi_over_budget">Anda sudah melebihi bajet sebanyak %1$s. Ketik kategori di bawah untuk lihat puncanya.</string>
+    <string name="ondi_keep_going">Hari ini belanja apa? Catat untuk cukupkan %1$d hari berturut-turut.</string>
+    <string name="ondi_kuih_waiting">Hari ini belanja apa? Kuih hari ini sedang menunggu.</string>
+    <string name="ondi_go_easy">Jimat sikit, ya. Tinggal %1$s sehari hingga hujung bulan.</string>
+    <string name="ondi_full_tray">Dulang penuh! Anda catat kesemua 7 hari minggu ini.</string>
+    <string name="ondi_no_spending">Tiada belanja hari ini. %1$s untuk anda!</string>
+    <string name="ondi_in_the_tray">%1$s sudah masuk dulang. Jumpa esok!</string>
+
+    <!-- The kuih tray -->
+    <string name="tray_title">Dulang kuih minggu ini</string>
+    <string name="tray_one_day">1 hari dicatat</string>
+    <string name="tray_streak">%1$d hari berturut-turut</string>
+    <string name="tray_missed">Tertinggal sehari? Ketik hari itu untuk isi.</string>
+    <string name="tray_how">Setiap hari anda catat, dapat satu kuih.</string>
+    <plurals name="tray_full_trays">
+        <item quantity="other">Setiap hari anda catat, dapat satu kuih. %1$d dulang penuh setakat ini.</item>
+    </plurals>
+    <string name="spent_nothing_today">Tak belanja hari ini</string>
+    <string name="slot_earned">dapat %1$s</string>
+    <string name="slot_no_spending">tiada belanja, dapat %1$s</string>
+    <string name="slot_empty">belum ada catatan</string>
+    <string name="slot_future">belum tiba</string>
+    <string name="day_marked">Anda tandakan hari itu sebagai hari tanpa belanja.</string>
+    <string name="day_empty">Belum ada catatan untuk hari itu.</string>
+    <string name="keep_it">Kekalkan</string>
+    <string name="add_an_expense">Tambah perbelanjaan</string>
+    <string name="remove_the_mark">Buang tanda</string>
+    <string name="spent_nothing">Tak belanja</string>
+    <string name="done_full_title">Dulang penuh!</string>
+    <string name="done_full_body">Anda catat kesemua 7 hari minggu ini.</string>
+    <string name="done_title">Dapat %1$s!</string>
+    <string name="done_first">Hari ini sudah dicatat. Lagi %1$d untuk dulang penuh.</string>
+    <string name="done_streak">%1$d hari berturut-turut. Lagi %2$d untuk dulang penuh.</string>
+    <string name="kuih_ondeh_ondeh">Ondeh-ondeh</string>
+    <string name="kuih_lapis">Kuih lapis</string>
+    <string name="kuih_seri_muka">Seri muka</string>
+    <string name="kuih_ang_ku">Ang ku</string>
+    <string name="kuih_tai_tai">Pulut tai tai</string>
+    <string name="kuih_karipap">Karipap</string>
+    <string name="kuih_dadar">Kuih ketayap</string>
+
+    <!-- Expenses -->
+    <string name="expenses_title">Perbelanjaan</string>
+    <string name="export_csv">Eksport senarai ini sebagai CSV</string>
+    <string name="export_json">Eksport senarai ini sebagai JSON</string>
+    <plurals name="exported">
+        <item quantity="other">%1$d perbelanjaan dieksport</item>
+    </plurals>
+    <string name="export_failed">Tidak dapat simpan di lokasi itu. Cuba folder lain.</string>
+    <string name="search_hint">Cari kedai, nota atau tag</string>
+    <string name="clear">Kosongkan</string>
+    <string name="from">Dari</string>
+    <string name="from_day">Dari %1$s</string>
+    <string name="to">Hingga</string>
+    <string name="to_day">Hingga %1$s</string>
+    <string name="category">Kategori</string>
+    <string name="payment">Cara bayaran</string>
+    <string name="no_expenses">Tiada perbelanjaan di sini</string>
+    <string name="no_expenses_hint">Cuba julat tarikh lebih luas atau kosongkan tapisan.</string>
+    <plurals name="expense_count">
+        <item quantity="other">%1$d perbelanjaan, %2$s</item>
+    </plurals>
+    <string name="expense">Perbelanjaan</string>
+    <string name="only_months_kept">Hanya %1$d bulan terakhir disimpan</string>
+
+    <!-- Adding an expense -->
+    <string name="add_expense">Tambah perbelanjaan</string>
+    <string name="edit_expense">Edit perbelanjaan</string>
+    <string name="delete_expense">Padam perbelanjaan</string>
+    <string name="what_for">Untuk apa?</string>
+    <string name="shop_or_person">Kedai atau orang</string>
+    <string name="payment_method">Cara bayaran</string>
+    <string name="date">Tarikh</string>
+    <string name="time">Masa</string>
+    <string name="more_optional">Lagi (pilihan)</string>
+    <string name="note">Nota</string>
+    <string name="tags">Tag</string>
+    <string name="tags_hint">Pisahkan dengan ruang: kerja tuntutan</string>
+    <string name="from_receipt_instead">Baca item daripada resit</string>
+    <string name="delete_expense_ask">Padam perbelanjaan ini?</string>
+    <string name="installment_stays_paid">Ansuran bulan itu tetap ditanda sudah dibayar.</string>
+    <string name="bill_not_again">Bayaran ini tidak akan ditambah lagi. Bil diteruskan dengan bayaran seterusnya.</string>
+    <string name="already_recorded">Sudah dicatat?</string>
+    <string name="duplicate_at">%1$s di %2$s telah disimpan pada %3$s.</string>
+    <string name="duplicate">%1$s telah disimpan pada %2$s.</string>
+    <string name="duplicate_auto">Ondi sudah menambah %1$s untuk %2$s pada %3$s.</string>
+    <string name="how_much">Berapa?</string>
+    <string name="amount_in_ringgit">Jumlah dalam ringgit</string>
+    <string name="counts_as">%1$s: dikira sebagai %2$s, pulangan %3$s</string>
+
+    <!-- The Monthly tab -->
+    <string name="monthly_title">Bayaran bulanan</string>
+    <string name="monthly_empty">Bil yang sama setiap bulan?</string>
+    <string name="monthly_empty_hint">Tambah sewa, Wi-Fi atau bil telefon sekali sahaja. Setiap bulan, Ondi mengingatkan anda untuk membayarnya dan mencatatnya pada tarikh bayaran.</string>
+    <string name="add_monthly">Tambah bayaran bulanan</string>
+    <string name="kind_bill">Bil bulanan</string>
+    <string name="kind_bill_hint">Berterusan sehingga anda hentikan, seperti sewa atau Wi-Fi</string>
+    <string name="kind_plan">Ansuran</string>
+    <string name="kind_plan_hint">Tamat selepas beberapa bulan, seperti telefon baharu</string>
+
+    <!-- Monthly bills -->
+    <string name="bills_title">Bil bulanan</string>
+    <string name="bills_total">%1$s sebulan</string>
+    <string name="add_bill">Tambah bil bulanan</string>
+    <string name="new_bill">Bil bulanan baharu</string>
+    <string name="edit_bill">Edit bil bulanan</string>
+    <string name="delete_bill">Padam bil bulanan</string>
+    <string name="delete_bill_body">Ondi tidak akan mencatatnya lagi. Perbelanjaan yang sudah dicatat akan kekal.</string>
+    <string name="save_bill">Simpan bil</string>
+    <string name="bill_name">Bil apa?</string>
+    <string name="amount_a_month">Jumlah sebulan</string>
+    <string name="pick_rent">Sewa rumah</string>
+    <string name="pick_wifi">Wi-Fi</string>
+    <string name="pick_phone">Telefon</string>
+    <string name="pick_electricity">Elektrik</string>
+    <string name="pick_water">Air</string>
+    <string name="pick_streaming">Penstriman</string>
+    <string name="pick_parents">Untuk ibu bapa</string>
+    <string name="pick_insurance">Insurans</string>
+    <string name="payment_date">Tarikh bayaran</string>
+    <string name="day_of_month">%1$d hb setiap bulan</string>
+    <string name="bill_this_month_too">Tambah untuk bulan ini juga</string>
+    <string name="bill_this_month_hint">Tarikhnya %1$s dan belum ada dalam perbelanjaan anda.</string>
+    <string name="bill_this_month_found">Bayaran bulan ini sudah ada dalam perbelanjaan anda: %1$s.</string>
+    <string name="bill_first">Ondi akan menambahnya pada %1$s, kemudian setiap bulan.</string>
+    <string name="bill_first_today">Ondi akan menambahnya hari ini, kemudian setiap bulan.</string>
+    <string name="bill_active">Tambah setiap bulan</string>
+    <string name="bill_paused_hint">Dijeda. Tiada apa-apa ditambah sehingga anda hidupkan ini.</string>
+    <string name="bill_next">Seterusnya: %1$s</string>
+    <string name="bill_paused">Dijeda</string>
+    <string name="bill_found">Tidak ditambah untuk %1$s kerana anda sudah mencatat %2$s.</string>
+    <string name="add_anyway">Tambah juga</string>
+
+    <!-- Reminders to pay monthly bills -->
+    <string name="remind_title">Ingatkan saya untuk bayar</string>
+    <string name="remind_never">Jangan ingatkan saya</string>
+    <string name="remind_same_day">Pada hari itu</string>
+    <plurals name="remind_days_before">
+        <item quantity="other">%1$d hari sebelum</item>
+    </plurals>
+    <string name="remind_week_before">1 minggu sebelum</string>
+    <string name="remind_again">Anda akan diingatkan sekali lagi pada tarikh bayaran, melainkan anda sudah mengetik “%1$s”.</string>
+    <string name="remind_time">Masa, sama untuk semua bil</string>
+    <string name="reminders_off">Ondi tidak dapat mengingatkan anda kerana pemberitahuannya dimatikan.</string>
+    <string name="reminders_help">Peringatan tidak muncul?</string>
+    <string name="reminders_quiet">Jika ia muncul tanpa bunyi atau sepanduk, hidupkannya dalam tetapan pemberitahuan Ondi.</string>
+    <string name="notification_settings">Tetapan pemberitahuan</string>
+    <string name="bills_to_pay">Bil yang perlu dibayar</string>
+    <string name="due_today">Perlu dibayar hari ini</string>
+    <string name="due_tomorrow">Perlu dibayar esok</string>
+    <string name="due_on">Perlu dibayar %1$s</string>
+    <string name="was_due">Sepatutnya dibayar %1$s</string>
+    <string name="paid">Sudah bayar</string>
+    <string name="not_paid">Belum bayar</string>
+    <string name="marked_paid">Ditandakan sudah dibayar</string>
+    <string name="paid_added">Bil ini sudah ada dalam perbelanjaan anda.</string>
+    <string name="paid_not_added">Ondi akan menambahnya ke perbelanjaan anda pada %1$s.</string>
+    <string name="reminders_channel">Peringatan bil</string>
+    <string name="reminder_hidden">Masa untuk membayar bil</string>
+
+    <!-- Installments -->
+    <string name="pay_off_named">Langsaikan %1$s</string>
+    <string name="pay_off_body">Mencatat satu bayaran akhir hari ini dan menamatkan pelan. Ubah jumlah jika bank anda beri rebat.</string>
+    <string name="settlement_amount">Jumlah penyelesaian</string>
+    <string name="pay_off">Langsaikan</string>
+    <string name="early_payoff_note">Dilangsaikan awal</string>
+    <string name="delete_plan_body">Tiada lagi bayaran akan dicatat. Perbelanjaan yang sudah dicatat akan kekal.</string>
+    <string name="next_payment">Seterusnya: %1$s pada %2$s</string>
+    <string name="paused_since">Dijeda sejak %1$s</string>
+    <string name="all_paid">Semua sudah dibayar. Syabas!</string>
+    <string name="paid_off_early">Dilangsaikan awal</string>
+    <string name="pay_off_early">Langsaikan awal</string>
+    <string name="paid_count">Dibayar %1$d daripada %2$d</string>
+    <string name="amount_left">Baki %1$s</string>
+    <string name="pause">Jeda</string>
+    <string name="resume">Sambung semula</string>
+    <string name="new_installment_plan">Pelan ansuran baharu</string>
+    <string name="edit_plan">Edit pelan</string>
+    <string name="save_plan">Simpan pelan</string>
+    <string name="what_is_it_for">Untuk apa?</string>
+    <string name="know_price">Tahu harga penuh</string>
+    <string name="know_monthly">Tahu bayaran bulanan</string>
+    <string name="monthly_payment">Bayaran bulanan</string>
+    <string name="price_before_fees">Harga sebelum caj</string>
+    <string name="number_of_months">Bilangan bulan</string>
+    <string name="interest_or_fee">Faedah atau caj</string>
+    <string name="fee_none" formatted="false">Tiada (0%)</string>
+    <string name="fee_flat" formatted="false">% rata setahun</string>
+    <string name="fee_one_off">Caj sekali</string>
+    <string name="flat_rate">Kadar rata setahun</string>
+    <string name="total_fee">Jumlah caj</string>
+    <string name="monthly_and_total">%1$s sebulan, jumlah %2$s</string>
+    <string name="schedule">Jadual</string>
+    <string name="start_date">Tarikh mula</string>
+    <string name="billing_day">Tarikh bil (1-31)</string>
+    <string name="short_months">Pada bulan yang lebih pendek, ia jatuh pada hari terakhir.</string>
+    <string name="already_paid">Bayaran yang sudah dibuat</string>
+    <string name="already_paid_hint">Bayaran ini dikira dalam pelan tetapi tidak ditambah ke perbelanjaan anda. Bayaran lain yang sampai tarikh dalam %1$d bulan terakhir akan ditambah.</string>
+    <string name="record_as">Catat sebagai</string>
+    <string name="plan_already_paid">Bayaran yang sudah dibuat mesti kurang daripada bilangan bulan.</string>
+    <string name="plan_start_fixed">Tarikh mula tidak boleh diubah selepas bayaran dicatat.</string>
+    <plurals name="plan_too_short">
+        <item quantity="other">%1$d bayaran sudah dicatat, jadi pelan tidak boleh lebih pendek daripada itu.</item>
+    </plurals>
+    <string name="plan_total_too_low">Jumlah tidak boleh kurang daripada yang sudah dibayar.</string>
+    <string name="plan_balance_left">Masih ada baki, jadi pelan perlu sekurang-kurangnya sebulan lagi.</string>
+
+    <!-- Payments waiting for review -->
+    <string name="review_title">Bayaran untuk disemak</string>
+    <string name="all_caught_up">Semua sudah disemak</string>
+    <string name="all_caught_up_hint">Bayaran baharu daripada aplikasi pilihan anda akan menunggu di sini sehingga anda tambah.</string>
+    <string name="dismissed">Diabaikan</string>
+    <string name="no_merchant">Nama kedai tiada dalam pemberitahuan</string>
+    <string name="change_category">Tukar kategori</string>
+    <string name="change_payment">Tukar cara bayaran</string>
+    <string name="add_all">Tambah kesemua %1$d</string>
+    <string name="add_and_edit">Tambah dan edit</string>
+    <string name="dismiss">Abaikan</string>
+    <string name="probably_recorded">Kemungkinan besar sudah dicatat: %1$s</string>
+    <string name="maybe_recorded">Mungkin sudah dicatat: %1$s</string>
+    <string name="alerts_joined">%1$d makluman untuk bayaran yang sama</string>
+    <string name="split_up">Bukan bayaran yang sama</string>
+    <string name="an_expense">satu perbelanjaan</string>
+
+    <!-- Reading a receipt -->
+    <string name="check_items">Semak item</string>
+    <string name="retake">Ambil semula</string>
+    <string name="camera_unavailable">Kamera tidak tersedia. Anda boleh pilih gambar.</string>
+    <string name="photo_failed">Gambar itu tidak dapat dibuka.</string>
+    <string name="reading_receipt">Sedang membaca resit anda</string>
+    <string name="photo_not_saved">Gambar tidak disimpan</string>
+    <string name="mismatch_title">Jumlah tidak sepadan</string>
+    <string name="mismatch_body">Resit menunjukkan %1$s, tetapi jumlah item ialah %2$s. Anda boleh simpan jumlah resit sahaja sebagai satu item, atau kembali dan betulkan item.</string>
+    <string name="use_receipt_total">Guna jumlah resit</string>
+    <string name="save_as_is">Simpan seadanya</string>
+    <string name="same_amount_exists">Ada perbelanjaan dengan jumlah yang sama: %1$s.</string>
+    <string name="take_or_choose">Ambil atau pilih gambar</string>
+    <string name="photo_privacy">Teks dibaca dalam telefon ini. Gambar tidak disimpan atau dimuat naik.</string>
+    <string name="use_camera">Guna kamera</string>
+    <string name="choose_from_gallery">Pilih dari galeri</string>
+    <string name="take_photo">Ambil gambar</string>
+    <string name="light_on">Hidupkan lampu</string>
+    <string name="light_off">Matikan lampu</string>
+    <string name="lines_short">Resit menunjukkan %1$s, tetapi jumlah item ini kurang %2$s. Mungkin ada yang tersalah baca.</string>
+    <string name="lines_over">Resit menunjukkan %1$s, tetapi jumlah item ini lebih %2$s. Mungkin ada yang tersalah baca.</string>
+    <string name="receipt_too_old">Resit ini bertarikh %1$s. Hanya %2$d bulan terakhir disimpan, jadi ia akan direkodkan pada tarikh hari ini melainkan anda mengubahnya.</string>
+    <string name="merchant">Kedai</string>
+    <string name="paid_with">Dibayar dengan</string>
+    <string name="items">Item</string>
+    <string name="tick_all">Pilih semua</string>
+    <string name="untick_all">Nyahpilih semua</string>
+    <string name="set_category_ticked">Tetapkan kategori item dipilih</string>
+    <string name="unnamed_item">Item tanpa nama</string>
+    <string name="less_discount">%1$s tolak diskaun %2$s</string>
+    <string name="add_item">Tambah item</string>
+    <string name="tax_and_charges">Cukai dan caj</string>
+    <string name="tax_spread">Agih pada item</string>
+    <string name="tax_separate">Catatan berasingan</string>
+    <string name="tax_leave_out">Jangan kira</string>
+    <string name="tax_spread_hint">Setiap kategori menanggung bahagian cukai dan caj perkhidmatannya.</string>
+    <string name="tax_separate_hint">Cukai dan caj perkhidmatan disimpan bersama dalam %1$s.</string>
+    <string name="tax_leave_out_hint">Hanya harga item disimpan.</string>
+    <string name="subtotal">Jumlah kecil</string>
+    <string name="discount">Diskaun</string>
+    <string name="service_charge">Caj perkhidmatan</string>
+    <string name="tax_sst">SST</string>
+    <string name="tax_government">Cukai kerajaan</string>
+    <string name="already_in_prices">%1$s (sudah termasuk dalam harga)</string>
+    <string name="rounding">Pembundaran 5 sen</string>
+    <string name="total">Jumlah</string>
+    <string name="edit_tax">Edit cukai dan caj</string>
+    <string name="category_for_ticked">Kategori untuk item dipilih</string>
+    <plurals name="save_items">
+        <item quantity="other">Simpan %1$d item, %2$s</item>
+    </plurals>
+    <string name="edit_item">Edit item</string>
+    <string name="quantity">Kuantiti</string>
+    <string name="price_each">Harga seunit</string>
+    <string name="item_discount">Diskaun item ini</string>
+    <string name="discount_too_big">Tidak boleh melebihi harga</string>
+    <string name="you_paid">Anda bayar %1$s</string>
+    <string name="bill_discount">Diskaun untuk seluruh bil</string>
+    <string name="use_percent">Guna %1$s</string>
+    <string name="tax_field">SST atau cukai kerajaan</string>
+    <string name="prices_include_tax">Harga sudah termasuk cukai</string>
+    <string name="round_5_sen">Bundarkan kepada 5 sen terdekat</string>
+    <string name="round_5_sen_hint">Bayaran tunai sahaja. Sekarang %1$s</string>
+    <string name="receipt_total">Jumlah resit</string>
+    <string name="only_total_read">Hanya jumlah dapat dibaca. Tambah item jika anda mahu senaraikannya.</string>
+    <string name="nothing_read">Tiada item ditemui. Tambah sendiri, atau ambil semula gambar di tempat lebih terang.</string>
+
+    <!-- Categories -->
+    <string name="new_category">Kategori baharu</string>
+    <string name="edit_category">Edit kategori</string>
+    <string name="name_taken">Nama ini sudah digunakan</string>
+    <string name="icon">Ikon</string>
+    <string name="colour">Warna</string>
+    <string name="colour_number">Warna %1$d</string>
+    <string name="categories_title">Kategori</string>
+    <string name="add_a_category">Tambah kategori</string>
+    <string name="archived">Diarkibkan</string>
+    <string name="archive">Arkibkan</string>
+    <string name="unarchive">Keluarkan dari arkib</string>
+    <string name="move_to">Pindah ke</string>
+    <string name="category_unused">Tiada yang menggunakan kategori ini.</string>
+    <plurals name="category_used">
+        <item quantity="other">Ia digunakan %1$d kali. Pindahkan ke kategori lain dahulu, atau arkibkan untuk kekalkan sejarah anda.</item>
+    </plurals>
+    <string name="move_and_delete">Pindah dan padam</string>
+
+    <!-- Built-in categories. Shown in place of the English names in the database, until the user renames one. -->
+    <string name="category_groceries">Barang Dapur</string>
+    <string name="category_dining">Makan Luar</string>
+    <string name="category_mamak">Mamak</string>
+    <string name="category_ev_charging">Cas EV</string>
+    <string name="category_tolls">Tol</string>
+    <string name="category_parking">Parkir</string>
+    <string name="category_fuel">Minyak</string>
+    <string name="category_utilities">Bil Utiliti</string>
+    <string name="category_telco">Telefon &amp; Internet</string>
+    <string name="category_housing">Rumah</string>
+    <string name="category_rent">Sewa</string>
+    <string name="category_family">Belanja Keluarga</string>
+    <string name="category_healthcare">Kesihatan</string>
+    <string name="category_shopping">Beli-belah</string>
+    <string name="category_subscriptions">Langganan</string>
+    <string name="category_installments">Ansuran</string>
+    <string name="category_tax">Cukai/Caj</string>
+    <string name="category_misc">Lain-lain</string>
+
+    <!-- Payment methods. Brand names are the same in every language and live in Words.kt. -->
+    <string name="pay_cash">Tunai</string>
+    <string name="pay_bank_transfer">Pindahan bank</string>
+    <string name="pay_credit_card">Kad kredit</string>
+    <string name="pay_other_credit_card">Kad kredit lain</string>
+    <string name="pay_debit_card">Kad debit</string>
+    <string name="pay_other">Lain-lain</string>
+
+    <!-- Credit cards -->
+    <string name="cards_title">Kad kredit</string>
+    <string name="no_cards">Dapatkan yang terbaik daripada kad kredit anda</string>
+    <string name="no_cards_hint">Tambah kad dan Ondi tunjukkan pulangan tunai setakat ini, serta di mana patut belanja untuk capai paling banyak.</string>
+    <string name="add_card">Tambah kad</string>
+    <string name="edit_card">Edit kad</string>
+    <string name="delete_card">Padam kad</string>
+    <string name="delete_card_body">Perbelanjaan yang dibayar dengannya kekal, ditunjukkan sebagai kad kredit. Catatan tambah nilai dan butiran pulangan tunainya dipadam.</string>
+    <string name="cashback_so_far">Pulangan tunai setakat ini</string>
+    <string name="cashback_waiting">Pulangan tunai menunggu belanja minimum</string>
+    <string name="cashback_that_month">Pulangan tunai bulan itu</string>
+    <string name="cashback_of">daripada maksimum %1$s sebulan</string>
+    <string name="every_limit_reached">Semua had dicapai</string>
+    <string name="minimum_spend">Belanja minimum</string>
+    <string name="minimum_left">Lagi %1$s menjelang %2$s, lebih kurang %3$s sehari</string>
+    <string name="minimum_reached">Sudah dicapai, jadi kadar penuh terpakai.</string>
+    <string name="minimum_missed">Kurang %1$s.</string>
+    <string name="low_rate">Sebelum itu, kad hanya beri %1$s.</string>
+    <string name="low_rate_limit">Sebelum itu, kad hanya beri %1$s, sehingga %2$s.</string>
+    <string name="low_rate_none">Sebelum itu, tiada pulangan tunai.</string>
+    <string name="see_payments">Lihat bayaran ini</string>
+    <string name="cashback_by_type">Pulangan tunai mengikut jenis</string>
+    <string name="rate_any_day">%1$s setiap hari</string>
+    <string name="rate_by_day">%1$s hujung minggu, %2$s hari biasa</string>
+    <string name="line_left">Belanja lagi %1$s untuk capai had.</string>
+    <string name="line_left_weekend">Belanja lagi %1$s pada hujung minggu untuk capai had.</string>
+    <string name="line_left_weekday">Belanja lagi %1$s pada hari biasa untuk capai had.</string>
+    <string name="line_full">Had dicapai. Lebih daripada ini tiada pulangan bulan ini.</string>
+    <string name="line_best_gone">Hari dengan %1$s sudah tamat bulan ini. Hari lain beri %2$s.</string>
+    <string name="everything_else">Belanja lain</string>
+    <string name="no_limit">%1$s, tiada had</string>
+    <string name="up_to">%1$s, sehingga %2$s</string>
+    <string name="monthly_targets">Sasaran untuk sebulan</string>
+    <string name="target_best">Pulangan terbaik</string>
+    <string name="target_every_limit">Capai semua had</string>
+    <string name="target_back">Dapat %1$s</string>
+    <string name="target_spend">untuk belanja %1$s (%2$s)</string>
+    <string name="on_weekends">%1$s, hujung minggu</string>
+    <string name="on_weekdays">%1$s, hari biasa</string>
+    <string name="target_caution">Kira hanya barang yang memang anda perlu beli. Belanja tambahan lebih mahal daripada pulangan tunai yang diperoleh.</string>
+    <string name="after_yearly_fee">Selepas yuran tahunan %1$s, tinggal lebih kurang %2$s sebulan.</string>
+    <string name="ewallet_reloads">Tambah nilai e-dompet</string>
+    <string name="reloads_hint">Tambah nilai dengan kad ini dikira oleh bank, tetapi belum menjadi perbelanjaan sehingga anda gunakannya. Catat di sini.</string>
+    <string name="add_reload">Catat tambah nilai</string>
+    <string name="remove_reload">Buang tambah nilai %1$s</string>
+    <string name="how_counted">Cara ia dikira</string>
+    <string name="count_choose_card">Bayaran dikira di sini apabila anda pilih kad ini sebagai cara bayaran.</string>
+    <string name="count_estimate">Ini anggaran sahaja. Bank mengira ikut hari transaksi diposkan, biasanya 1 hingga 3 hari selepas anda bayar, jadi jangan tunggu saat akhir untuk capai minimum.</string>
+    <string name="count_installments">Bayaran ansuran tidak dikira.</string>
+    <string name="count_terms">Diisi daripada terma %1$s bertarikh %2$s. Jika berubah, edit kad ini.</string>
+    <string name="hlb_wise_petrol">Petrol dapat kadar lebih tinggi hanya jika anda bayar di pam, bukan di kaunter.</string>
+    <string name="hlb_wise_online">Pesanan Grab dan Foodpanda dikira sebagai belanja dalam talian, bukan makan luar.</string>
+    <string name="hlb_wise_excluded">JomPAY, FPX dan bayaran kerajaan dikira untuk minimum tetapi tiada pulangan tunai. Pendahuluan tunai dan bayaran QR dalam HLB Connect langsung tidak dikira.</string>
+    <string name="hlb_wise_rounding">Bank membundarkan pulangan tunai bulanan kepada ringgit terdekat.</string>
+
+    <!-- Cashback types on a ready-made card. The rest share their name with a category. -->
+    <string name="line_groceries">Barang Dapur &amp; Keperluan</string>
+    <string name="line_petrol">Petrol</string>
+    <string name="line_online">Belanja dalam talian</string>
+
+    <!-- What Ondi says about a card -->
+    <string name="tip_paid">Bulan itu beri lebih kurang %1$s.</string>
+    <string name="tip_unlock">Lagi %1$s menjelang %2$s untuk dapat %3$s.</string>
+    <string name="tip_unlock_rates">Belanja %1$s menjelang %2$s untuk dapat kadar penuh.</string>
+    <string name="tip_now">%1$s beri %2$s hari ini. Lagi %3$s untuk capai had.</string>
+    <string name="tip_weekend">Simpan %1$s untuk hujung minggu. Ketika itu dapat %2$s.</string>
+    <string name="tip_weekday">%1$s beri %2$s pada hari biasa. Tunggu hari Isnin.</string>
+    <string name="tip_full">Semua had dicapai: %1$s! Selebihnya hanya dapat %2$s.</string>
+    <string name="tip_full_nothing">Semua had dicapai: %1$s! Selebihnya tiada pulangan.</string>
+    <string name="tip_so_far">Dapat %1$s setakat bulan ini.</string>
+
+    <!-- Adding a credit card -->
+    <string name="which_card">Kad yang mana?</string>
+    <string name="another_card">Kad lain</string>
+    <string name="card_filled_in">Semuanya sudah diisi daripada terma bank. Simpan sekarang, atau ubah apa-apa di bawah dahulu.</string>
+    <string name="card_fill_in">Salin butiran ini daripada jadual pulangan tunai di laman web bank.</string>
+    <string name="card_name">Nama kad</string>
+    <string name="card_name_hint">Nama sahaja. Jangan masukkan nombor kad.</string>
+    <string name="minimum_a_month">Belanja minimum sebulan</string>
+    <string name="empty_if_none">Biarkan kosong jika tiada</string>
+    <string name="rate_below_minimum">Kadar di bawah minimum</string>
+    <string name="limit_a_month">Had sebulan</string>
+    <string name="empty_no_limit">Kosong bermaksud tiada had</string>
+    <string name="cashback_types">Jenis pulangan tunai</string>
+    <string name="cashback_type">Jenis pulangan tunai</string>
+    <string name="add_type">Tambah jenis</string>
+    <string name="type_hint">Satu bagi setiap baris dalam jadual bank, seperti makan luar atau petrol.</string>
+    <string name="weekday_rate">Hari biasa</string>
+    <string name="weekend_rate">Hujung minggu</string>
+    <string name="categories_that_count">Kategori yang dikira</string>
+    <string name="shops_that_count">Kedai yang dikira</string>
+    <string name="shops_hint">Pisahkan dengan koma. Kedai ini dikira walau apa pun kategori perbelanjaannya.</string>
+    <string name="reloads_count_here">Tambah nilai e-dompet dikira di sini</string>
+    <string name="rate">Kadar</string>
+    <string name="fee_and_month">Yuran dan bulan</string>
+    <string name="yearly_fee">Yuran tahunan</string>
+    <string name="whole_card_limit">Had sebulan untuk seluruh kad</string>
+    <string name="month_starts_on">Bulan bermula pada hari ke- (1-31)</string>
+    <string name="month_starts_hint">1 untuk bulan kalendar. Jika bank kira ikut penyata, guna hari selepas tarikh penyata.</string>
+    <string name="save_card">Simpan kad</string>
+    <string name="card_cashback">Pulangan tunai kad</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Tetapan</string>
+    <string name="language">Bahasa</string>
+    <string name="same_as_phone">Ikut telefon</string>
+    <string name="appearance">Penampilan</string>
+    <string name="light">Cerah</string>
+    <string name="dark">Gelap</string>
+    <string name="categories_hint">Tambah, tukar nama, warna, arkib</string>
+    <string name="capture_title">Pengesanan bayaran</string>
+    <plurals name="capture_on">
+        <item quantity="other">Aktif untuk %1$d aplikasi</item>
+    </plurals>
+    <string name="capture_off">Tidak aktif</string>
+    <string name="backup">Sandaran</string>
+    <string name="backup_why">Semuanya kekal dalam telefon ini, jadi jika telefon hilang atau ditetapkan semula, sandaran ialah satu-satunya salinan.</string>
+    <string name="create_backup_encrypted">Buat sandaran disulitkan</string>
+    <string name="backup_contents">Perbelanjaan, bil bulanan, ansuran, kad, bajet dan kategori</string>
+    <string name="restore_backup">Pulihkan daripada sandaran</string>
+    <string name="restore_hint">Menggantikan kandungan aplikasi sekarang</string>
+    <string name="creating_backup">Sedang membuat sandaran</string>
+    <string name="checking_backup">Sedang menyemak sandaran</string>
+    <string name="backup_saved">Sandaran disimpan. Ia tidak boleh dibuka tanpa kata laluan.</string>
+    <string name="wrong_password">Kata laluan salah atau fail rosak. Tiada apa-apa diubah.</string>
+    <string name="not_a_backup">Itu bukan sandaran daripada aplikasi ini. Tiada apa-apa diubah.</string>
+    <string name="newer_backup">Sandaran itu daripada versi lebih baharu. Kemas kini aplikasi dahulu.</string>
+    <string name="did_not_work">Tidak berjaya. Pastikan ruang storan mencukupi dan cuba lagi.</string>
+    <string name="backup_ready">Sandaran sudah sedia</string>
+    <string name="restart_hint">Mulakan semula aplikasi untuk selesaikan pemulihan.</string>
+    <string name="restart">Mulakan semula</string>
+    <string name="set_backup_password">Tetapkan kata laluan sandaran</string>
+    <string name="enter_backup_password">Masukkan kata laluan sandaran</string>
+    <string name="password_rules">Sekurang-kurangnya 8 aksara. Jika anda lupa, sandaran tidak boleh dipulihkan.</string>
+    <string name="restore_warning">Ini menggantikan semua kandungan aplikasi dengan sandaran. Rekod yang lebih lama daripada %1$d bulan akan dipadam keesokan harinya.</string>
+    <string name="password">Kata laluan</string>
+    <string name="repeat_password">Ulang kata laluan</string>
+    <string name="create_backup">Buat sandaran</string>
+    <string name="restore">Pulihkan</string>
+    <string name="storage">Storan</string>
+    <string name="storage_rule">Ondi menyimpan rekod %1$d bulan terakhir. Perbelanjaan yang lebih lama dipadam secara automatik, jadi eksport atau buat sandaran jika perlu disimpan lebih lama.</string>
+    <string name="storage_used">Storan digunakan</string>
+    <string name="delete_all">Padam semua data</string>
+    <string name="delete_all_hint">Mula semula dari kosong</string>
+    <string name="delete_all_ask">Padam semua data?</string>
+    <string name="delete_all_body">Semua perbelanjaan, bil bulanan, pelan ansuran, kad kredit, bajet dan kategori yang anda tambah akan dipadam. Pengesanan bayaran juga dimatikan. Tindakan ini tidak boleh dibuat asal. Fail sandaran yang anda simpan tidak dipadam.</string>
+    <string name="delete_everything">Padam semua</string>
+    <string name="all_deleted">Semua data telah dipadam</string>
+    <string name="for_testing">Untuk ujian</string>
+    <string name="load_sample">Muatkan data contoh</string>
+    <string name="load_sample_hint">Tiada dalam versi keluaran</string>
+
+    <!-- Detecting payments from notifications. The consent text must stay exact in every language. -->
+    <string name="listener_label">Pengesan bayaran Ondi</string>
+    <string name="capture_switch">Kesan bayaran saya</string>
+    <string name="capture_switch_hint">Tidak aktif melainkan anda hidupkan</string>
+    <string name="capture_why">E-dompet dan bank tidak membenarkan aplikasi lain membaca transaksi anda, jadi Ondi membaca makluman yang dipaparkan apabila anda membayar. Bayaran tanpa makluman tidak dapat dikesan.</string>
+    <string name="capture_step_access">1. Akses pemberitahuan</string>
+    <string name="capture_allowed">Dibenarkan</string>
+    <string name="capture_allow">Benarkan Ondi pada skrin seterusnya.</string>
+    <string name="open_access">Buka akses pemberitahuan</string>
+    <string name="capture_restricted">Jika suis berwarna kelabu kerana tetapan terhad, buka %1$s, ketik menu di penjuru kanan atas, pilih %2$s, kemudian kembali ke sini. Android buat begini untuk aplikasi yang dipasang di luar gedung aplikasi.</string>
+    <string name="open_app_info">Buka Maklumat aplikasi</string>
+    <string name="capture_step_battery">3. Pastikan ia terus berjalan</string>
+    <string name="battery_ok">Penggunaan bateri tidak terhad</string>
+    <string name="battery_help">Samsung boleh menidurkan aplikasi, lalu Ondi tidak berfungsi sehingga anda membukanya. Dalam %1$s, buka %2$s dan pilih %3$s.</string>
+    <string name="battery_more">Semak juga %1$s > %2$s > %3$s dan tambah Ondi ke %4$s. Nama menu berbeza sedikit mengikut versi One UI.</string>
+    <string name="battery_huawei">Telefon Huawei dan Honor menghentikan aplikasi di latar belakang. Buka %1$s, cari %2$s, cari Ondi, matikan suisnya dan biarkan ketiga-tiga pilihan hidup.</string>
+    <string name="battery_other">Sesetengah telefon menghentikan aplikasi di latar belakang. Dalam %1$s, buka %2$s dan benarkan penggunaan latar belakang tanpa had. Jika Ondi ada suis %3$s, hidupkan juga.</string>
+    <string name="open_settings">Buka Tetapan</string>
+    <string name="capture_step_test">4. Cuba</string>
+    <string name="test_hint">Ondi memaparkan makluman olok-olok dan memeriksa sama ada ia boleh dibaca.</string>
+    <string name="test_run">Jalankan ujian</string>
+    <string name="test_running">Sedang menguji</string>
+    <string name="test_ok">Berfungsi. Bayar seperti biasa, dan Ondi akan bertanya tentang setiap bayaran yang dikesan.</string>
+    <string name="test_failed">Ondi tidak menerima makluman itu. Matikan dan hidupkan semula akses pemberitahuannya, atau mulakan semula telefon, kemudian cuba sekali lagi.</string>
+    <string name="test_title">Ujian daripada Ondi</string>
+    <string name="test_text">Tiada bayaran dibuat. Ini akan hilang sendiri.</string>
+    <string name="alerts_why">Benarkan Ondi memaparkan pemberitahuan supaya anda boleh menambah setiap bayaran dengan satu ketikan.</string>
+    <string name="alerts_allow">Benarkan pemberitahuan</string>
+    <string name="capture_step_apps">2. Aplikasi untuk dibaca</string>
+    <string name="capture_apps_hint">Pemberitahuan daripada aplikasi lain diabaikan.</string>
+    <string name="bank_sms">SMS bank</string>
+    <string name="capture_sms_hint">Hanya SMS yang bermula dengan RM0, seperti yang dihantar bank</string>
+    <string name="show_all_apps">Tunjukkan semua aplikasi</string>
+    <string name="consent_title">Benarkan Ondi membaca pemberitahuan bayaran?</string>
+    <string name="consent_what">Ondi akan membaca pemberitahuan daripada aplikasi yang anda pilih, termasuk semasa Ondi ditutup, untuk mencari jumlah, nama kedai dan rujukan bayaran.</string>
+    <string name="consent_apps">Ia bermula dengan aplikasi bayaran pada telefon ini: %1$s. Anda boleh menukar senarai itu pada bila-bila masa.</string>
+    <string name="consent_scope">Kebenaran Android merangkumi semua pemberitahuan. Ondi mengabaikan setiap aplikasi yang tidak anda pilih.</string>
+    <string name="consent_storage">Teks pemberitahuan tidak disimpan, dan tiada apa-apa keluar dari telefon ini. Bayaran menunggu semakan anda sebelum dikira.</string>
+    <string name="agree">Setuju</string>
+    <string name="no_thanks">Tidak, terima kasih</string>
+
+    <!-- Menus of the phone itself. Also shown the way the phone names them when it is set to another language: see Languages.phoneWords. -->
+    <string name="menu_settings">Tetapan</string>
+    <string name="menu_app_info">Maklumat aplikasi</string>
+    <string name="menu_restricted">Benarkan tetapan terhad</string>
+    <string name="menu_battery">Bateri</string>
+    <string name="menu_unrestricted">Tidak terhad</string>
+    <string name="menu_background_limits">Had penggunaan latar belakang</string>
+    <string name="menu_never_sleeping">Aplikasi yang tidak ditidurkan secara automatik</string>
+    <string name="menu_app_launch">Pelancaran apl</string>
+    <string name="menu_autostart">Mula automatik</string>
+
+    <!-- What Ondi says when it finds a payment -->
+    <string name="alerts_channel">Bayaran dikesan</string>
+    <string name="alert_question">Tambah ke %1$s? Dibayar dengan %2$s.</string>
+    <string name="alert_added">Ditambah ke %1$s</string>
+    <string name="change">Tukar</string>
+    <string name="nudge_title">Biar Ondi kesan bayaran anda</string>
+    <string name="nudge_body">Bayar dengan Touch \'n Go, DuitNow QR atau Samsung Wallet, dan Ondi akan bertanya sama ada anda mahu menambahnya. Tak perlu menaip.</string>
+    <string name="nudge_set_up">Sediakan</string>
+    <string name="nudge_broken_title">Ondi tidak dapat melihat bayaran anda</string>
+    <string name="nudge_broken_body">Akses pemberitahuan tidak aktif, jadi bayaran baharu tidak dikesan.</string>
+    <string name="nudge_fix">Hidupkan</string>
+</resources>

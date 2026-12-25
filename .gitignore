@@ -1,0 +1,15 @@
+.gradle/
+build/
+.kotlin/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+build-logs/
+domain/sroie/
+app/release/
+*.apk
+*.aab
+keystore.properties
+_to_delete/

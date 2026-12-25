@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 中文. Every key is in values/, values-ms/ and values-zh/ with the same placeholders; TranslationsTest checks that. -->
+<resources>
+
+    <!-- Dates. The tag names the language these files are in, so months and weekdays always match the words around them. -->
+    <string name="locale_tag">zh-Hans</string>
+    <string name="date_day">M月d日 EEE</string>
+    <string name="date_full">yyyy年M月d日</string>
+    <string name="date_day_short">M月d日</string>
+    <string name="date_month">yyyy年M月</string>
+    <string name="date_month_name">M月</string>
+    <string name="date_month_short">M月</string>
+    <string name="date_time">ah:mm</string>
+
+    <!-- Used everywhere -->
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="save">保存</string>
+    <string name="save_amount">保存 %1$s</string>
+    <string name="delete">删除</string>
+    <string name="delete_named">删除“%1$s”？</string>
+    <string name="cannot_undo">此操作无法撤销。</string>
+    <string name="remove">移除</string>
+    <string name="done">完成</string>
+    <string name="undo">撤销</string>
+    <string name="back">返回</string>
+    <string name="close">关闭</string>
+    <string name="go_back">返回</string>
+    <string name="save_anyway">仍要保存</string>
+    <string name="more_options">更多选项</string>
+    <string name="choose">请选择</string>
+    <string name="edit">编辑</string>
+    <string name="add">添加</string>
+    <string name="add_new">新增</string>
+    <string name="name">名称</string>
+    <string name="unknown">未知</string>
+    <string name="pair">%1$s：%2$s</string>
+    <string name="and_then">%1$s，%2$s</string>
+    <string name="part_of">%1$s / %2$s</string>
+    <string name="in_brackets">%1$s（%2$s）</string>
+    <string name="range">%1$s至%2$s</string>
+    <string name="previous_month">上个月</string>
+    <string name="next_month">下个月</string>
+
+    <!-- Tabs. Short words, because five share the width of a phone. -->
+    <string name="tab_home">首页</string>
+    <string name="tab_expenses">支出</string>
+    <string name="tab_monthly">每月</string>
+    <string name="tab_cards">信用卡</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- Home -->
+    <string name="where_it_went">钱花在哪里</string>
+    <string name="how_you_paid">付款方式</string>
+    <plurals name="payments_to_review">
+        <item quantity="other">%1$d 笔付款待确认</item>
+    </plurals>
+    <string name="not_counted_yet">还没计入</string>
+    <string name="spent_so_far">本月已花</string>
+    <string name="spent">共花费</string>
+    <string name="budget_used">已用预算的 %1$s</string>
+    <string name="over_budget_by">超出预算 %1$s</string>
+    <string name="budget_left">还剩 %1$s（预算 %2$s）</string>
+    <string name="per_day_left">到月底每天约可花 %1$s</string>
+    <string name="per_day_left_after">扣除还没到付款日的 %2$s，到月底每天约可花 %1$s</string>
+    <string name="scan_receipt">扫描收据</string>
+    <string name="set_budget">设定预算</string>
+    <string name="edit_budget">修改预算</string>
+    <string name="fixed_this_month">本月固定支出</string>
+    <string name="share_of_budget">占本月预算的 %1$s</string>
+    <string name="share_of_spending">占本月支出的 %1$s</string>
+    <string name="still_to_come">其中 %1$s 还没到付款日</string>
+    <string name="last_months">最近 %1$d 个月</string>
+    <string name="trend_more_days">比上个月同期多 %1$s</string>
+    <string name="trend_less_days">比上个月同期少 %1$s</string>
+    <string name="trend_same_days">和上个月同期差不多</string>
+    <string name="trend_more_month">比前一个月多 %1$s</string>
+    <string name="trend_less_month">比前一个月少 %1$s</string>
+    <string name="trend_same_month">和前一个月差不多</string>
+    <string name="monthly_budget">每月预算</string>
+    <string name="budget_applies">从这个月开始生效，直到你更改为止。</string>
+    <string name="budget">预算</string>
+
+    <!-- What Ondi says on the home screen -->
+    <string name="ondi_looking_back">一起回顾%1$s吧。</string>
+    <string name="ondi_within_budget">%1$s没有超支，还剩 %2$s。</string>
+    <string name="ondi_went_over">%1$s超出预算 %2$s。</string>
+    <string name="ondi_hello">嗨，我是 Ondi！记下第一笔支出，就能得到一块糕点。</string>
+    <string name="ondi_over_budget">你已超出预算 %1$s。点下面的类别，看看钱花在哪里。</string>
+    <string name="ondi_keep_going">今天花了什么？记下来就连续 %1$d 天了。</string>
+    <string name="ondi_kuih_waiting">今天花了什么？今天的糕点在等你。</string>
+    <string name="ondi_go_easy">省着点花。到月底每天只剩 %1$s。</string>
+    <string name="ondi_full_tray">集满一盘！这星期 7 天都记录了。</string>
+    <string name="ondi_no_spending">今天没有花钱。%1$s归你了！</string>
+    <string name="ondi_in_the_tray">%1$s已放进盘里。明天见！</string>
+
+    <!-- The kuih tray -->
+    <string name="tray_title">本周的糕点盘</string>
+    <string name="tray_one_day">已记录 1 天</string>
+    <string name="tray_streak">连续 %1$d 天</string>
+    <string name="tray_missed">漏了一天？点那天补上。</string>
+    <string name="tray_how">每记录一天，就得到一块糕点。</string>
+    <plurals name="tray_full_trays">
+        <item quantity="other">每记录一天，就得到一块糕点。已集满 %1$d 盘。</item>
+    </plurals>
+    <string name="spent_nothing_today">今天没花钱</string>
+    <string name="slot_earned">得到%1$s</string>
+    <string name="slot_no_spending">没有花钱，得到%1$s</string>
+    <string name="slot_empty">还没有记录</string>
+    <string name="slot_future">还没到</string>
+    <string name="day_marked">你把这天标记为没有花钱。</string>
+    <string name="day_empty">这天还没有记录。</string>
+    <string name="keep_it">保留</string>
+    <string name="add_an_expense">添加支出</string>
+    <string name="remove_the_mark">取消标记</string>
+    <string name="spent_nothing">没有花钱</string>
+    <string name="done_full_title">集满一盘！</string>
+    <string name="done_full_body">这星期 7 天都记录了。</string>
+    <string name="done_title">得到%1$s！</string>
+    <string name="done_first">今天记录好了。再记 %1$d 天就集满一盘。</string>
+    <string name="done_streak">连续 %1$d 天。再记 %2$d 天就集满一盘。</string>
+    <string name="kuih_ondeh_ondeh">椰糖糯米球</string>
+    <string name="kuih_lapis">九层糕</string>
+    <string name="kuih_seri_muka">班兰糯米糕</string>
+    <string name="kuih_ang_ku">红龟糕</string>
+    <string name="kuih_tai_tai">蓝花糯米糕</string>
+    <string name="kuih_karipap">咖喱角</string>
+    <string name="kuih_dadar">班兰椰丝卷</string>
+
+    <!-- Expenses -->
+    <string name="expenses_title">支出</string>
+    <string name="export_csv">将此列表导出为 CSV</string>
+    <string name="export_json">将此列表导出为 JSON</string>
+    <plurals name="exported">
+        <item quantity="other">已导出 %1$d 笔支出</item>
+    </plurals>
+    <string name="export_failed">无法保存到该位置，请换一个文件夹。</string>
+    <string name="search_hint">搜索商家、备注或标签</string>
+    <string name="clear">清除</string>
+    <string name="from">开始日期</string>
+    <string name="from_day">%1$s 起</string>
+    <string name="to">结束日期</string>
+    <string name="to_day">至 %1$s</string>
+    <string name="category">类别</string>
+    <string name="payment">付款方式</string>
+    <string name="no_expenses">这里没有支出</string>
+    <string name="no_expenses_hint">试试放宽日期范围，或清除筛选。</string>
+    <plurals name="expense_count">
+        <item quantity="other">%1$d 笔支出，共 %2$s</item>
+    </plurals>
+    <string name="expense">支出</string>
+    <string name="only_months_kept">只保留最近 %1$d 个月</string>
+
+    <!-- Adding an expense -->
+    <string name="add_expense">添加支出</string>
+    <string name="edit_expense">编辑支出</string>
+    <string name="delete_expense">删除支出</string>
+    <string name="what_for">花在什么地方？</string>
+    <string name="shop_or_person">商家或收款人</string>
+    <string name="payment_method">付款方式</string>
+    <string name="date">日期</string>
+    <string name="time">时间</string>
+    <string name="more_optional">更多（选填）</string>
+    <string name="note">备注</string>
+    <string name="tags">标签</string>
+    <string name="tags_hint">用空格分开：工作 报销</string>
+    <string name="from_receipt_instead">改为从收据读取</string>
+    <string name="delete_expense_ask">删除这笔支出？</string>
+    <string name="installment_stays_paid">该月的分期付款仍会标记为已付。</string>
+    <string name="bill_not_again">这笔付款不会再自动添加，下一次会照常添加。</string>
+    <string name="already_recorded">已经记录过了？</string>
+    <string name="duplicate_at">%3$s已保存过一笔 %1$s（%2$s）。</string>
+    <string name="duplicate">%2$s已保存过一笔 %1$s。</string>
+    <string name="duplicate_auto">Ondi 已在 %3$s自动添加了 %1$s（%2$s）。</string>
+    <string name="how_much">多少钱？</string>
+    <string name="amount_in_ringgit">金额（令吉）</string>
+    <string name="counts_as">%1$s：算作%2$s，回扣 %3$s</string>
+
+    <!-- The Monthly tab -->
+    <string name="monthly_title">每月付款</string>
+    <string name="monthly_empty">每个月都有一样的账单？</string>
+    <string name="monthly_empty_hint">房租、Wi-Fi、电话费只要添加一次。每个月 Ondi 都会提醒你付款，并在付款日自动记录。</string>
+    <string name="add_monthly">添加每月付款</string>
+    <string name="kind_bill">固定支出</string>
+    <string name="kind_bill_hint">一直持续，直到你停止，例如房租或 Wi-Fi</string>
+    <string name="kind_plan">分期付款</string>
+    <string name="kind_plan_hint">付满期数就结束，例如新手机</string>
+
+    <!-- Monthly bills -->
+    <string name="bills_title">固定支出</string>
+    <string name="bills_total">每月 %1$s</string>
+    <string name="add_bill">添加固定支出</string>
+    <string name="new_bill">新增固定支出</string>
+    <string name="edit_bill">编辑固定支出</string>
+    <string name="delete_bill">删除固定支出</string>
+    <string name="delete_bill_body">Ondi 不会再记录它。已记录的支出会保留。</string>
+    <string name="save_bill">保存</string>
+    <string name="bill_name">是什么支出？</string>
+    <string name="amount_a_month">每月金额</string>
+    <string name="pick_rent">房租</string>
+    <string name="pick_wifi">Wi-Fi</string>
+    <string name="pick_phone">电话费</string>
+    <string name="pick_electricity">电费</string>
+    <string name="pick_water">水费</string>
+    <string name="pick_streaming">影音订阅</string>
+    <string name="pick_parents">给父母</string>
+    <string name="pick_insurance">保险</string>
+    <string name="payment_date">付款日</string>
+    <string name="day_of_month">每月 %1$d 号</string>
+    <string name="bill_this_month_too">这个月的也添加</string>
+    <string name="bill_this_month_hint">付款日是 %1$s，支出里还没有这一笔。</string>
+    <string name="bill_this_month_found">这个月的已经在支出里：%1$s。</string>
+    <string name="bill_first">Ondi 会在 %1$s自动添加，之后每个月都会。</string>
+    <string name="bill_first_today">Ondi 今天就会添加，之后每个月都会。</string>
+    <string name="bill_active">每月自动添加</string>
+    <string name="bill_paused_hint">已暂停。打开之前不会添加任何记录。</string>
+    <string name="bill_next">下次：%1$s</string>
+    <string name="bill_paused">已暂停</string>
+    <string name="bill_found">%1$s没有再添加，因为你已经记录过 %2$s。</string>
+    <string name="add_anyway">仍要添加</string>
+
+    <!-- Reminders to pay monthly bills -->
+    <string name="remind_title">付款提醒</string>
+    <string name="remind_never">不提醒</string>
+    <string name="remind_same_day">当天</string>
+    <plurals name="remind_days_before">
+        <item quantity="other">提前 %1$d 天</item>
+    </plurals>
+    <string name="remind_week_before">提前 1 周</string>
+    <string name="remind_again">付款日当天会再提醒一次，除非你已经点了“%1$s”。</string>
+    <string name="remind_time">提醒时间，所有固定支出相同</string>
+    <string name="reminders_off">Ondi 的通知已关闭，所以无法提醒你付款。</string>
+    <string name="reminders_help">收不到提醒？</string>
+    <string name="reminders_quiet">如果提醒没有声音或横幅，请在 Ondi 的通知设置里打开。</string>
+    <string name="notification_settings">通知设置</string>
+    <string name="bills_to_pay">待付款</string>
+    <string name="due_today">今天要付</string>
+    <string name="due_tomorrow">明天要付</string>
+    <string name="due_on">%1$s要付</string>
+    <string name="was_due">%1$s已到期</string>
+    <string name="paid">已付款</string>
+    <string name="not_paid">还没付</string>
+    <string name="marked_paid">已标记为已付款</string>
+    <string name="paid_added">这一笔已经在支出里了。</string>
+    <string name="paid_not_added">Ondi 会在 %1$s把这一笔添加到支出。</string>
+    <string name="reminders_channel">付款提醒</string>
+    <string name="reminder_hidden">该付款了</string>
+
+    <!-- Installments -->
+    <string name="pay_off_named">还清“%1$s”</string>
+    <string name="pay_off_body">今天记录最后一笔付款并结束计划。如果银行有回扣，请更改金额。</string>
+    <string name="settlement_amount">结清金额</string>
+    <string name="pay_off">还清</string>
+    <string name="early_payoff_note">提前还清</string>
+    <string name="delete_plan_body">以后不会再记录付款。已记录的支出会保留。</string>
+    <string name="next_payment">下一期：%2$s，%1$s</string>
+    <string name="paused_since">自 %1$s 起暂停</string>
+    <string name="all_paid">全部付清，做得好！</string>
+    <string name="paid_off_early">已提前还清</string>
+    <string name="pay_off_early">提前还清</string>
+    <string name="paid_count">已付 %1$d/%2$d 期</string>
+    <string name="amount_left">还剩 %1$s</string>
+    <string name="pause">暂停</string>
+    <string name="resume">继续</string>
+    <string name="new_installment_plan">新增分期计划</string>
+    <string name="edit_plan">编辑计划</string>
+    <string name="save_plan">保存计划</string>
+    <string name="what_is_it_for">买的是什么？</string>
+    <string name="know_price">知道总价</string>
+    <string name="know_monthly">知道月付金额</string>
+    <string name="monthly_payment">每月付款</string>
+    <string name="price_before_fees">未含费用的价格</string>
+    <string name="number_of_months">分期月数</string>
+    <string name="interest_or_fee">利息或费用</string>
+    <string name="fee_none" formatted="false">没有（0%）</string>
+    <string name="fee_flat" formatted="false">每年平息 %</string>
+    <string name="fee_one_off">一次性费用</string>
+    <string name="flat_rate">平息年利率</string>
+    <string name="total_fee">费用总额</string>
+    <string name="monthly_and_total">每月 %1$s，共 %2$s</string>
+    <string name="schedule">付款日程</string>
+    <string name="start_date">开始日期</string>
+    <string name="billing_day">账单日（1-31）</string>
+    <string name="short_months">天数较少的月份会落在最后一天。</string>
+    <string name="already_paid">已付期数</string>
+    <string name="already_paid_hint">这些会计入计划，但不会加到支出里。最近 %1$d 个月内到期的其他付款会自动加入。</string>
+    <string name="record_as">记录为</string>
+    <string name="plan_already_paid">已付期数必须少于分期月数。</string>
+    <string name="plan_start_fixed">已有付款记录后，不能更改开始日期。</string>
+    <plurals name="plan_too_short">
+        <item quantity="other">已记录 %1$d 期付款，计划不能比这更短。</item>
+    </plurals>
+    <string name="plan_total_too_low">总额不能少于已付的金额。</string>
+    <string name="plan_balance_left">还有余额，计划至少需要多一个月。</string>
+
+    <!-- Payments waiting for review -->
+    <string name="review_title">待确认的付款</string>
+    <string name="all_caught_up">全部处理完了</string>
+    <string name="all_caught_up_hint">来自你所选应用的新付款会先放在这里，等你添加。</string>
+    <string name="dismissed">已忽略</string>
+    <string name="no_merchant">通知里没有显示商家</string>
+    <string name="change_category">更改类别</string>
+    <string name="change_payment">更改付款方式</string>
+    <string name="add_all">全部添加（%1$d 笔）</string>
+    <string name="add_and_edit">添加并编辑</string>
+    <string name="dismiss">忽略</string>
+    <string name="probably_recorded">很可能已记录过：%1$s</string>
+    <string name="maybe_recorded">可能已记录过：%1$s</string>
+    <string name="alerts_joined">%1$d 条通知，同一笔付款</string>
+    <string name="split_up">不是同一笔</string>
+    <string name="an_expense">一笔支出</string>
+
+    <!-- Reading a receipt -->
+    <string name="check_items">检查项目</string>
+    <string name="retake">重拍</string>
+    <string name="camera_unavailable">相机不可用，可以改选照片。</string>
+    <string name="photo_failed">无法打开这张照片。</string>
+    <string name="reading_receipt">正在读取收据</string>
+    <string name="photo_not_saved">照片不会被保存</string>
+    <string name="mismatch_title">金额对不上</string>
+    <string name="mismatch_body">收据上是 %1$s，但项目加起来是 %2$s。你可以只把收据总额存为一个项目，或返回修改项目。</string>
+    <string name="use_receipt_total">使用收据总额</string>
+    <string name="save_as_is">照样保存</string>
+    <string name="same_amount_exists">已有一笔相同金额的支出：%1$s。</string>
+    <string name="take_or_choose">拍照或选择照片</string>
+    <string name="photo_privacy">文字在这部手机上读取，照片不会保存，也不会上传。</string>
+    <string name="use_camera">使用相机</string>
+    <string name="choose_from_gallery">从相册选择</string>
+    <string name="take_photo">拍照</string>
+    <string name="light_on">打开闪光灯</string>
+    <string name="light_off">关闭闪光灯</string>
+    <string name="lines_short">收据上是 %1$s，但这些项目少了 %2$s，可能有内容读错了。</string>
+    <string name="lines_over">收据上是 %1$s，但这些项目多了 %2$s，可能有内容读错了。</string>
+    <string name="receipt_too_old">这张收据的日期是 %1$s。只保留最近 %2$d 个月，所以会以今天的日期保存，除非你更改。</string>
+    <string name="merchant">商家</string>
+    <string name="paid_with">付款方式</string>
+    <string name="items">项目</string>
+    <string name="tick_all">全选</string>
+    <string name="untick_all">取消全选</string>
+    <string name="set_category_ticked">为已选项目设类别</string>
+    <string name="unnamed_item">未命名项目</string>
+    <string name="less_discount">%1$s 减去折扣 %2$s</string>
+    <string name="add_item">添加项目</string>
+    <string name="tax_and_charges">税和其他收费</string>
+    <string name="tax_spread">分摊到项目</string>
+    <string name="tax_separate">单独记录</string>
+    <string name="tax_leave_out">不计入</string>
+    <string name="tax_spread_hint">每个类别分摊各自的税和服务费。</string>
+    <string name="tax_separate_hint">税和服务费会一起记在“%1$s”里。</string>
+    <string name="tax_leave_out_hint">只保存项目价格。</string>
+    <string name="subtotal">小计</string>
+    <string name="discount">折扣</string>
+    <string name="service_charge">服务费</string>
+    <string name="tax_sst">SST</string>
+    <string name="tax_government">政府税</string>
+    <string name="already_in_prices">%1$s（已含在价格里）</string>
+    <string name="rounding">5 仙四舍五入</string>
+    <string name="total">总额</string>
+    <string name="edit_tax">编辑税和收费</string>
+    <string name="category_for_ticked">已选项目的类别</string>
+    <plurals name="save_items">
+        <item quantity="other">保存 %1$d 个项目，%2$s</item>
+    </plurals>
+    <string name="edit_item">编辑项目</string>
+    <string name="quantity">数量</string>
+    <string name="price_each">单价</string>
+    <string name="item_discount">此项目的折扣</string>
+    <string name="discount_too_big">不能超过价格</string>
+    <string name="you_paid">实付 %1$s</string>
+    <string name="bill_discount">整张账单的折扣</string>
+    <string name="use_percent">按 %1$s 计算</string>
+    <string name="tax_field">SST 或政府税</string>
+    <string name="prices_include_tax">价格已含税</string>
+    <string name="round_5_sen">四舍五入到 5 仙</string>
+    <string name="round_5_sen_hint">仅限现金付款。目前 %1$s</string>
+    <string name="receipt_total">收据总额</string>
+    <string name="only_total_read">只读到总额。如果想列出明细，可以自己添加项目。</string>
+    <string name="nothing_read">没有找到项目。可以自己添加，或在光线更好的地方重拍。</string>
+
+    <!-- Categories -->
+    <string name="new_category">新类别</string>
+    <string name="edit_category">编辑类别</string>
+    <string name="name_taken">已有同名类别</string>
+    <string name="icon">图标</string>
+    <string name="colour">颜色</string>
+    <string name="colour_number">颜色 %1$d</string>
+    <string name="categories_title">类别</string>
+    <string name="add_a_category">添加类别</string>
+    <string name="archived">已归档</string>
+    <string name="archive">归档</string>
+    <string name="unarchive">取消归档</string>
+    <string name="move_to">移到</string>
+    <string name="category_unused">没有记录使用这个类别。</string>
+    <plurals name="category_used">
+        <item quantity="other">已使用 %1$d 次。请先移到其他类别，或归档以保留原来的记录。</item>
+    </plurals>
+    <string name="move_and_delete">移动并删除</string>
+
+    <!-- Built-in categories. Shown in place of the English names in the database, until the user renames one. -->
+    <string name="category_groceries">杂货</string>
+    <string name="category_dining">餐饮</string>
+    <string name="category_mamak">嘛嘛档</string>
+    <string name="category_ev_charging">电动车充电</string>
+    <string name="category_tolls">过路费</string>
+    <string name="category_parking">停车费</string>
+    <string name="category_fuel">汽油</string>
+    <string name="category_utilities">水电费</string>
+    <string name="category_telco">电讯费</string>
+    <string name="category_housing">住房</string>
+    <string name="category_rent">租金</string>
+    <string name="category_family">家用</string>
+    <string name="category_healthcare">医疗</string>
+    <string name="category_shopping">购物</string>
+    <string name="category_subscriptions">订阅</string>
+    <string name="category_installments">分期付款</string>
+    <string name="category_tax">税费</string>
+    <string name="category_misc">杂项</string>
+
+    <!-- Payment methods. Brand names are the same in every language and live in Words.kt. -->
+    <string name="pay_cash">现金</string>
+    <string name="pay_bank_transfer">银行转账</string>
+    <string name="pay_credit_card">信用卡</string>
+    <string name="pay_other_credit_card">其他信用卡</string>
+    <string name="pay_debit_card">借记卡</string>
+    <string name="pay_other">其他</string>
+
+    <!-- Credit cards -->
+    <string name="cards_title">信用卡</string>
+    <string name="no_cards">把信用卡回扣拿到最多</string>
+    <string name="no_cards_hint">添加信用卡，Ondi 会显示目前拿到的回扣，以及怎么花才能拿到最多。</string>
+    <string name="add_card">添加信用卡</string>
+    <string name="edit_card">编辑信用卡</string>
+    <string name="delete_card">删除信用卡</string>
+    <string name="delete_card_body">用它付的支出会保留，显示为信用卡。它的充值记录和回扣资料会删除。</string>
+    <string name="cashback_so_far">目前的现金回扣</string>
+    <string name="cashback_waiting">达到最低消费后可拿的回扣</string>
+    <string name="cashback_that_month">当月现金回扣</string>
+    <string name="cashback_of">每月最多 %1$s</string>
+    <string name="every_limit_reached">所有上限都拿满了</string>
+    <string name="minimum_spend">最低消费</string>
+    <string name="minimum_left">%2$s前还差 %1$s，每天约 %3$s</string>
+    <string name="minimum_reached">已达标，按完整回扣率计算。</string>
+    <string name="minimum_missed">差 %1$s 没有达标。</string>
+    <string name="low_rate">达标前只有 %1$s 回扣。</string>
+    <string name="low_rate_limit">达标前只有 %1$s 回扣，最多 %2$s。</string>
+    <string name="low_rate_none">达标前没有回扣。</string>
+    <string name="see_payments">查看这些付款</string>
+    <string name="cashback_by_type">各类回扣</string>
+    <string name="rate_any_day">每天 %1$s</string>
+    <string name="rate_by_day">周末 %1$s，平日 %2$s</string>
+    <string name="line_left">再花 %1$s 就拿满。</string>
+    <string name="line_left_weekend">周末再花 %1$s 就拿满。</string>
+    <string name="line_left_weekday">平日再花 %1$s 就拿满。</string>
+    <string name="line_full">已拿满。这个月再花也没有回扣。</string>
+    <string name="line_best_gone">本月已没有 %1$s 的日子，其余日子为 %2$s。</string>
+    <string name="everything_else">其他消费</string>
+    <string name="no_limit">%1$s，无上限</string>
+    <string name="up_to">%1$s，最多 %2$s</string>
+    <string name="monthly_targets">每月目标</string>
+    <string name="target_best">最划算</string>
+    <string name="target_every_limit">拿满所有上限</string>
+    <string name="target_back">回扣 %1$s</string>
+    <string name="target_spend">消费 %1$s（%2$s）</string>
+    <string name="on_weekends">%1$s（周末）</string>
+    <string name="on_weekdays">%1$s（平日）</string>
+    <string name="target_caution">只算本来就要买的东西。为了回扣多花钱并不划算。</string>
+    <string name="after_yearly_fee">扣除 %1$s 年费后，每月约剩 %2$s。</string>
+    <string name="ewallet_reloads">电子钱包充值</string>
+    <string name="reloads_hint">用这张卡充值，银行会计算，但花掉之前不算支出。请记在这里。</string>
+    <string name="add_reload">添加充值</string>
+    <string name="remove_reload">移除 %1$s 的充值</string>
+    <string name="how_counted">计算方式</string>
+    <string name="count_choose_card">付款方式选了这张卡，才会算在这里。</string>
+    <string name="count_estimate">这只是估算。银行按入账日计算，通常在付款后 1 到 3 天，所以别等到最后几天才凑最低消费。</string>
+    <string name="count_installments">分期付款不计算在内。</string>
+    <string name="count_terms">资料来自 %1$s %2$s的条款。如有更改，请编辑这张卡。</string>
+    <string name="hlb_wise_petrol">汽油只有在油泵自助付款才有较高回扣，柜台付款没有。</string>
+    <string name="hlb_wise_online">Grab 和 Foodpanda 的订单算线上消费，不算餐饮。</string>
+    <string name="hlb_wise_excluded">JomPAY、FPX 和政府付款计入最低消费，但没有回扣。现金透支和 HLB Connect 的 QR 付款完全不计算。</string>
+    <string name="hlb_wise_rounding">银行会把每月回扣四舍五入到整数令吉。</string>
+
+    <!-- Cashback types on a ready-made card. The rest share their name with a category. -->
+    <string name="line_groceries">杂货与日用品</string>
+    <string name="line_petrol">汽油</string>
+    <string name="line_online">线上消费</string>
+
+    <!-- What Ondi says about a card -->
+    <string name="tip_paid">那个月大约拿到 %1$s。</string>
+    <string name="tip_unlock">%2$s前再花 %1$s，就能拿到 %3$s。</string>
+    <string name="tip_unlock_rates">%2$s前消费满 %1$s，才有完整回扣率。</string>
+    <string name="tip_now">今天%1$s有 %2$s 回扣，再花 %3$s 就拿满。</string>
+    <string name="tip_weekend">%1$s留到周末吧，到时有 %2$s 回扣。</string>
+    <string name="tip_weekday">%1$s在平日有 %2$s 回扣，等星期一吧。</string>
+    <string name="tip_full">全部拿满了：%1$s！再多花只有 %2$s 回扣。</string>
+    <string name="tip_full_nothing">全部拿满了：%1$s！再多花就没有回扣了。</string>
+    <string name="tip_so_far">这个月目前拿到 %1$s。</string>
+
+    <!-- Adding a credit card -->
+    <string name="which_card">是哪一张卡？</string>
+    <string name="another_card">其他卡</string>
+    <string name="card_filled_in">已按银行条款填好所有资料。可以直接保存，也可以先修改下面的内容。</string>
+    <string name="card_fill_in">请按银行网站上的现金回扣表填写。</string>
+    <string name="card_name">信用卡名称</string>
+    <string name="card_name_hint">只写名称，不要输入卡号。</string>
+    <string name="minimum_a_month">每月最低消费</string>
+    <string name="empty_if_none">没有就留空</string>
+    <string name="rate_below_minimum">未达标时的回扣率</string>
+    <string name="limit_a_month">每月上限</string>
+    <string name="empty_no_limit">留空表示无上限</string>
+    <string name="cashback_types">回扣类别</string>
+    <string name="cashback_type">回扣类别</string>
+    <string name="add_type">添加类别</string>
+    <string name="type_hint">银行表格里的每一行添加一个，例如餐饮或汽油。</string>
+    <string name="weekday_rate">平日</string>
+    <string name="weekend_rate">周末</string>
+    <string name="categories_that_count">计入的类别</string>
+    <string name="shops_that_count">计入的商家</string>
+    <string name="shops_hint">用逗号分开。不论支出是什么类别，这些商家都会计入。</string>
+    <string name="reloads_count_here">电子钱包充值算在这里</string>
+    <string name="rate">回扣率</string>
+    <string name="fee_and_month">年费与计算月份</string>
+    <string name="yearly_fee">年费</string>
+    <string name="whole_card_limit">整张卡的每月上限</string>
+    <string name="month_starts_on">每月从几号算起（1-31）</string>
+    <string name="month_starts_hint">按自然月计算填 1。如果银行按账单计算，填账单日的第二天。</string>
+    <string name="save_card">保存信用卡</string>
+    <string name="card_cashback">信用卡回扣</string>
+
+    <!-- Settings -->
+    <string name="settings_title">设置</string>
+    <string name="language">语言</string>
+    <string name="same_as_phone">跟随系统</string>
+    <string name="appearance">外观</string>
+    <string name="light">浅色</string>
+    <string name="dark">深色</string>
+    <string name="categories_hint">添加、改名、换颜色、归档</string>
+    <string name="capture_title">自动识别付款</string>
+    <plurals name="capture_on">
+        <item quantity="other">已为 %1$d 个应用开启</item>
+    </plurals>
+    <string name="capture_off">已关闭</string>
+    <string name="backup">备份</string>
+    <string name="backup_why">所有资料只存在这部手机上。万一手机遗失或重置，备份就是唯一的副本。</string>
+    <string name="create_backup_encrypted">创建加密备份</string>
+    <string name="backup_contents">支出、固定支出、分期付款、信用卡、预算和类别</string>
+    <string name="restore_backup">从备份恢复</string>
+    <string name="restore_hint">会替换应用里现有的内容</string>
+    <string name="creating_backup">正在创建备份</string>
+    <string name="checking_backup">正在检查备份</string>
+    <string name="backup_saved">备份已保存。没有密码就无法打开。</string>
+    <string name="wrong_password">密码错误或文件已损坏，没有做任何更改。</string>
+    <string name="not_a_backup">这不是本应用的备份，没有做任何更改。</string>
+    <string name="newer_backup">这个备份来自较新的版本，请先更新应用。</string>
+    <string name="did_not_work">没有成功。请确认有足够的空间，然后再试。</string>
+    <string name="backup_ready">备份已准备好</string>
+    <string name="restart_hint">重启应用以完成恢复。</string>
+    <string name="restart">重启</string>
+    <string name="set_backup_password">设置备份密码</string>
+    <string name="enter_backup_password">输入备份密码</string>
+    <string name="password_rules">至少 8 个字符。如果忘记密码，备份将无法恢复。</string>
+    <string name="restore_warning">这会用备份替换应用里的所有内容。超过 %1$d 个月的记录会在第二天删除。</string>
+    <string name="password">密码</string>
+    <string name="repeat_password">再次输入密码</string>
+    <string name="create_backup">创建备份</string>
+    <string name="restore">恢复</string>
+    <string name="storage">存储空间</string>
+    <string name="storage_rule">Ondi 只保留最近 %1$d 个月的记录。更早的支出会自动删除，需要长期保存的请先导出或备份。</string>
+    <string name="storage_used">已用空间</string>
+    <string name="delete_all">删除所有数据</string>
+    <string name="delete_all_hint">清空并重新开始</string>
+    <string name="delete_all_ask">删除所有数据？</string>
+    <string name="delete_all_body">所有支出、固定支出、分期计划、信用卡、预算，以及你添加的类别都会被删除，自动识别付款也会关闭。此操作无法撤销。你已保存的备份文件不会被删除。</string>
+    <string name="delete_everything">全部删除</string>
+    <string name="all_deleted">已删除所有数据</string>
+    <string name="for_testing">测试用</string>
+    <string name="load_sample">载入示例数据</string>
+    <string name="load_sample_hint">正式版没有这一项</string>
+
+    <!-- Detecting payments from notifications. The consent text must stay exact in every language. -->
+    <string name="listener_label">Ondi 付款识别</string>
+    <string name="capture_switch">识别我的付款</string>
+    <string name="capture_switch_hint">除非你开启，否则保持关闭</string>
+    <string name="capture_why">电子钱包和银行不允许其他应用读取你的交易记录，所以 Ondi 读取的是付款时显示的通知。没有通知的付款无法识别。</string>
+    <string name="capture_step_access">1. 通知使用权</string>
+    <string name="capture_allowed">已允许</string>
+    <string name="capture_allow">在下一个页面允许 Ondi。</string>
+    <string name="open_access">打开通知使用权</string>
+    <string name="capture_restricted">如果开关是灰色的（受限制的设置），请打开“%1$s”，点右上角的菜单，选择“%2$s”，然后返回。Android 会这样处理不是从应用商店安装的应用。</string>
+    <string name="open_app_info">打开应用信息</string>
+    <string name="capture_step_battery">3. 让它持续运行</string>
+    <string name="battery_ok">电池使用不受限制</string>
+    <string name="battery_help">三星可能会让应用休眠，之后 Ondi 要等你打开才会运作。在“%1$s”里打开“%2$s”，选择“%3$s”。</string>
+    <string name="battery_more">也请检查 %1$s > %2$s > %3$s，把 Ondi 加入“%4$s”。不同 One UI 版本的菜单名称会略有不同。</string>
+    <string name="battery_huawei">华为和荣耀手机会停止后台应用。打开“%1$s”，搜索“%2$s”，找到 Ondi，关闭它的开关，并让三个选项都保持开启。</string>
+    <string name="battery_other">有些手机会停止后台应用。在“%1$s”里打开“%2$s”，允许后台使用不受限制。如果 Ondi 有“%3$s”开关，也请打开。</string>
+    <string name="open_settings">打开设置</string>
+    <string name="capture_step_test">4. 试一试</string>
+    <string name="test_hint">Ondi 会显示一条假通知，检查自己能不能读到。</string>
+    <string name="test_run">开始测试</string>
+    <string name="test_running">正在测试</string>
+    <string name="test_ok">可以了。照常付款，Ondi 识别到付款时会问你。</string>
+    <string name="test_failed">Ondi 没有收到通知。请把它的通知使用权关掉再打开，或重启手机，然后再试一次。</string>
+    <string name="test_title">Ondi 测试</string>
+    <string name="test_text">没有任何付款，这条通知会自动消失。</string>
+    <string name="alerts_why">允许 Ondi 显示通知，这样每笔付款点一下就能添加。</string>
+    <string name="alerts_allow">允许通知</string>
+    <string name="capture_step_apps">2. 要读取的应用</string>
+    <string name="capture_apps_hint">其他应用的通知都会被忽略。</string>
+    <string name="bank_sms">银行短信</string>
+    <string name="capture_sms_hint">只读取以 RM0 开头的短信，例如银行发的</string>
+    <string name="show_all_apps">显示所有应用</string>
+    <string name="consent_title">允许 Ondi 读取付款通知？</string>
+    <string name="consent_what">Ondi 会读取你所选应用的通知，即使 Ondi 已关闭也会读取，以找出付款的金额、商家和参考编号。</string>
+    <string name="consent_apps">一开始会读取这部手机上的付款应用：%1$s。你可以随时更改。</string>
+    <string name="consent_scope">Android 的权限涵盖所有通知。Ondi 会忽略你没有选择的应用。</string>
+    <string name="consent_storage">通知内容不会保存，也不会离开这部手机。付款要等你确认后才会计入。</string>
+    <string name="agree">同意</string>
+    <string name="no_thanks">不用了</string>
+
+    <!-- Menus of the phone itself. Also shown the way the phone names them when it is set to another language: see Languages.phoneWords. -->
+    <string name="menu_settings">设置</string>
+    <string name="menu_app_info">应用信息</string>
+    <string name="menu_restricted">允许受限制的设置</string>
+    <string name="menu_battery">电池</string>
+    <string name="menu_unrestricted">不受限制</string>
+    <string name="menu_background_limits">后台使用限制</string>
+    <string name="menu_never_sleeping">从不自动休眠的应用程序</string>
+    <string name="menu_app_launch">应用启动管理</string>
+    <string name="menu_autostart">自启动</string>
+
+    <!-- What Ondi says when it finds a payment -->
+    <string name="alerts_channel">识别到的付款</string>
+    <string name="alert_question">添加到“%1$s”？付款方式：%2$s。</string>
+    <string name="alert_added">已添加到“%1$s”</string>
+    <string name="change">更改</string>
+    <string name="nudge_title">让 Ondi 帮你识别付款</string>
+    <string name="nudge_body">用 Touch \'n Go、DuitNow QR 或 Samsung Wallet 付款后，Ondi 会问你要不要添加，不用自己输入。</string>
+    <string name="nudge_set_up">去设置</string>
+    <string name="nudge_broken_title">Ondi 看不到你的付款</string>
+    <string name="nudge_broken_body">通知使用权已关闭，所以无法识别新的付款。</string>
+    <string name="nudge_fix">去开启</string>
+</resources>
