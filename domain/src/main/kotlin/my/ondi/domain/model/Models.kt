@@ -6,7 +6,7 @@ enum class PaymentMethod { CASH, TNG_EWALLET, MAE, GRABPAY, SHOPEEPAY, DUITNOW_Q
 
 enum class ExpenseSource(/** Added by Ondi on its payment date, so it doesn't show that the user recorded anything. */ val automatic: Boolean = false) {
     MANUAL, INSTALLMENT(automatic = true), NOTIFICATION, RECEIPT, BILL(automatic = true),
-    /** Paying a credit card's bill. It is kept and shown, but it isn't spending: what was bought with the card is recorded already. */
+    /** Paying a credit card's bill. What was bought with the card is recorded already, so only [Expense.unrecordedSen] of it is spending. */
     CARD_BILL,
 }
 
@@ -34,19 +34,21 @@ data class Expense(
     val receiptId: Long? = null,
     /** The user's own card this was paid with, when it is one the app tracks. */
     val cardId: Long? = null,
+    /** The part of a credit card bill that went on things that aren't recorded. Null when nobody has worked it out, which counts as none. */
+    val unrecordedSen: Sen? = null,
 ) {
-    /** Never part of a total, see [ExpenseSource.CARD_BILL]. */
     val isCardBill: Boolean get() = source == ExpenseSource.CARD_BILL
+    /** What this adds to every total. Use it instead of [amountSen] wherever spending is added up. */
+    val spentSen: Sen get() = if (isCardBill) unrecordedSen ?: 0 else amountSen
 }
 
-/** What was spent, without the payments of credit card bills. */
-val List<Expense>.spentSen: Sen get() = sumOf { if (it.isCardBill) 0 else it.amountSen }
+val List<Expense>.spentSen: Sen get() = sumOf { it.spentSen }
 
 data class ExpenseFilter(
     val fromMillis: Long? = null,
     /** Exclusive. */
     val toMillis: Long? = null,
-    /** Leaves out credit card bills, which have no category that means anything. */
+    /** Leaves out credit card bills that don't count, because their category means nothing. */
     val categoryId: Long? = null,
     val paymentMethod: PaymentMethod? = null,
     val cardId: Long? = null,

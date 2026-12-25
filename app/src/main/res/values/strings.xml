@@ -188,7 +188,18 @@
     <string name="card_bill_ask_body">What you bought with the card is already recorded. Counting the bill too would count it twice.</string>
     <string name="card_bill_yes">Don\'t count it</string>
     <string name="card_bill_no">It\'s spending</string>
-    <string name="card_bill_monthly">The amount changes every month, so your usual amount will do. If you record a payment yourself around the date, named after the card, Ondi won\'t add another.</string>
+    <string name="card_bill_monthly">The amount changes every month, so your usual amount will do. If you record a payment yourself around the date, named after the card, Ondi won\'t add another. It isn\'t counted as spending. If you open the payment and enter the real amount, the part that isn\'t recorded yet counts.</string>
+    <string name="card_bill_counts">What you bought with the card is already recorded, so only the rest of the bill counts as spending.</string>
+    <string name="card_bill_which">Which card?</string>
+    <string name="card_bill_rest">Not recorded yet, counts as spending</string>
+    <string name="card_bill_recorded">%1$s, %2$s: %3$s is already recorded.</string>
+    <string name="card_bill_paid_before">%1$s of it was paid earlier.</string>
+    <string name="card_bill_nothing">%1$s, %2$s: nothing is recorded. Enter what should count as spending, if anything.</string>
+    <string name="card_bill_all_cards">Credit cards</string>
+    <string name="card_bill_ask_rest">%1$s, %2$s: %3$s is already recorded. The other %4$s isn\'t, so only that will count as spending.</string>
+    <string name="card_bill_ask_nothing">%1$s, %2$s: nothing is recorded. If what you bought isn\'t in Ondi, choose “It\'s spending”.</string>
+    <string name="card_bill_yes_rest">Count only %1$s</string>
+    <string name="counted_part">%1$s counted</string>
 
     <!-- The Monthly tab -->
     <string name="monthly_title">Monthly payments</string>
@@ -619,6 +630,8 @@
     <string name="test_running">Testing</string>
     <string name="test_ok">It works. Pay as usual, and Ondi will ask about each payment it finds.</string>
     <string name="test_failed">Ondi didn\'t get the alert. Turn its notification access off and on again, or restart the phone, then try once more.</string>
+    <string name="test_not_seen">Didn\'t see the test at the top of the screen? Turn on banners for Ondi in its notification settings, and check that Do Not Disturb is off.</string>
+    <string name="alerts_settings">Notification settings</string>
     <string name="test_title">Test from Ondi</string>
     <string name="test_text">Nothing was paid. This goes away by itself.</string>
     <string name="alerts_why">Let Ondi show notifications, so you can add each payment with one tap.</string>

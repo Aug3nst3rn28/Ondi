@@ -20,6 +20,7 @@ import my.ondi.domain.capture.ParseResult
 import my.ondi.domain.capture.RawNotification
 import my.ondi.domain.capture.SamePurchase
 import my.ondi.domain.card.CardBill
+import my.ondi.domain.card.CardBillCheck
 import my.ondi.domain.card.CardMatch
 import my.ondi.domain.model.Category
 import my.ondi.domain.model.DefaultCategories
@@ -136,6 +137,13 @@ class CheckCardBill(private val expenses: ExpenseRepository, private val cards: 
         if (CardBill.isNamedIn(merchant, mine.map { it.name })) return true
         val recorded = expenses.observe(ExpenseFilter(toMillis = occurredAt)).first()
         return CardBill.isMonthTotal(amountSen, AppTime.dateOf(occurredAt), recorded, mine)
+    }
+
+    /** What is recorded already of the bill that [merchant] names. @param cardId the user's own choice of card. @param id the payment, when it is saved already. */
+    suspend fun compare(occurredAt: Long, merchant: String, cardId: Long?, id: Long): CardBillCheck {
+        val mine = cards.observeAll().first()
+        val card = mine.firstOrNull { it.id == cardId } ?: CardBill.cardFor(merchant, mine)
+        return CardBill.check(occurredAt, card, expenses.observe(ExpenseFilter()).first(), mine, id)
     }
 }
 

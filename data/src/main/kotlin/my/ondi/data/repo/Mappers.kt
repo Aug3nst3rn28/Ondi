@@ -30,7 +30,7 @@ internal fun CategoryEntity.toDomain() = Category(id, name, icon, colorArgb, arc
 internal fun Category.toEntity() = CategoryEntity(id, name.trim(), nameKey(name), icon, colorArgb, archived, sortOrder)
 
 internal fun ExpenseWithTags.toDomain() = expense.run {
-    Expense(id, amountSen, categoryId, paymentMethod, occurredAt, merchant, note, tags.map { it.tag }.sorted(), source, receiptId, cardId)
+    Expense(id, amountSen, categoryId, paymentMethod, occurredAt, merchant, note, tags.map { it.tag }.sorted(), source, receiptId, cardId, unrecordedSen)
 }
 
 internal fun InstallmentPlanEntity.toDomain() = InstallmentPlan(

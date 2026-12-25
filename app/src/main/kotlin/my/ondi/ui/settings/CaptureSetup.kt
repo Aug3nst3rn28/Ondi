@@ -105,7 +105,6 @@ class CaptureViewModel @Inject constructor(private val settings: SettingsStore, 
         val before = access.testsHeard.value
         alerts.postTest()
         val heard = withTimeoutOrNull(PaymentAlerts.TEST_MS) { access.testsHeard.first { it != before } } != null
-        alerts.cancelTest()
         device.update { it.copy(trial = if (heard) Trial.HEARD else Trial.NOT_HEARD) }
     }
 }
@@ -233,8 +232,11 @@ private fun TryIt(s: CaptureState, onAllowAlerts: () -> Unit, onTry: () -> Unit)
             return@SectionCard
         }
         Text(stringResource(if (s.trial == Trial.HEARD) R.string.test_ok else if (s.trial == Trial.NOT_HEARD) R.string.test_failed else R.string.test_hint))
-        if (s.trial != Trial.HEARD) {
-            Button(onClick = onTry, enabled = s.hasAccess && s.trial != Trial.RUNNING) { Text(stringResource(if (s.trial == Trial.RUNNING) R.string.test_running else R.string.test_run)) }
+        Button(onClick = onTry, enabled = s.hasAccess && s.trial != Trial.RUNNING) { Text(stringResource(if (s.trial == Trial.RUNNING) R.string.test_running else R.string.test_run)) }
+        // Hearing it doesn't mean that it was shown: Huawei, for one, leaves banners off for apps it doesn't know.
+        if (s.trial == Trial.HEARD) {
+            Quiet(stringResource(R.string.test_not_seen))
+            OutlinedButton(onClick = onAllowAlerts) { Text(stringResource(R.string.alerts_settings)) }
         }
     }
 }
