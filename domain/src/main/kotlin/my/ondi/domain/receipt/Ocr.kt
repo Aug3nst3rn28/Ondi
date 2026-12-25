@@ -24,13 +24,15 @@ data class OcrLine(
  * model how the paper bends, and that is undone before prices are matched to names.
  */
 object RowAssembler {
-    private class Cell(val text: String, val x: Double, val y: Double, val h: Double, val isPrice: Boolean)
+    private class Cell(val text: String, val x: Double, val y: Double, val h: Double, val inColumn: Boolean)
     private class Row(val cells: MutableList<Cell>) {
         val y: Double get() = cells.sumOf { it.y } / cells.size
         val text: String get() = cells.sortedBy { it.x }.joinToString("  ") { it.text }
     }
 
     private val PRICE_ONLY = Regex("""^[-(]?\s?(?:RM\s?)?-?\s?\d{1,3}(?:,?\d{3})*\s?[.,]\s?[\dOo]{2}\s?[-)]?(?:\s?[A-Z]{1,2})?$""", RegexOption.IGNORE_CASE)
+    /** "1.00 @": a quantity printed in a column of its own. Taken for a name, it would claim a price that belongs to the dish beside it. */
+    private val QTY_ONLY = Regex("""^\d{0,4}(?:\.\d{1,3})?\s?[@x*]$""", RegexOption.IGNORE_CASE)
     private val DISCOUNT_LABEL = Regex("disc|disk|less|rebate|voucher", RegexOption.IGNORE_CASE)
 
     /** @param extraTilt degrees added to the estimated tilt, for trying alternatives when the sums don't add up. */
@@ -43,25 +45,27 @@ object RowAssembler {
         val cells = usable.map {
             val cx = (it.left + it.right) / 2.0
             val cy = (it.top + it.bottom) / 2.0
-            Cell(it.text.trim(), cx, cy - bend.rise(left, cx, cy) - extra * (cx - left), it.height.toDouble(), PRICE_ONLY.matches(it.text.trim()))
+            Cell(it.text.trim(), cx, cy - bend.rise(left, cx, cy) - extra * (cx - left), it.height.toDouble(), it.text.trim().let { t -> PRICE_ONLY.matches(t) || QTY_ONLY.matches(t) })
         }
         val rows = mutableListOf<Row>()
-        for (c in cells.filter { !it.isPrice }.sortedBy { it.y }) {
+        for (c in cells.filter { !it.inColumn }.sortedBy { it.y }) {
             val last = rows.lastOrNull()
             if (last != null && abs(last.y - c.y) < 0.5 * minOf(c.h, last.cells.minOf { it.h })) last.cells += c else rows += Row(mutableListOf(c))
         }
         val gaps = rows.zipWithNext { a, b -> b.y - a.y }.sorted()
         val pitch = gaps.getOrNull(gaps.size / 2)?.coerceAtLeast(1.0) ?: cells.maxOf { it.h }
         val labels = rows.toList()
-        for (column in columns(cells.filter { it.isPrice })) match(column, labels, pitch, rows)
+        for (column in columns(cells.filter { it.inColumn })) match(column, labels, pitch, rows)
         return rows.sortedBy { it.y }.map { it.text }
     }
 
     private fun columns(prices: List<Cell>): List<List<Cell>> {
+        // The grand total is often printed twice as big. Its own height would let it join two columns into one.
+        val usual = prices.map { it.h }.sorted().let { it.getOrElse(it.size / 2) { 0.0 } }
         val out = mutableListOf<MutableList<Cell>>()
         for (p in prices.sortedBy { it.x }) {
             val col = out.lastOrNull()
-            if (col != null && p.x - col.last().x < 1.5 * p.h) col += p else out += mutableListOf(p)
+            if (col != null && p.x - col.last().x < 1.5 * minOf(p.h, usual)) col += p else out += mutableListOf(p)
         }
         return out.map { c -> c.sortedBy { it.y } }
     }
