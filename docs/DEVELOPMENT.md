@@ -317,4 +317,4 @@ downloaded apps that declare a listener.
    for anyone. Never publish one signed with the debug key.
 3. Try that APK on a phone. It won't install over a copy run from Android Studio, because the key differs. Make a backup in
    Ondi's settings and uninstall first, or use another phone.
-4. On GitHub: Releases > Draft a new release, tag `v1.0.0`, attach the APK as `Ondi-1.0.0-lite.apk`, publish.
+4. On GitHub: Releases > Draft a new release, tag it with the version (`v1.1.0`), attach the APK as `Ondi-1.1.0-lite.apk`, publish.
