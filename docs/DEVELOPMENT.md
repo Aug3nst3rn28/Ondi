@@ -9,7 +9,7 @@ The app was first called KiraDuit. Backups made under that name still restore.
 
 | Part | Checked how |
 |---|---|
-| Money, monthly bills, installments, credit cards, tax, parsers, analytics, export, encryption, kuih tray | 149 unit tests, all passing |
+| Money, monthly bills, installments, credit cards, tax, parsers, analytics, export, encryption, kuih tray | 152 unit tests, all passing |
 | Receipt reading | 624 real Malaysian receipts, see below |
 | Payment detection | The sentences real apps send, see below. The way from an alert to a saved expense, run on a PC |
 | Database, 3-month clean-up, backup and restore, upgrading an old KiraDuit backup | Room's own code run against SQLite on a PC, for Android 9 and 16 |
@@ -154,6 +154,14 @@ The theme is a kuih stall. Colours, fonts and shapes are in `ui/theme/Theme.kt`,
 - "Bills to pay" on Home and the Monthly tab shows the same, for phones that hold notifications back.
 - On Android 12 and later a reminder can be up to an hour late: only clock apps may ask for the exact minute there.
 
+**Credit card bills**
+- Paying the bill isn't spending: what was bought with the card is recorded already. The payment is saved as
+  `ExpenseSource.CARD_BILL`, which shows in the list and in exports but is left out of every total, budget and cashback.
+- "This pays a credit card bill" on the expense form sets it, also on an expense that was saved before.
+- `CheckCardBill` asks about a new expense that is named like a card bill or after one of the user's cards, or whose amount is
+  exactly what went on a card in one of the last two months that are over. Fees and interest are spending.
+- When adding up a CSV export, leave out the rows with the source `card_bill`.
+
 **Installments**
 - `InstallmentManager.reconcile()` is the only posting path. The daily worker and every app open both call it.
 - No duplicates, by three layers: a lock, a primary key on (plan, month), and a unique key on the expense.
@@ -182,7 +190,7 @@ A phone's OCR adds its own mistakes, so expect lower on creased or faded paper. 
 and won't save without asking. The set dates from before SST; `ReceiptLayoutsTest` covers SST and newer layouts.
 To re-measure after a change, see `ReceiptBenchmarkTest`.
 
-**Migrations.** The schema is at version 8; `OndiDatabase.kt` holds the migrations and how to add one. There is no
+**Migrations.** The schema is at version 9; `OndiDatabase.kt` holds the migrations and how to add one. There is no
 destructive fallback. Commit the `data/schemas/` files that the build generates.
 
 **Backup** is an encrypted zip (AES-256-GCM, PBKDF2 with 600,000 rounds) of the database. Backups made while the app was called

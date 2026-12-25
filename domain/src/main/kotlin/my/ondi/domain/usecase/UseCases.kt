@@ -19,6 +19,7 @@ import my.ondi.domain.capture.NotificationParser
 import my.ondi.domain.capture.ParseResult
 import my.ondi.domain.capture.RawNotification
 import my.ondi.domain.capture.SamePurchase
+import my.ondi.domain.card.CardBill
 import my.ondi.domain.card.CardMatch
 import my.ondi.domain.model.Category
 import my.ondi.domain.model.DefaultCategories
@@ -126,6 +127,16 @@ class CheckManualDuplicate(private val expenses: ExpenseRepository) {
     suspend operator fun invoke(amountSen: Sen, occurredAt: Long, merchant: String, categoryId: Long? = null): Expense? =
         DuplicateDetector.find(amountSen, occurredAt, merchant, expenses.duplicateCandidates(occurredAt, DuplicateDetector.WINDOW_MS), categoryId)
             ?.takeIf { it.strength == MatchStrength.LIKELY }?.let { expenses.get(it.expenseId) }
+}
+
+/** Whether a new entry looks like the payment of a credit card bill, which would count what was bought with the card twice. */
+class CheckCardBill(private val expenses: ExpenseRepository, private val cards: CardRepository) {
+    suspend operator fun invoke(amountSen: Sen, occurredAt: Long, merchant: String): Boolean {
+        val mine = cards.observeAll().first()
+        if (CardBill.isNamedIn(merchant, mine.map { it.name })) return true
+        val recorded = expenses.observe(ExpenseFilter(toMillis = occurredAt)).first()
+        return CardBill.isMonthTotal(amountSen, AppTime.dateOf(occurredAt), recorded, mine)
+    }
 }
 
 /** Keyword first guess for new merchants and receipt lines. The user's own history always wins over this. */

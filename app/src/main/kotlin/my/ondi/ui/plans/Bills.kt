@@ -83,6 +83,7 @@ import my.ondi.capture.CaptureAccess
 import my.ondi.data.prefs.SettingsStore
 import my.ondi.domain.AppTime
 import my.ondi.domain.bill.MonthlyBill
+import my.ondi.domain.card.CardBill
 import my.ondi.domain.card.CreditCard
 import my.ondi.domain.model.Category
 import my.ondi.domain.model.DefaultCategories
@@ -389,6 +390,7 @@ fun BillEditScreen(id: Long, onBack: () -> Unit, vm: BillEditViewModel = hiltVie
         CardPage(padding) {
             SectionCard {
                 OutlinedTextField(f.name, { vm.nameChanged(it) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.bill_name)) }, singleLine = true)
+                if (CardBill.isNamedIn(f.name, cards.map { it.name })) Text(stringResource(R.string.card_bill_monthly))
                 if (id == 0L) QuickPicks(f.name) { vm.nameChanged(it); amount.requestFocus() }
                 AmountField(f.amount, { v -> vm.change { it.copy(amount = v) } }, stringResource(R.string.amount_a_month), Modifier.focusRequester(amount))
             }

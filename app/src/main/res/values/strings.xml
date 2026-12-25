@@ -180,6 +180,15 @@
     <string name="how_much">How much?</string>
     <string name="amount_in_ringgit">Amount in ringgit</string>
     <string name="counts_as">%1$s: counts as %2$s, %3$s back</string>
+    <string name="card_bill">Credit card bill</string>
+    <string name="not_counted">Not counted</string>
+    <string name="card_bill_switch">This pays a credit card bill</string>
+    <string name="card_bill_hint">It\'s kept in your list but not counted as spending, because what you bought with the card is already recorded.</string>
+    <string name="card_bill_ask">Is this your credit card bill?</string>
+    <string name="card_bill_ask_body">What you bought with the card is already recorded. Counting the bill too would count it twice.</string>
+    <string name="card_bill_yes">Don\'t count it</string>
+    <string name="card_bill_no">It\'s spending</string>
+    <string name="card_bill_monthly">A credit card bill added here is counted on top of what you bought with the card. Add each payment as an expense instead, and turn on “This pays a credit card bill”.</string>
 
     <!-- The Monthly tab -->
     <string name="monthly_title">Monthly payments</string>

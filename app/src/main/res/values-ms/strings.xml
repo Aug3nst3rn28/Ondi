@@ -175,6 +175,15 @@
     <string name="how_much">Berapa?</string>
     <string name="amount_in_ringgit">Jumlah dalam ringgit</string>
     <string name="counts_as">%1$s: dikira sebagai %2$s, pulangan %3$s</string>
+    <string name="card_bill">Bil kad kredit</string>
+    <string name="not_counted">Tidak dikira</string>
+    <string name="card_bill_switch">Ini bayaran bil kad kredit</string>
+    <string name="card_bill_hint">Ia kekal dalam senarai tetapi tidak dikira sebagai belanja, kerana apa yang dibeli dengan kad itu sudah dicatat.</string>
+    <string name="card_bill_ask">Adakah ini bil kad kredit anda?</string>
+    <string name="card_bill_ask_body">Apa yang anda beli dengan kad itu sudah dicatat. Jika bilnya dikira juga, ia dikira dua kali.</string>
+    <string name="card_bill_yes">Jangan kira</string>
+    <string name="card_bill_no">Ini belanja</string>
+    <string name="card_bill_monthly">Bil kad kredit yang ditambah di sini dikira sekali lagi selain apa yang anda beli dengan kad itu. Sebaliknya, tambah setiap bayaran sebagai perbelanjaan dan hidupkan “Ini bayaran bil kad kredit”.</string>
 
     <!-- The Monthly tab -->
     <string name="monthly_title">Bayaran bulanan</string>

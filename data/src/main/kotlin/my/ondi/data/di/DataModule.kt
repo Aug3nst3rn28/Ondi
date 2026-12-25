@@ -36,6 +36,7 @@ import my.ondi.domain.repository.HabitRepository
 import my.ondi.domain.repository.InstallmentRepository
 import my.ondi.domain.usecase.BillManager
 import my.ondi.domain.usecase.CapturePayment
+import my.ondi.domain.usecase.CheckCardBill
 import my.ondi.domain.usecase.CheckManualDuplicate
 import my.ondi.domain.usecase.ConfirmCapture
 import my.ondi.domain.usecase.InstallmentManager
@@ -86,5 +87,6 @@ object DataModule {
     @Provides fun capturePayment(p: NotificationParser, c: CaptureRepository, k: CardRepository) = CapturePayment(p, c, k)
     @Provides fun pendingReviews(c: CaptureRepository, e: ExpenseRepository, k: CategoryRepository, m: BillRepository) = ObservePendingReviews(c, e, k, m)
     @Provides fun confirmCapture(c: CaptureRepository, k: CardRepository) = ConfirmCapture(c, k)
+    @Provides fun checkCardBill(e: ExpenseRepository, c: CardRepository) = CheckCardBill(e, c)
     @Provides fun checkManualDuplicate(e: ExpenseRepository) = CheckManualDuplicate(e)
 }

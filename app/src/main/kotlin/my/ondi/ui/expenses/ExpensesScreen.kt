@@ -70,6 +70,7 @@ import my.ondi.domain.model.Category
 import my.ondi.domain.model.Expense
 import my.ondi.domain.model.ExpenseFilter
 import my.ondi.domain.model.PaymentMethod
+import my.ondi.domain.model.spentSen
 import my.ondi.domain.money.Money
 import my.ondi.domain.repository.CardRepository
 import my.ondi.domain.repository.CategoryRepository
@@ -122,7 +123,7 @@ class ExpensesViewModel @Inject constructor(
     val exported = exportedChannel.receiveAsFlow()
 
     val state = combine(filter.flatMapLatest { expenses.observe(it.toDomain()) }, categories.observeAll(), cards.observeAll()) { list, c, k ->
-        ExpensesState(list.groupBy { AppTime.dateOf(it.occurredAt) }.toList(), list.size, list.sumOf { it.amountSen }, c.associateBy { it.id }, k)
+        ExpensesState(list.groupBy { AppTime.dateOf(it.occurredAt) }.toList(), list.count { !it.isCardBill }, list.spentSen, c.associateBy { it.id }, k)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val today: LocalDate get() = AppTime.today(clock)
@@ -238,7 +239,7 @@ private fun DayCard(day: LocalDate, list: List<Expense>, cats: Map<Long, Categor
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(day.format(OndiTheme.dates.day), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-                Text(Money.format(list.sumOf { it.amountSen }), style = MaterialTheme.typography.titleSmall)
+                Text(Money.format(list.spentSen), style = MaterialTheme.typography.titleSmall)
             }
             list.forEach { e -> ExpenseRow(e, cats[e.categoryId], cards) { onOpen(e.id) } }
         }
@@ -247,6 +248,14 @@ private fun DayCard(day: LocalDate, list: List<Expense>, cats: Map<Long, Categor
 
 @Composable
 private fun ExpenseRow(e: Expense, c: Category?, cards: List<CreditCard>, onClick: () -> Unit) {
+    if (e.isCardBill) {
+        InfoRow(
+            title = e.merchant.ifEmpty { stringResource(R.string.card_bill) },
+            subtitle = "${stringResource(R.string.not_counted)} · ${e.paidWith(cards, LocalResources.current)}",
+            onClick = onClick, leading = { EmojiDot("💳", 0) }, amount = Money.format(e.amountSen),
+        )
+        return
+    }
     InfoRow(
         title = e.merchant.ifEmpty { c?.label() ?: stringResource(R.string.expense) },
         subtitle = listOfNotNull(

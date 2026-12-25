@@ -25,7 +25,7 @@ interface ExpenseRepository {
     /** Saves what one receipt was split into, marked so the parts are still recognised as one purchase. */
     suspend fun saveReceipt(parts: List<Expense>)
     suspend fun delete(id: Long)
-    /** Receipts split over several categories come back as one candidate with the combined amount. */
+    /** Receipts split over several categories come back as one candidate with the combined amount. Credit card bills are left out. */
     suspend fun duplicateCandidates(aroundMillis: Long, windowMillis: Long): List<DuplicateCandidate>
     suspend fun lastCategoryFor(merchant: String): Long?
     /** Emits whenever any expense changes. */

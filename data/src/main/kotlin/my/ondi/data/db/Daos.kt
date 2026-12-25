@@ -7,6 +7,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
+import my.ondi.domain.model.ExpenseSource
 import my.ondi.domain.model.PaymentMethod
 
 @Dao
@@ -78,7 +79,7 @@ interface ExpenseDao {
         SELECT * FROM expenses e
         WHERE (:from IS NULL OR e.occurredAt >= :from)
           AND (:to IS NULL OR e.occurredAt < :to)
-          AND (:categoryId IS NULL OR e.categoryId = :categoryId)
+          AND (:categoryId IS NULL OR (e.categoryId = :categoryId AND e.source != 'CARD_BILL'))
           AND (:method IS NULL OR e.paymentMethod = :method)
           AND (:cardId IS NULL OR e.cardId = :cardId)
           AND (:like = '' OR e.merchant LIKE :like ESCAPE '\' OR e.note LIKE :like ESCAPE '\'
@@ -102,14 +103,14 @@ interface ExpenseDao {
     @Query("SELECT EXISTS(SELECT 1 FROM expenses WHERE idempotencyKey = :key)")
     suspend fun hasKey(key: String): Boolean
 
-    /** Leaves source, idempotencyKey and createdAt alone. */
+    /** Leaves idempotencyKey and createdAt alone. */
     @Query(
         "UPDATE expenses SET amountSen = :amountSen, categoryId = :categoryId, paymentMethod = :method, occurredAt = :occurredAt, " +
-            "merchant = :merchant, note = :note, receiptId = :receiptId, cardId = :cardId, updatedAt = :now WHERE id = :id",
+            "merchant = :merchant, note = :note, source = :source, receiptId = :receiptId, cardId = :cardId, updatedAt = :now WHERE id = :id",
     )
     suspend fun updateEditable(
         id: Long, amountSen: Long, categoryId: Long, method: PaymentMethod, occurredAt: Long,
-        merchant: String, note: String, receiptId: Long?, cardId: Long?, now: Long,
+        merchant: String, note: String, source: ExpenseSource, receiptId: Long?, cardId: Long?, now: Long,
     )
 
     @Query("DELETE FROM expenses WHERE id = :id")
@@ -124,12 +125,12 @@ interface ExpenseDao {
     @Query(
         "SELECT MIN(id) AS id, SUM(amountSen) AS amountSen, MIN(occurredAt) AS occurredAt, MAX(merchant) AS merchant, " +
             "CASE WHEN COUNT(*) = 1 THEN MIN(categoryId) END AS categoryId, MAX(source IN ('INSTALLMENT', 'BILL')) AS automatic FROM expenses " +
-            "WHERE occurredAt BETWEEN :from AND :to GROUP BY COALESCE('r' || receiptId, 'e' || id)",
+            "WHERE occurredAt BETWEEN :from AND :to AND source != 'CARD_BILL' GROUP BY COALESCE('r' || receiptId, 'e' || id)",
     )
     suspend fun candidates(from: Long, to: Long): List<CandidateRow>
 
     @Query(
-        "SELECT categoryId FROM expenses WHERE merchant = :merchant COLLATE NOCASE AND source != 'INSTALLMENT' " +
+        "SELECT categoryId FROM expenses WHERE merchant = :merchant COLLATE NOCASE AND source NOT IN ('INSTALLMENT', 'CARD_BILL') " +
             "ORDER BY occurredAt DESC LIMIT 1",
     )
     suspend fun lastCategoryFor(merchant: String): Long?
@@ -262,8 +263,8 @@ interface CardDao {
 
 @Dao
 interface HabitDao {
-    /** Installments and monthly bills add themselves, so they don't show that the user recorded anything that day. */
-    @Query("SELECT occurredAt FROM expenses WHERE source NOT IN ('INSTALLMENT', 'BILL')")
+    /** Installments and monthly bills add themselves, so they don't show that the user recorded anything that day. A card bill isn't spending. */
+    @Query("SELECT occurredAt FROM expenses WHERE source NOT IN ('INSTALLMENT', 'BILL', 'CARD_BILL')")
     fun observeSpendingTimes(): Flow<List<Long>>
 
     @Query("SELECT day FROM no_spend_days")
