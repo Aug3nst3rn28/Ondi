@@ -53,7 +53,11 @@ android {
         compose = true
         buildConfig = true
     }
-    packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+    packaging {
+        resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        // Compressed, which makes the download much smaller. Android unpacks them when it installs the app.
+        jniLibs.useLegacyPackaging = true
+    }
 }
 
 kotlin {
@@ -90,6 +94,8 @@ dependencies {
     implementation(libs.androidx.camera.view)
     // The bundled variant. The "play-services" one downloads its model on first use, which breaks offline.
     implementation(libs.mlkit.text.recognition)
+    // Runs the second text reader. Nothing in it can go online, unlike newer versions.
+    implementation(libs.onnxruntime.android)
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit4)

@@ -29,9 +29,12 @@ interface ReceiptScanner {
     suspend fun scan(photo: Bitmap): ParsedReceipt
 }
 
-/** Uses the model bundled in the APK, so it works offline from the first launch. */
+/**
+ * Reads the photo with ML Kit, the quick one. When the items don't add up to the printed total, [SecondReader] tries too.
+ * Both models are in the APK, so this works offline from the first launch.
+ */
 @Singleton
-class MlKitReceiptScanner @Inject constructor(private val parser: ReceiptTextParser) : ReceiptScanner {
+class OfflineReceiptScanner @Inject constructor(private val parser: ReceiptTextParser, private val second: SecondReader) : ReceiptScanner {
     override suspend fun scan(photo: Bitmap): ParsedReceipt = withContext(Dispatchers.Default) {
         val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         try {
@@ -42,7 +45,7 @@ class MlKitReceiptScanner @Inject constructor(private val parser: ReceiptTextPar
                     OcrLine(l.text, b.left.toFloat(), b.top.toFloat(), b.right.toFloat(), b.bottom.toFloat(), l.angle)
                 }
             }
-            ReceiptReader(parser).read(lines)
+            ReceiptReader(parser).read(lines) { second.read(photo) }
         } finally {
             recognizer.close()
         }
@@ -57,5 +60,5 @@ class MlKitReceiptScanner @Inject constructor(private val parser: ReceiptTextPar
 @Module
 @InstallIn(SingletonComponent::class)
 interface ReceiptScannerModule {
-    @Binds fun scanner(impl: MlKitReceiptScanner): ReceiptScanner
+    @Binds fun scanner(impl: OfflineReceiptScanner): ReceiptScanner
 }

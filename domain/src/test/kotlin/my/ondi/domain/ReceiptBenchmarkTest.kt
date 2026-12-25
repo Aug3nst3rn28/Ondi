@@ -1,6 +1,7 @@
 package my.ondi.domain
 
 import java.io.File
+import javax.imageio.ImageIO
 import kotlin.math.abs
 import my.ondi.domain.receipt.MalaysianReceiptParser
 import my.ondi.domain.receipt.OcrLine
@@ -37,6 +38,18 @@ class ReceiptBenchmarkTest {
         assertTrue("totals dropped: $totals of $n", totals >= n * 0.97)
         assertTrue("items dropped: $itemsRight of $n", itemsRight >= n * 0.94)
         assertTrue("too many confident mistakes: $confidentlyWrong", confidentlyWrong <= 6)
+    }
+
+    /** The second text reader from photo to receipt, on one receipt in 16. Put the set's "img" folder there too. */
+    @Test fun `real photos`() {
+        val dir = listOf(File("sroie"), File("domain/sroie")).firstOrNull { File(it, "img").isDirectory }
+        assumeTrue("SROIE photos not present", dir != null)
+        val photos = File(dir, "img").listFiles()!!.filter { it.extension == "jpg" }.sorted().filterIndexed { i, _ -> i % 16 == 0 }
+        val text = Models.textReader()
+        val reader = ReceiptReader(MalaysianReceiptParser())
+        val good = photos.count { reader.read(text.read(Models.pixels(ImageIO.read(it)))).addsUp }
+        println("Photos ${photos.size} | add up $good")
+        assertTrue("add up: $good of ${photos.size}", good >= photos.size * 0.85)
     }
 
     private fun load(f: File): List<OcrLine> = f.readLines(Charsets.ISO_8859_1).mapNotNull { row ->
