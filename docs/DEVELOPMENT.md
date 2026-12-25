@@ -3,7 +3,7 @@
 Offline expense tracker for Malaysia, in English, Bahasa Melayu and Chinese. It spots payments from the alerts
 your wallets and banks show, reads receipts, reminds you to pay your monthly bills, adds them and your installments by itself, and works out what each credit card pays back. Kotlin, Jetpack Compose, Room. Android 9+ (minSdk 28), targets Android 17 (SDK 37).
 
-The app was first called KiraDuit. The Gradle project still is; the app and its code are `my.ondi`.
+The app was first called KiraDuit. Backups made under that name still restore.
 
 ## Status
 
