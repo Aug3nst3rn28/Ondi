@@ -1,0 +1,14 @@
+name: Payment not detected
+description: An alert was missed or read wrong
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Remove names, card and account numbers, and addresses first."
+  - type: textarea
+    attributes:
+      label: App name and the alert text, with made-up names and numbers
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Phone model and Android version

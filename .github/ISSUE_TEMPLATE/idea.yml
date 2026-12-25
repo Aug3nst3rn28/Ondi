@@ -1,0 +1,14 @@
+name: Idea
+description: Suggest an improvement
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Remove names, card and account numbers, and addresses first."
+  - type: textarea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Phone model and Android version
