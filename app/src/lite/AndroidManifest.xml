@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The lite version can't read notifications, so it doesn't detect payments. Everything else is the same. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <service android:name=".capture.PaymentNotificationListener" tools:node="remove" />
+        <receiver android:name=".capture.PaymentAlertReceiver" tools:node="remove" />
+    </application>
+</manifest>

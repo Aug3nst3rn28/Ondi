@@ -274,9 +274,14 @@ home screen widget, income tracking, multiple currencies.
 
 ## Publishing a release
 
+What gets published is the `lite` build type: the small version without payment detection. `app/src/lite/AndroidManifest.xml`
+takes the notification listener out, and `BuildConfig.CAPTURE` hides the screens that lead to it. Google Play Protect blocks
+downloaded apps that declare a listener.
+
 1. Raise `versionCode` and `versionName` in `app/build.gradle.kts`.
-2. Android Studio: Build > Generate Signed App Bundle or APK > APK, choose your own key, variant `release`.
-   Keep the key file and its password safe and out of Git. Without them you can't update the app for anyone.
-3. Try that APK on a phone. It won't install over a copy run from Android Studio (different key): back up first
-   (Settings > Back up), or use another phone.
-4. On GitHub: Releases > Draft a new release, tag `v1.0.0`, attach the APK as `Ondi-1.0.0.apk`, publish.
+2. Android Studio: Build > Generate Signed App Bundle or APK > APK, choose your own key, variant `lite`.
+   The APK lands in `app/lite/`. Keep the key file and its password safe and out of Git: without them you can't update the app
+   for anyone. Never publish one signed with the debug key.
+3. Try that APK on a phone. It won't install over a copy run from Android Studio, because the key differs. Make a backup in
+   Ondi's settings and uninstall first, or use another phone.
+4. On GitHub: Releases > Draft a new release, tag `v1.0.0`, attach the APK as `Ondi-1.0.0-lite.apk`, publish.
