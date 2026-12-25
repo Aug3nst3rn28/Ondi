@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "KiraDuit"
+rootProject.name = "Ondi"
 include(":domain", ":data", ":app")
