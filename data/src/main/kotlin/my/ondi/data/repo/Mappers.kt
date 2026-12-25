@@ -49,13 +49,13 @@ internal fun PlanWithPostingsEntity.toDomain() =
 internal fun MonthlyBillEntity.toDomain() =
     MonthlyBill(
         id, name, amountSen, categoryId, paymentMethod, cardId, day, YearMonth.parse(nextMonth), paused, foundExpenseId,
-        remindDays, remindedOn?.let(LocalDate::parse), paidMonth?.let(YearMonth::parse),
+        remindDays, remindedOn?.let(LocalDate::parse), paidMonth?.let(YearMonth::parse), cardBill,
     )
 
 internal fun MonthlyBill.toEntity() =
     MonthlyBillEntity(
         id, name.trim(), amountSen, categoryId, paymentMethod, cardId, day, nextMonth.toString(), paused, foundExpenseId,
-        remindDays, remindedOn?.toString(), paidMonth?.toString(),
+        remindDays, remindedOn?.toString(), paidMonth?.toString(), cardBill,
     )
 
 internal fun PendingCapture.toEntity(status: CaptureStatus) =

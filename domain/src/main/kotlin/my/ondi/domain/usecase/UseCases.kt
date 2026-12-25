@@ -100,7 +100,7 @@ class ObservePendingReviews(
             c.amountSen, c.postedAt, c.merchant, expenses.duplicateCandidates(c.postedAt, DuplicateDetector.WINDOW_MS), byShop,
         )
         // A bill paid a little early. Under the bill's own category, it is recognised when the payment date comes.
-        val byBill = bills.firstOrNull { !it.paused && it.amountSen == c.amountSen && AppTime.noon(it.nextDue) - c.postedAt in 0..DuplicateDetector.WINDOW_MS }
+        val byBill = bills.firstOrNull { !it.paused && !it.isCardBill && it.amountSen == c.amountSen && AppTime.noon(it.nextDue) - c.postedAt in 0..DuplicateDetector.WINDOW_MS }
             ?.categoryId?.takeIf { id -> active.any { it.id == id } }
         val suggested = byShop ?: byBill ?: categories.idFor(DefaultCategories.MISC)
         // Alerts about one purchase were joined already, so what another alert recorded is most likely a purchase of its own.

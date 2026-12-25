@@ -145,6 +145,8 @@ data class MonthlyBillEntity(
     val remindDays: Int?,
     val remindedOn: String?,
     val paidMonth: String?,
+    /** Null until the user has said whether it pays a credit card. Added in version 10. */
+    val cardBill: Boolean?,
 )
 
 enum class CaptureStatus { PENDING, CONFIRMED, DISMISSED }

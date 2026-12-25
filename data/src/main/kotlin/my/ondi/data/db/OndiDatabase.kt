@@ -27,7 +27,7 @@ abstract class OndiDatabase : RoomDatabase() {
     abstract fun upkeep(): UpkeepDao
 
     companion object {
-        const val VERSION = 9
+        const val VERSION = 10
         const val NAME = "ondi.db"
 
         /** Discounts are recorded per receipt item, not only for the whole bill. */
@@ -145,6 +145,13 @@ abstract class OndiDatabase : RoomDatabase() {
             override fun migrate(db: SupportSQLiteDatabase) = Unit
         }
 
+        /** A monthly bill can pay a credit card. */
+        private val MIGRATION_9_10 = object : Migration(9, 10) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `monthly_bills` ADD COLUMN `cardBill` INTEGER")
+            }
+        }
+
         /**
          * To change the schema: bump VERSION, build once so Room writes data/schemas/<n>.json, add the step here,
          * and cover it with MigrationTestHelper. There is deliberately no destructive fallback: a missing
@@ -152,6 +159,6 @@ abstract class OndiDatabase : RoomDatabase() {
          *
          * Backups contain the database file itself, so these migrations also upgrade old backups on restore.
          */
-        val MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, SplitCategories, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
+        val MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, SplitCategories, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10)
     }
 }

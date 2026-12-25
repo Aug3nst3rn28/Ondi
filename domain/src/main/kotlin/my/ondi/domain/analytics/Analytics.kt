@@ -56,7 +56,7 @@ object Analytics {
         val byMonth = dated.groupBy({ YearMonth.from(it.first) }, { it.second })
         val current = byMonth[month].orEmpty()
         val spent = current.sumOf { it.amountSen }
-        val stillDue = plans.sumOf { (plan, postings) -> stillDueIn(month, plan, postings) } + bills.filter { !it.paused && it.nextMonth == month }.sumOf { it.amountSen }
+        val stillDue = plans.sumOf { (plan, postings) -> stillDueIn(month, plan, postings) } + bills.filter { !it.paused && !it.isCardBill && it.nextMonth == month }.sumOf { it.amountSen }
         val found = bills.mapNotNull { it.foundExpenseId }
         val committed = stillDue + plans.sumOf { (_, postings) -> postedIn(month, postings) } +
             current.filter { it.source == ExpenseSource.BILL || it.id in found }.sumOf { it.amountSen }

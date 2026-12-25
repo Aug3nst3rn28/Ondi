@@ -9,7 +9,7 @@ The app was first called KiraDuit. Backups made under that name still restore.
 
 | Part | Checked how |
 |---|---|
-| Money, monthly bills, installments, credit cards, tax, parsers, analytics, export, encryption, kuih tray | 152 unit tests, all passing |
+| Money, monthly bills, installments, credit cards, tax, parsers, analytics, export, encryption, kuih tray | 157 unit tests, all passing |
 | Receipt reading | 624 real Malaysian receipts, see below |
 | Payment detection | The sentences real apps send, see below. The way from an alert to a saved expense, run on a PC |
 | Database, 3-month clean-up, backup and restore, upgrading an old KiraDuit backup | Room's own code run against SQLite on a PC, for Android 9 and 16 |
@@ -160,7 +160,13 @@ The theme is a kuih stall. Colours, fonts and shapes are in `ui/theme/Theme.kt`,
 - "This pays a credit card bill" on the expense form sets it, also on an expense that was saved before.
 - `CheckCardBill` asks about a new expense that is named like a card bill or after one of the user's cards, or whose amount is
   exactly what went on a card in one of the last two months that are over. Fees and interest are spending.
-- When adding up a CSV export, leave out the rows with the source `card_bill`.
+- A monthly bill can be one too (`MonthlyBill.cardBill`): it reminds and records as usual, without counting. The switch on its form
+  follows the name until it is touched. Bills from before that are asked about on the Monthly tab, and the answer goes for the
+  payments they have added already.
+- Such a bill moves on without adding a payment when one was recorded by hand within 7 days, for the same amount or named after the
+  same card, because what a card bill comes to is different every month.
+- In exports `amount_myr` and `amountSen` are 0 for these payments, so they add up to what was spent. What was paid is in
+  `card_bill_myr` and `cardBillSen`.
 
 **Installments**
 - `InstallmentManager.reconcile()` is the only posting path. The daily worker and every app open both call it.
@@ -190,7 +196,7 @@ A phone's OCR adds its own mistakes, so expect lower on creased or faded paper. 
 and won't save without asking. The set dates from before SST; `ReceiptLayoutsTest` covers SST and newer layouts.
 To re-measure after a change, see `ReceiptBenchmarkTest`.
 
-**Migrations.** The schema is at version 9; `OndiDatabase.kt` holds the migrations and how to add one. There is no
+**Migrations.** The schema is at version 10; `OndiDatabase.kt` holds the migrations and how to add one. There is no
 destructive fallback. Commit the `data/schemas/` files that the build generates.
 
 **Backup** is an encrypted zip (AES-256-GCM, PBKDF2 with 600,000 rounds) of the database. Backups made while the app was called

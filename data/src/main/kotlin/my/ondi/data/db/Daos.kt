@@ -130,6 +130,16 @@ interface ExpenseDao {
     suspend fun candidates(from: Long, to: Long): List<CandidateRow>
 
     @Query(
+        "SELECT id, amountSen, occurredAt, merchant, NULL AS categoryId, COALESCE(idempotencyKey LIKE 'bill:%', 0) AS automatic FROM expenses " +
+            "WHERE occurredAt BETWEEN :from AND :to AND source = 'CARD_BILL'",
+    )
+    suspend fun cardBillPayments(from: Long, to: Long): List<CandidateRow>
+
+    /** @param keys what the idempotency keys of one bill begin with, followed by %. */
+    @Query("UPDATE expenses SET source = :to WHERE idempotencyKey LIKE :keys AND source = :from")
+    suspend fun changeSource(keys: String, from: ExpenseSource, to: ExpenseSource)
+
+    @Query(
         "SELECT categoryId FROM expenses WHERE merchant = :merchant COLLATE NOCASE AND source NOT IN ('INSTALLMENT', 'CARD_BILL') " +
             "ORDER BY occurredAt DESC LIMIT 1",
     )
