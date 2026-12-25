@@ -58,6 +58,8 @@ data class ExpenseEntity(
     val idempotencyKey: String?,
     val createdAt: Long,
     val updatedAt: Long,
+    /** For the payment of a credit card bill: the part that counts as spending. Null until it was worked out. */
+    val unrecordedSen: Long?,
 )
 
 @Entity(
@@ -145,6 +147,8 @@ data class MonthlyBillEntity(
     val remindDays: Int?,
     val remindedOn: String?,
     val paidMonth: String?,
+    /** Null until the user has said whether it pays a credit card. Added in version 10. */
+    val cardBill: Boolean?,
 )
 
 enum class CaptureStatus { PENDING, CONFIRMED, DISMISSED }

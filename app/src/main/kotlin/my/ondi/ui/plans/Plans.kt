@@ -121,6 +121,7 @@ fun MonthlyScreen(onBill: (Long) -> Unit, onPlan: (Long) -> Unit, vm: PlansViewM
         BillsToPay()
         if (!nothing) BillsCard(
             bills, onBill, onAddAnyway = { billsVm.addAnyway(it) }, onNotPaid = { billsVm.notPaid(it) },
+            onCardBill = { id, on -> billsVm.setCardBill(id, on) },
             onAllow = if (canRemind) null else allow,
         )
         list.forEach { row -> PlanCard(row, { onPlan(row.plan.id) }, { vm.pause(row.plan.id) }, { vm.resume(row.plan.id) }, { payOff = row }, { delete = row }) }

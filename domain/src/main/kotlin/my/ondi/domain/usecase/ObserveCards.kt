@@ -28,7 +28,7 @@ class ObserveCards(private val cards: CardRepository, private val expenses: Expe
         return combine(cards.observeAll(), cards.observeReloads(), expenses.observe(ExpenseFilter(fromMillis = since))) { list, reloads, spending ->
             val today = AppTime.today(clock)
             // Banks leave installment payments out of both the minimum and the cashback.
-            val byCard = spending.filter { it.cardId != null && it.source != ExpenseSource.INSTALLMENT }.groupBy { it.cardId }
+            val byCard = spending.filter { it.cardId != null && it.source != ExpenseSource.INSTALLMENT && !it.isCardBill }.groupBy { it.cardId }
             list.map { card ->
                 val month = CardMonth.starting(YearMonth.from(CardMonth.of(today, card.startDay).first).minusMonths(back.toLong()), card.startDay)
                 val mine = reloads.filter { it.cardId == card.id && it.day in month }.sortedByDescending { it.day }

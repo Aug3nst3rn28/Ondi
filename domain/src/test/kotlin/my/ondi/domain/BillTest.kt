@@ -25,6 +25,7 @@ import my.ondi.domain.model.Expense
 import my.ondi.domain.model.ExpenseFilter
 import my.ondi.domain.model.ExpenseSource
 import my.ondi.domain.model.PaymentMethod
+import my.ondi.domain.model.spentSen
 import my.ondi.domain.repository.BillRepository
 import my.ondi.domain.repository.ExpenseRepository
 import my.ondi.domain.usecase.BillManager
@@ -49,7 +50,9 @@ class BillTest {
         override suspend fun save(expense: Expense): Long = (if (expense.id == 0L) ++seq else expense.id).also { all[it] = expense.copy(id = it) }
         override suspend fun saveReceipt(parts: List<Expense>) = parts.forEach { save(it) }
         override suspend fun delete(id: Long) { all.remove(id) }
-        override suspend fun duplicateCandidates(aroundMillis: Long, windowMillis: Long) = all.values.filter { abs(it.occurredAt - aroundMillis) <= windowMillis }
+        override suspend fun cardBillPayments(aroundMillis: Long, windowMillis: Long) = all.values.filter { it.isCardBill && abs(it.occurredAt - aroundMillis) <= windowMillis }
+            .map { DuplicateCandidate(it.id, it.amountSen, it.occurredAt, it.merchant, null, false) }
+        override suspend fun duplicateCandidates(aroundMillis: Long, windowMillis: Long) = all.values.filter { !it.isCardBill && abs(it.occurredAt - aroundMillis) <= windowMillis }
             .map { DuplicateCandidate(it.id, it.amountSen, it.occurredAt, it.merchant, it.categoryId, it.source.automatic) }
         override suspend fun lastCategoryFor(merchant: String): Long? = null
         override fun changes() = flowOf(Unit)
@@ -115,6 +118,32 @@ class BillTest {
         m.save(bill(day = 31), withPast = false)
         for (day in listOf("2026-12-31", "2027-01-31", "2027-02-28", "2027-03-31", "2027-04-29", "2027-04-30")) { clock.day = day; m.reconcile() }
         assertEquals(listOf("2026-12-31", "2027-01-31", "2027-02-28", "2027-03-31", "2027-04-30"), added)
+    }
+
+    @Test fun `a card bill is recorded without counting, unless its payment is there already`() = runBlocking {
+        val id = m.save(bill("HLB credit card", 1000_00).copy(cardBill = true, cardId = 3), withPast = false)
+        clock.day = "2027-01-05"; m.reconcile()
+        val e = expenses.all.values.single()
+        assertEquals(listOf(ExpenseSource.CARD_BILL, null), listOf(e.source, e.cardId))
+        assertEquals(0L, expenses.all.values.toList().spentSen)
+        // Another card's payment and an ordinary expense for the same amount say nothing about this bill.
+        paid("2027-02-04", 700_00, "Maybank credit card", source = ExpenseSource.CARD_BILL)
+        paid("2027-02-04", 1000_00, "HLB credit card")
+        clock.day = "2027-02-05"; m.reconcile()
+        assertNull(bills.rows.getValue(id).foundExpenseId)
+        assertEquals(4, expenses.all.size)
+        // The amount is different every month.
+        val own = paid("2027-03-03", 1234_56, "HLB Wise", source = ExpenseSource.CARD_BILL)
+        clock.day = "2027-03-05"; m.reconcile()
+        assertEquals(own, bills.rows.getValue(id).foundExpenseId)
+        assertEquals(5, expenses.all.size)
+    }
+
+    @Test fun `the payment of a card bill doesn't settle another bill`() = runBlocking {
+        m.save(bill(), withPast = false)
+        paid("2027-01-04", 129_00, "Unifi", source = ExpenseSource.CARD_BILL)
+        clock.day = "2027-01-05"; m.reconcile()
+        assertEquals(listOf("2027-01-05"), added)
     }
 
     @Test fun `after months without opening the app`() = runBlocking {

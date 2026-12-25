@@ -46,7 +46,7 @@ Most expense apps want you to sign up, sync to their servers or link your bank. 
 | | |
 |---|---|
 | 🔔 **Spots payments** | Picks up alerts from apps like Touch 'n Go eWallet, MAE, Samsung Wallet, Grab, ShopeePay, Boost, BigPay, CIMB OCTO and other Malaysian banks. Nothing counts until you tap Add. *Full version only, see [Get Ondi](#get-ondi).* |
-| 🧾 **Reads receipts** | Snap or pick a receipt. Item discounts, service charge, SST and 5 sen rounding are handled. It found the right total on 96.6% of a held-out set of real Malaysian receipts. The photo is never saved. |
+| 🧾 **Reads receipts** | Snap or pick a receipt. Item discounts, service charge, SST and 5 sen rounding are handled. If the items don't add up, a second reader on your phone tries again, and Ondi tells you if they still don't. It found the right total on 96.6% of a held-out set of real Malaysian receipts. The photo is never saved. |
 | 📅 **Bills that record themselves** | Rent, Wi-Fi, phone: get a reminder, tap Paid, and it's recorded. |
 | 🔁 **Installments** | Tracks each month of an installment plan for you. |
 | 💳 **Credit card cashback** | Shows how far you are from each cashback tier and where to spend next. Never asks for your card number. |
@@ -111,3 +111,4 @@ Sharing it with a friend helps just as much. Terima kasih! 谢谢!
 ## Licence
 
 [MIT](LICENSE). Fonts: Fredoka and Nunito, [SIL Open Font License](app/src/main/assets/font-licences.txt).
+Second receipt reader: PaddleOCR and ONNX Runtime, [Apache 2.0 and MIT](app/src/main/assets/receipt/licences.txt).
