@@ -183,7 +183,7 @@
     <string name="card_bill_ask_body">Apa yang anda beli dengan kad itu sudah dicatat. Jika bilnya dikira juga, ia dikira dua kali.</string>
     <string name="card_bill_yes">Jangan kira</string>
     <string name="card_bill_no">Ini belanja</string>
-    <string name="card_bill_monthly">Bil kad kredit yang ditambah di sini dikira sekali lagi selain apa yang anda beli dengan kad itu. Sebaliknya, tambah setiap bayaran sebagai perbelanjaan dan hidupkan “Ini bayaran bil kad kredit”.</string>
+    <string name="card_bill_monthly">Jumlahnya berubah setiap bulan, jadi letak sahaja jumlah biasa anda. Jika anda sendiri mencatat bayaran dengan nama kad itu sekitar tarikhnya, Ondi tidak akan menambah satu lagi.</string>
 
     <!-- The Monthly tab -->
     <string name="monthly_title">Bayaran bulanan</string>

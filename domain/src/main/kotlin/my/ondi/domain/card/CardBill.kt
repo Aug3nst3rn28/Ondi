@@ -3,6 +3,7 @@ package my.ondi.domain.card
 import java.time.LocalDate
 import java.time.YearMonth
 import my.ondi.domain.AppTime
+import my.ondi.domain.capture.DuplicateDetector
 import my.ondi.domain.model.Expense
 import my.ondi.domain.model.PaymentMethod
 import my.ondi.domain.money.Sen
@@ -19,11 +20,23 @@ object CardBill {
     /** What the bank charges for the card is spending like any other. */
     private val CHARGE = Regex("""\b(?:fees?|charges?|interest|insurance|tax|yuran|caj|faedah|insurans|cukai)\b|年费|手续费|利息|保险|税""", RegexOption.IGNORE_CASE)
 
+    /** The words any card bill can have, so what is left names the card or its bank. */
+    private val COMMON = Regex(
+        """\b(?:credit|cards?|cc|bank|bills?|statement|(?:re)?payments?|pay|kad|kredit|bil|bayar(?:an)?)\b|信用卡|银行|账单|还款?|卡""", RegexOption.IGNORE_CASE,
+    )
+
     /** How many card months back a bill can be from. */
     private const val MONTHS_BACK = 2
 
     fun isNamedIn(text: String, cardNames: List<String> = emptyList()): Boolean =
         (CARD.containsMatchIn(text) && !CHARGE.containsMatchIn(text)) || cardNames.any { it.trim().equals(text.trim(), ignoreCase = true) }
+
+    /** Whether two names of card bills are about the same card: "HLB credit card" and "HLB Wise", but not "Maybank credit card". */
+    fun isSameCard(a: String, b: String): Boolean {
+        val x = a.replace(COMMON, " ").trim()
+        val y = b.replace(COMMON, " ").trim()
+        return (x.isEmpty() && y.isEmpty()) || DuplicateDetector.similarity(x, y) >= DuplicateDetector.ALIKE
+    }
 
     /** Whether [amountSen] is exactly what was spent in a month that was over by [day], with one of [cards] or by credit card altogether. */
     fun isMonthTotal(amountSen: Sen, day: LocalDate, expenses: List<Expense>, cards: List<CreditCard>): Boolean {

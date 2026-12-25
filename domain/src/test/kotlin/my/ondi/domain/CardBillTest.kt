@@ -3,6 +3,7 @@ package my.ondi.domain
 import java.time.LocalDate
 import java.time.YearMonth
 import my.ondi.domain.analytics.Analytics
+import my.ondi.domain.bill.MonthlyBill
 import my.ondi.domain.card.CardBill
 import my.ondi.domain.card.CardPreset
 import my.ondi.domain.model.Expense
@@ -34,6 +35,19 @@ class CardBillTest {
             assertTrue(name, CardBill.isNamedIn(name, listOf("HLB Wise")))
         for (name in listOf("", "CC Cafe", "Birthday card", "Credit card annual fee", "Caj kad kredit", "信用卡年费", "Unifi bill", "HLB"))
             assertFalse(name, CardBill.isNamedIn(name, listOf("HLB Wise")))
+    }
+
+    @Test fun `card bills are told apart by the card`() {
+        for ((a, b) in listOf("HLB credit card" to "HLB Wise", "Credit card" to "Bil kad kredit", "Maybank credit card" to "Bayar kad Maybank", "招商信用卡" to "招商信用卡还款"))
+            assertTrue("$a, $b", CardBill.isSameCard(a, b))
+        for ((a, b) in listOf("HLB credit card" to "Maybank credit card", "Hong Leong Bank credit card" to "Public Bank credit card", "HLB credit card" to ""))
+            assertFalse("$a, $b", CardBill.isSameCard(a, b))
+    }
+
+    @Test fun `a card bill that is still to come isn't money set aside`() {
+        val bill = MonthlyBill(1, "HLB credit card", 500_00, 1, PaymentMethod.BANK_TRANSFER, day = 28, nextMonth = YearMonth.of(2026, 12))
+        fun due(b: MonthlyBill) = Analytics.monthSummary(YearMonth.of(2026, 12), LocalDate.parse("2026-12-10"), emptyList(), 1000_00, emptyList(), listOf(b)).stillDueSen
+        assertEquals(500_00L, due(bill)); assertEquals(0L, due(bill.copy(cardBill = true)))
     }
 
     @Test fun `a card bill is known by the total of a month that is over`() {

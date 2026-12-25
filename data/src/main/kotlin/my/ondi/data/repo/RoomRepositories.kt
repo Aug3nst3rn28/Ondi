@@ -108,6 +108,10 @@ class RoomExpenseRepository @Inject constructor(
         dao.candidates(aroundMillis - windowMillis, aroundMillis + windowMillis)
             .map { DuplicateCandidate(it.id, it.amountSen, it.occurredAt, it.merchant, it.categoryId, it.automatic) }
 
+    override suspend fun cardBillPayments(aroundMillis: Long, windowMillis: Long) =
+        dao.cardBillPayments(aroundMillis - windowMillis, aroundMillis + windowMillis)
+            .map { DuplicateCandidate(it.id, it.amountSen, it.occurredAt, it.merchant, it.categoryId, it.automatic) }
+
     override suspend fun lastCategoryFor(merchant: String) = dao.lastCategoryFor(merchant.trim())
 
     override fun changes(): Flow<Unit> = dao.observeCount().map { }
@@ -220,8 +224,16 @@ class RoomBillRepository @Inject constructor(private val db: OndiDatabase, priva
     override suspend fun all() = dao.all().map { it.toDomain() }
     override suspend fun get(id: Long) = dao.get(id)?.toDomain()
 
-    override suspend fun save(bill: MonthlyBill): Long =
-        if (bill.id == 0L) dao.insert(bill.toEntity()) else bill.id.also { dao.update(bill.toEntity()) }
+    override suspend fun save(bill: MonthlyBill): Long = db.withTransaction {
+        if (bill.id == 0L) return@withTransaction dao.insert(bill.toEntity())
+        val was = dao.get(bill.id)?.cardBill == true
+        dao.update(bill.toEntity())
+        if (was != bill.isCardBill) {
+            val (from, to) = if (was) ExpenseSource.CARD_BILL to ExpenseSource.BILL else ExpenseSource.BILL to ExpenseSource.CARD_BILL
+            db.expenses().changeSource("bill:${bill.id}:%", from, to)
+        }
+        bill.id
+    }
 
     override suspend fun settle(bill: MonthlyBill, month: YearMonth, payment: Expense?, foundExpenseId: Long?): Boolean = db.withTransaction {
         // Move on first. If another run got there before us, nothing else happens.

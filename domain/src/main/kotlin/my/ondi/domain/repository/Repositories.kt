@@ -27,6 +27,8 @@ interface ExpenseRepository {
     suspend fun delete(id: Long)
     /** Receipts split over several categories come back as one candidate with the combined amount. Credit card bills are left out. */
     suspend fun duplicateCandidates(aroundMillis: Long, windowMillis: Long): List<DuplicateCandidate>
+    /** The payments of credit card bills. The ones a monthly bill added are marked as automatic. */
+    suspend fun cardBillPayments(aroundMillis: Long, windowMillis: Long): List<DuplicateCandidate>
     suspend fun lastCategoryFor(merchant: String): Long?
     /** Emits whenever any expense changes. */
     fun changes(): Flow<Unit>
@@ -75,7 +77,7 @@ interface BillRepository {
     fun observe(): Flow<List<MonthlyBill>>
     suspend fun all(): List<MonthlyBill>
     suspend fun get(id: Long): MonthlyBill?
-    /** Adds the bill when its id is 0. */
+    /** Adds the bill when its id is 0. When it becomes a card bill, or stops being one, so do the payments it has added already. */
     suspend fun save(bill: MonthlyBill): Long
     /**
      * Settles [month] for good: moves the bill on to the month after, and adds [payment] if there is one and it isn't there yet.

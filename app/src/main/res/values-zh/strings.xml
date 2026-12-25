@@ -183,7 +183,7 @@
     <string name="card_bill_ask_body">刷卡买的东西已经记录过了，账单再算一次就会重复。</string>
     <string name="card_bill_yes">不计入支出</string>
     <string name="card_bill_no">这是支出</string>
-    <string name="card_bill_monthly">在这里添加信用卡账单，会和刷卡买的东西重复计算。请改为每次还款时添加一笔支出，并打开“这是还信用卡账单”。</string>
+    <string name="card_bill_monthly">金额每个月都不同，填平常的金额就行。如果你在付款日前后自己记录了还款，并写上卡的名称，Ondi 就不会再添加一笔。</string>
 
     <!-- The Monthly tab -->
     <string name="monthly_title">每月付款</string>

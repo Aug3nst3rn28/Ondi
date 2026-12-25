@@ -188,7 +188,7 @@
     <string name="card_bill_ask_body">What you bought with the card is already recorded. Counting the bill too would count it twice.</string>
     <string name="card_bill_yes">Don\'t count it</string>
     <string name="card_bill_no">It\'s spending</string>
-    <string name="card_bill_monthly">A credit card bill added here is counted on top of what you bought with the card. Add each payment as an expense instead, and turn on “This pays a credit card bill”.</string>
+    <string name="card_bill_monthly">The amount changes every month, so your usual amount will do. If you record a payment yourself around the date, named after the card, Ondi won\'t add another.</string>
 
     <!-- The Monthly tab -->
     <string name="monthly_title">Monthly payments</string>

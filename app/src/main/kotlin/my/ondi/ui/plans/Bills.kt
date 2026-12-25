@@ -125,7 +125,7 @@ data class BillsState(
     /** By bill: the expense that was there already, so the bill wasn't added on top of it. */
     val found: Map<Long, Expense>,
 ) {
-    val monthlySen: Long get() = bills.filter { !it.paused }.sumOf { it.amountSen }
+    val monthlySen: Long get() = bills.filter { !it.paused && !it.isCardBill }.sumOf { it.amountSen }
     val hasReminders: Boolean get() = bills.any { !it.paused && it.remindDays != null }
 }
 
@@ -144,19 +144,22 @@ class BillsViewModel @Inject constructor(
     /** Called whenever the screen comes back, since that is decided outside the app. */
     fun refresh(): Boolean = reminders.allowed.also { canRemind.value = it }
     fun addAnyway(id: Long) = viewModelScope.launch { manager.addAnyway(id) }
+    fun setCardBill(id: Long, on: Boolean) = viewModelScope.launch { manager.setCardBill(id, on) }
     fun notPaid(b: MonthlyBill) = viewModelScope.launch { manager.setPaid(b.id, b.nextMonth, false) }
 }
 
 /** [onAllow] is set while reminders can't be shown. */
 @Composable
-fun BillsCard(s: BillsState, onOpen: (Long) -> Unit, onAddAnyway: (Long) -> Unit, onNotPaid: (MonthlyBill) -> Unit, onAllow: (() -> Unit)?) {
+fun BillsCard(
+    s: BillsState, onOpen: (Long) -> Unit, onAddAnyway: (Long) -> Unit, onNotPaid: (MonthlyBill) -> Unit, onCardBill: (Long, Boolean) -> Unit, onAllow: (() -> Unit)?,
+) {
     SectionCard(stringResource(R.string.bills_title)) {
         if (s.bills.isEmpty()) {
             Text(stringResource(R.string.monthly_empty_hint))
             ChunkyButton(stringResource(R.string.add_bill), { onOpen(0) })
         } else {
             Text(stringResource(R.string.bills_total, Money.format(s.monthlySen)), style = MaterialTheme.typography.headlineSmall)
-            Column { s.bills.forEach { b -> BillRow(b, s, { onOpen(b.id) }, { onAddAnyway(b.id) }, { onNotPaid(b) }) } }
+            Column { s.bills.forEach { b -> BillRow(b, s, { onOpen(b.id) }, { onAddAnyway(b.id) }, { onNotPaid(b) }, { onCardBill(b.id, it) }) } }
             if (s.hasReminders && onAllow != null) RemindersOff(onAllow)
         }
     }
@@ -179,7 +182,7 @@ private fun RemindersOff(onAllow: () -> Unit) {
 }
 
 @Composable
-private fun BillRow(b: MonthlyBill, s: BillsState, onOpen: () -> Unit, onAddAnyway: () -> Unit, onNotPaid: () -> Unit) {
+private fun BillRow(b: MonthlyBill, s: BillsState, onOpen: () -> Unit, onAddAnyway: () -> Unit, onNotPaid: () -> Unit, onCardBill: (Boolean) -> Unit) {
     val dates = OndiTheme.dates
     val category = s.categories[b.categoryId]
     val next = if (b.paused) stringResource(R.string.bill_paused) else stringResource(R.string.bill_next, b.nextDue.format(dates.dayShort))
@@ -187,7 +190,18 @@ private fun BillRow(b: MonthlyBill, s: BillsState, onOpen: () -> Unit, onAddAnyw
     val paid = !b.paused && b.isPaid(b.nextMonth)
     val how = if (paid) stringResource(R.string.paid) else paidWith(b.paymentMethod, b.cardId, s.cards, LocalResources.current)
     val color = if (b.paused || category == null) MaterialTheme.colorScheme.outline else Color(category.colorArgb)
-    BillLine(b.day, color, listOfNotNull(category?.icon, b.name).joinToString("  "), b.amountSen, Modifier.clickable(onClick = onOpen).padding(vertical = 8.dp)) { Quiet("$next · $how") }
+    BillLine(b.day, color, listOfNotNull(category?.icon, b.name).joinToString("  "), b.amountSen, Modifier.clickable(onClick = onOpen).padding(vertical = 8.dp)) {
+        Quiet(listOfNotNull(next, how, if (b.isCardBill) stringResource(R.string.not_counted) else null).joinToString(" · "))
+    }
+    // Set up before Ondi knew about card bills, or named like one since.
+    if (b.cardBill == null && CardBill.isNamedIn(b.name, s.cards.map { it.name })) {
+        Text(stringResource(R.string.card_bill_ask))
+        Quiet(stringResource(R.string.card_bill_ask_body))
+        FlowRow {
+            TextButton(onClick = { onCardBill(true) }) { Text(stringResource(R.string.card_bill_yes)) }
+            TextButton(onClick = { onCardBill(false) }) { Text(stringResource(R.string.card_bill_no)) }
+        }
+    }
     s.found[b.id]?.let { e ->
         Quiet(stringResource(R.string.bill_found, b.nextMonth.minusMonths(1).format(dates.monthName), named(e)))
         TextButton(onClick = onAddAnyway) { Text(stringResource(R.string.add_anyway)) }
@@ -263,6 +277,8 @@ data class BillForm(
     val active: Boolean = true,
     /** Whether a payment date that has gone by this month still counts. */
     val pastToo: Boolean = true,
+    /** Null for a bill the user was never asked about. */
+    val cardBill: Boolean? = false,
     val remindDays: Int? = 1,
     val remindAt: LocalTime = MonthlyBill.REMIND_AT,
     val loaded: Boolean = false,
@@ -271,7 +287,7 @@ data class BillForm(
 ) {
     /** What the form holds, as soon as that is enough for a bill. */
     val bill: MonthlyBill? get() = MonthlyBill(
-        id, name.trim(), Money.parse(amount)?.takeIf { it > 0 } ?: return null, categoryId ?: return null, method, cardId, day ?: return null, from, !active, remindDays = remindDays,
+        id, name.trim(), Money.parse(amount)?.takeIf { it > 0 } ?: return null, categoryId ?: return null, method, cardId, day ?: return null, from, !active, remindDays = remindDays, cardBill = cardBill,
     )
     val canSave: Boolean get() = loaded && !saving && name.isNotBlank() && bill != null
 }
@@ -299,6 +315,7 @@ class BillEditViewModel @Inject constructor(
     val canRemind = MutableStateFlow(true)
     val today: LocalDate get() = AppTime.today(clock)
     private var categoryTouched = false
+    private var cardBillTouched = false
     private var wasPaused = false
 
     /** Set when the payment date chosen has already gone by this month, so that one is a question. */
@@ -312,9 +329,10 @@ class BillEditViewModel @Inject constructor(
         viewModelScope.launch {
             val b = if (id == 0L) null else repo.get(id)
             categoryTouched = b != null
+            cardBillTouched = b != null
             wasPaused = b?.paused == true
             val f = if (b == null) BillForm(categoryId = categoryRepo.idFor(DefaultCategories.MISC), from = YearMonth.from(today))
-            else BillForm(b.id, b.name, Money.toPlain(b.amountSen), b.day, b.categoryId, b.paymentMethod, b.cardId, b.nextMonth, !b.paused, remindDays = b.remindDays)
+            else BillForm(b.id, b.name, Money.toPlain(b.amountSen), b.day, b.categoryId, b.paymentMethod, b.cardId, b.nextMonth, !b.paused, cardBill = b.cardBill, remindDays = b.remindDays)
             form.value = f.copy(remindAt = settings.current().remindAt, loaded = true)
         }
     }
@@ -325,9 +343,16 @@ class BillEditViewModel @Inject constructor(
     fun change(f: (BillForm) -> BillForm) = form.update(f)
     fun pickCategory(id: Long) { categoryTouched = true; change { it.copy(categoryId = id) } }
 
-    /** Until a category is chosen by hand, it follows the name. */
+    fun setCardBill(on: Boolean) { cardBillTouched = true; change { it.withCardBill(on) } }
+
+    /** A card's bill is hardly ever paid with a card. */
+    private fun BillForm.withCardBill(on: Boolean) =
+        if (on && method == PaymentMethod.CREDIT_CARD) copy(cardBill = true, method = PaymentMethod.BANK_TRANSFER, cardId = null) else copy(cardBill = on)
+
+    /** Until they are chosen by hand, the category and whether it pays a credit card follow the name. */
     fun nameChanged(name: String) {
         change { it.copy(name = name.take(60)) }
+        if (!cardBillTouched) change { f -> f.withCardBill(CardBill.isNamedIn(f.name, cards.value.map { it.name })) }
         if (categoryTouched || name.length < 2) return
         viewModelScope.launch {
             val list = categories.first { it.isNotEmpty() }.filter { !it.archived }
@@ -390,9 +415,13 @@ fun BillEditScreen(id: Long, onBack: () -> Unit, vm: BillEditViewModel = hiltVie
         CardPage(padding) {
             SectionCard {
                 OutlinedTextField(f.name, { vm.nameChanged(it) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.bill_name)) }, singleLine = true)
-                if (CardBill.isNamedIn(f.name, cards.map { it.name })) Text(stringResource(R.string.card_bill_monthly))
                 if (id == 0L) QuickPicks(f.name) { vm.nameChanged(it); amount.requestFocus() }
                 AmountField(f.amount, { v -> vm.change { it.copy(amount = v) } }, stringResource(R.string.amount_a_month), Modifier.focusRequester(amount))
+                InfoRow(
+                    stringResource(R.string.card_bill_switch), subtitle = stringResource(R.string.card_bill_hint),
+                    trailing = { Switch(f.cardBill == true, { vm.setCardBill(it) }) },
+                )
+                if (f.cardBill == true) Quiet(stringResource(R.string.card_bill_monthly))
             }
             SectionCard(stringResource(R.string.payment_date)) {
                 DayGrid(f.day) { d -> vm.change { it.copy(day = d) } }
@@ -413,7 +442,7 @@ fun BillEditScreen(id: Long, onBack: () -> Unit, vm: BillEditViewModel = hiltVie
                 onAllow = if (canRemind) null else allow, onHelp = { sheet = BillSheet.HELP },
             )
             SectionCard(stringResource(R.string.record_as)) {
-                PickerRow(stringResource(R.string.category), cats.firstOrNull { it.id == f.categoryId }?.let { "${it.icon}  ${it.label()}" } ?: stringResource(R.string.choose), { sheet = BillSheet.CATEGORY })
+                if (f.cardBill != true) PickerRow(stringResource(R.string.category), cats.firstOrNull { it.id == f.categoryId }?.let { "${it.icon}  ${it.label()}" } ?: stringResource(R.string.choose), { sheet = BillSheet.CATEGORY })
                 PickerRow(stringResource(R.string.payment_method), paidWith(f.method, f.cardId, cards, LocalResources.current), { sheet = BillSheet.METHOD })
             }
             if (id != 0L) SectionCard {
