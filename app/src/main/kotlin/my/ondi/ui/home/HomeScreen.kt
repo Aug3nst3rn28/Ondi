@@ -56,6 +56,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import my.ondi.BuildConfig
 import my.ondi.R
 import my.ondi.domain.AppTime
 import my.ondi.domain.Retention
@@ -135,7 +136,7 @@ class HomeLinks(
 @Composable
 fun HomeScreen(links: HomeLinks, vm: HomeViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
-    state?.let { HomeContent(it, vm::shiftMonth, { sen -> vm.setBudget(sen) }, { d, on -> vm.setNoSpend(d, on) }, links) { BillsToPay(); CaptureNudge(links.capture) } }
+    state?.let { HomeContent(it, vm::shiftMonth, { sen -> vm.setBudget(sen) }, { d, on -> vm.setNoSpend(d, on) }, links) { BillsToPay(); if (BuildConfig.CAPTURE) CaptureNudge(links.capture) } }
 }
 
 @Composable
