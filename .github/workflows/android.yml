@@ -15,12 +15,26 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: ./gradlew --stacktrace :domain:test :data:testDebugUnitTest :app:testDebugUnitTest :app:assembleDebug
+          cache: gradle
+      - run: ./gradlew --stacktrace :domain:test :data:testDebugUnitTest :app:testDebugUnitTest :app:assembleDebug :app:assembleLite
+      - name: Check that the lite APK can't read notifications or go online
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          apk=$(ls app/build/outputs/apk/lite/*.apk)
+          "$tools/aapt2" dump xmltree --file AndroidManifest.xml "$apk" > manifest.txt
+          "$tools/aapt2" dump badging "$apk" | grep -E "^package|^uses-permission|SdkVersion|^native-code"
+          ls -l app/build/outputs/apk/*/*.apk
+          test -s manifest.txt
+          grep -q "my.ondi.MainActivity" manifest.txt
+          for word in NOTIFICATION_LISTENER NotificationListener android.permission.INTERNET READ_SMS RECEIVE_SMS ACCESSIBILITY; do
+            if grep -n "$word" manifest.txt; then echo "The lite APK must not have $word"; exit 1; fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ondi
           path: |
-            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/**/*.apk
+            app/build/intermediates/merged_manifests/lite/
             **/build/reports/tests/
             data/schemas/

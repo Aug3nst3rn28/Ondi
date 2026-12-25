@@ -22,6 +22,7 @@ English · Bahasa Melayu · 中文</p>
 ## What it does
 
 - **Spots payments** from the alerts of Touch 'n Go eWallet, MAE, Samsung Wallet and more. Nothing counts until you tap Add.
+  *Full version only, see [Install](#install).*
 - **Reads receipts**, including item discounts and 5 sen rounding.
 - **Reminds you to pay bills** such as rent and Wi-Fi, then records them for you.
 - **Tracks installments** month by month.
@@ -35,7 +36,7 @@ English · Bahasa Melayu · 中文</p>
 
 <table>
 <tr><td align="center"><img src="docs/screens/home.png" width="240" alt="Home screen with spending, budget and bills to pay"></td><td align="center"><img src="docs/screens/review.png" width="240" alt="Payments found from alerts, waiting to be added"></td><td align="center"><img src="docs/screens/bills.png" width="240" alt="Monthly bills and reminders"></td></tr>
-<tr><td align="center"><b>Home</b><br>Spending, budget and bills due</td><td align="center"><b>Review</b><br>Found payments, one tap to add</td><td align="center"><b>Monthly</b><br>Bills, with a Paid button</td></tr>
+<tr><td align="center"><b>Home</b><br>Spending, budget and bills due</td><td align="center"><b>Review</b> (full version)<br>Found payments, one tap to add</td><td align="center"><b>Monthly</b><br>Bills, with a Paid button</td></tr>
 <tr><td align="center"><img src="docs/screens/cards.png" width="240" alt="Credit card cashback tracker"></td><td align="center"><img src="docs/screens/chinese.png" width="240" alt="Home screen in Chinese"></td><td></td></tr>
 <tr><td align="center"><b>Cards</b><br>How far to the next cashback</td><td align="center"><b>中文</b><br>Also in Bahasa Melayu</td><td></td></tr>
 </table>
@@ -51,12 +52,21 @@ English · Bahasa Melayu · 中文</p>
 
 ## Install
 
-Android 9 or newer. APK files are on the [Releases page](https://github.com/Aug3nst3rn28/Ondi/releases).
+Android 9 or newer.
 
-**On many phones in Malaysia, Google Play Protect blocks a downloaded Ondi APK.** It does this to any app
-downloaded through a browser, chat app or file manager that can read notifications, which Ondi needs to spot
-payments ([Google's explanation](https://developers.google.com/android/play-protect/warning-dev-guidance)).
-Please don't switch Play Protect off. Build Ondi yourself and install it from your computer instead.
+| | Lite | Full |
+|---|---|---|
+| Get it | [Download the APK](https://github.com/Aug3nst3rn28/Ondi/releases/latest) | [Build it yourself](#build-it-yourself) |
+| Receipts, bills, installments, cards, backup | ✓ | ✓ |
+| Spots payments from alerts | – | ✓ |
+
+**To install Lite:** open the downloaded file on your phone and allow installs from your browser when Android asks.
+
+**Why two versions?** Spotting payments means reading notifications, and Google Play Protect blocks downloaded apps
+that can do that ([Google's explanation](https://developers.google.com/android/play-protect/warning-dev-guidance)).
+Lite can't read them. Please don't switch Play Protect off for the full version: install it from your computer.
+
+Going from one version to the other? Make a backup in Settings first, because they may be signed with different keys.
 
 ## Build it yourself
 
