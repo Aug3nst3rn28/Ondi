@@ -17,4 +17,6 @@ kotlin {
 dependencies {
     api(libs.kotlinx.coroutines.core)
     testImplementation(libs.junit4)
+    // Runs the text reader's models in the tests. The app has the Android one.
+    testImplementation(libs.onnxruntime.jvm)
 }

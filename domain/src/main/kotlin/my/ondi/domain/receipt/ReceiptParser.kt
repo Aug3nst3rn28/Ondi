@@ -64,6 +64,9 @@ data class ParsedReceipt(
     /** Non-null when the lines don't add up, meaning OCR probably missed or misread something. */
     val mismatchSen: Sen? get() = totalSen?.let { it - computedTotalSen }?.takeIf { it != 0L }
 
+    /** There are items and a printed total, and they agree. */
+    val addsUp: Boolean get() = items.isNotEmpty() && totalSen != null && mismatchSen == null
+
     /** 0 when everything checks out. Higher means less trustworthy; used to choose between readings of one photo. */
     val doubts: Int
         get() {

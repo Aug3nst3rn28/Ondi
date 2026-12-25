@@ -170,5 +170,16 @@ class ReceiptReader(private val parser: ReceiptTextParser) {
         return best!!
     }
 
+    /**
+     * Reads [lines], and if the items don't add up to the printed total, reads what [again] makes of the same photo.
+     * The second reading is used only if it is better. If neither adds up, [ParsedReceipt.mismatchSen] still says so.
+     */
+    inline fun read(lines: List<OcrLine>, again: () -> List<OcrLine>?): ParsedReceipt {
+        val first = read(lines)
+        if (first.addsUp) return first
+        val second = again()?.let { read(it) } ?: return first
+        return if (second.addsUp || second.doubts < first.doubts) second else first
+    }
+
     private companion object { val TILTS = listOf(0.0, 0.7, -0.7, 1.4, -1.4, 2.2, -2.2, 3.0, -3.0) }
 }

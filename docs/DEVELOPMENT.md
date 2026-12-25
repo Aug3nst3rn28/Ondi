@@ -9,8 +9,8 @@ The app was first called KiraDuit. Backups made under that name still restore.
 
 | Part | Checked how |
 |---|---|
-| Money, monthly bills, installments, credit cards, tax, parsers, analytics, export, encryption, kuih tray | 160 unit tests, all passing |
-| Receipt reading | 624 real Malaysian receipts, see below |
+| Money, monthly bills, installments, credit cards, tax, parsers, analytics, export, encryption, kuih tray | 168 unit tests, all passing (the 2 that need the SROIE set are skipped without it) |
+| Receipt reading | 624 real Malaysian receipts, see below. The second text reader on photos of 157 of them, **not on a phone yet** |
 | Payment detection | The sentences real apps send, see below. The way from an alert to a saved expense, run on a PC |
 | Database, 3-month clean-up, backup and restore, upgrading an old KiraDuit backup | Room's own code run against SQLite on a PC, for Android 9 and 16 |
 | What each screen does with the data | Run on a PC against the same database |
@@ -32,8 +32,8 @@ By hand:
 2. Run `app` on the phone, or `./gradlew :app:assembleDebug`.
 3. Tests: `./gradlew :domain:test :app:testDebugUnitTest :data:testDebugUnitTest`
 
-**The small version.** A debug build is about 66 MB, because nothing unused is taken out. For daily use choose
-Build > Select Build Variant > `app: release`, then Run. That one is about 18 MB and scrolls more smoothly. Both have the same id
+**The small version.** A debug build is much bigger, because nothing unused is taken out. For daily use choose
+Build > Select Build Variant > `app: release`, then Run. That one is about 42 MB, some 26 MB of it the second text reader, and scrolls more smoothly. Both have the same id
 and key, so switching between them keeps your records. It is signed with your computer's debug key: use a key of your own before
 publishing.
 
@@ -46,7 +46,7 @@ Debug builds also have **Settings > Load sample data**.
 domain/   Plain Kotlin, no Android. Rules, use cases, repository interfaces, most tests.
   money/ bill/ installment/ card/ capture/ receipt/ habit/ analytics/ export/ backup/ repository/ usecase/
 data/     Room (db/), repositories (repo/), settings, encrypted backup, Housekeeping, DailyWorker, Hilt wiring
-app/      Compose screens (ui/), payment detection (capture/), bill reminders (reminder/), ML Kit scanner (receipt/)
+app/      Compose screens (ui/), payment detection (capture/), bill reminders (reminder/), the two text readers (receipt/)
 ```
 
 UI > ViewModel > use case or repository interface > Room. `domain` depends on nothing else here.
@@ -192,6 +192,18 @@ On the public SROIE set of scanned Malaysian receipts, using that set's own text
 | Right total | 98.3% | 96.6% |
 | Items add up to the right total | 96.4% | 91.8% |
 
+**Two text readers.** ML Kit reads every photo. Only when its items don't add up to the printed total does `SecondReader` read the same
+photo with PaddleOCR (PP-OCRv6 small, run by ONNX Runtime). `ReceiptReader` takes the second reading if that one adds up or is clearly
+better. If neither adds up, the review screen warns as before. If a phone can't run it, the first reading is used.
+
+- `TextReader` in `domain` does everything around the two models, so the tests and the phone run the same code.
+- From the photos of every fourth SROIE receipt (157), it alone gave items adding up to the right total on 92%, and a wrong total
+  that adds up on 1.
+- ML Kit doesn't run on a PC, so the pair was measured with the older PP-OCRv4 in its place: 131 of 157 right by itself, 147 with the
+  second reader, and 2 wrong totals that add up either way.
+- Keep `onnxruntime` at a version without `INTERNET`. From 1.30 on it asks for it and sends usage data.
+- The models are in `app/src/main/assets/receipt`, with their licences.
+
 A phone's OCR adds its own mistakes, so expect lower on creased or faded paper. When things don't add up the app says so
 and won't save without asking. The set dates from before SST; `ReceiptLayoutsTest` covers SST and newer layouts.
 To re-measure after a change, see `ReceiptBenchmarkTest`.
@@ -211,7 +223,7 @@ on again and reminders come at 9:00 AM. CSV and JSON exports are not encrypted. 
 | `POST_NOTIFICATIONS` | Ondi's own notifications: each payment it finds, and reminders to pay a bill. Asked for when detection is turned on or a bill with a reminder is saved. |
 | `RECEIVE_BOOT_COMPLETED` | Android forgets when to wake Ondi for the next reminder once the phone is restarted. |
 | `BIND_NOTIFICATION_LISTENER_SERVICE` | On the service, so only Android can bind to it. The user grants access in system settings. |
-| `INTERNET` | **Removed.** ML Kit's library requests it for usage metrics; the manifest strips it and the uploader. |
+| `INTERNET` | **Removed.** ML Kit's library requests it for usage metrics; the manifest strips it and the uploader. ONNX Runtime is kept at a version that doesn't ask. |
 | Added by libraries | WorkManager: network state, wake lock, foreground service. |
 
 `<queries>` lists launcher apps for the picker, avoiding the restricted `QUERY_ALL_PACKAGES`.
@@ -283,7 +295,7 @@ Implement `ReceiptScanner`, change the binding in `ReceiptScanner.kt`, and resto
 
 ## Not included
 
-Traditional Chinese, receipts printed only in Chinese (the text reader is the Latin one), points and miles cards, app lock,
+Traditional Chinese, receipts printed only in Chinese (the first text reader is the Latin one, and the parser looks for English and Malay words), points and miles cards, app lock,
 home screen widget, income tracking, multiple currencies.
 
 ## Publishing a release
